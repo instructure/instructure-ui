@@ -280,6 +280,33 @@ describe('<TextInput/>', () => {
       expect(input).toHaveAttribute('aria-invalid')
     })
 
+    it('should not set aria-invalid when readonly without `forceMessages`', async () => {
+      await render(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={[{ type: 'error', text: 'some error message' }]}
+        />
+      )
+      const input = page.getByRole('textbox').element()
+
+      expect(input).not.toHaveAttribute('aria-invalid')
+    })
+
+    it('should set aria-invalid when readonly with `forceMessages`', async () => {
+      await render(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={[{ type: 'error', text: 'some error message' }]}
+          forceMessages
+        />
+      )
+      const input = page.getByRole('textbox').element()
+
+      expect(input).toHaveAttribute('aria-invalid', 'true')
+    })
+
     it('associates messages with the input as its description, not its accessible name', async () => {
       await render(
         <TextInput
