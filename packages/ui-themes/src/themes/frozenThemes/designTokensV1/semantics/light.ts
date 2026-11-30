@@ -37,7 +37,7 @@ export type Semantics = {
       dark: Primitives['color']['grey']['grey170']
       success: Primitives['color']['green']['green100']
       error: Primitives['color']['red']['red100']
-      warning: Primitives['color']['orange']['orange100']
+      warning: Primitives['color']['honey']['honey100']
       info: Primitives['color']['blue']['blue100']
       brand: Primitives['color']['navy']['navy170']
       aiTopGradient: Primitives['color']['violet']['violet100']
@@ -369,7 +369,7 @@ export type Semantics = {
       strong: Primitives['color']['grey']['grey110']
       success: Primitives['color']['green']['green100']
       error: Primitives['color']['red']['red100']
-      warning: Primitives['color']['orange']['orange100']
+      warning: Primitives['color']['honey']['honey100']
       info: Primitives['color']['blue']['blue100']
       brand: Primitives['color']['navy']['navy170']
       aiTopGradient: Primitives['color']['violet']['violet100']
@@ -904,7 +904,7 @@ const semantics = (primitives: Primitives): Semantics => ({
       dark: primitives.color.grey.grey170,
       success: primitives.color.green.green100,
       error: primitives.color.red.red100,
-      warning: primitives.color.orange.orange100,
+      warning: primitives.color.honey.honey100,
       info: primitives.color.blue.blue100,
       brand: primitives.color.navy.navy170,
       aiTopGradient: primitives.color.violet.violet100,
@@ -1236,7 +1236,7 @@ const semantics = (primitives: Primitives): Semantics => ({
       strong: primitives.color.grey.grey110,
       success: primitives.color.green.green100,
       error: primitives.color.red.red100,
-      warning: primitives.color.orange.orange100,
+      warning: primitives.color.honey.honey100,
       info: primitives.color.blue.blue100,
       brand: primitives.color.navy.navy170,
       aiTopGradient: primitives.color.violet.violet100,
