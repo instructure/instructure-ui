@@ -22,26 +22,47 @@
  * SOFTWARE.
  */
 
-import type { Primitives as PrimitivesDark } from '../../newThemeTokens/dark/primitives'
-import type { Primitives as PrimitivesLight } from '../../newThemeTokens/light/primitives'
-import type { Primitives as PrimitivesCanvas } from '../../newThemeTokens/legacyCanvas/primitives'
-import type { Primitives as PrimitivesCanvasHighContrast } from '../../newThemeTokens/legacyCanvasHighContrast/primitives'
+import type { MouseEvent } from 'react'
 
-import primitivesDark from '../../newThemeTokens/dark/primitives'
-import primitivesLight from '../../newThemeTokens/light/primitives'
-import primitivesCanvas from '../../newThemeTokens/legacyCanvas/primitives'
-import primitivesCanvasHighContrast from '../../newThemeTokens/legacyCanvasHighContrast/primitives'
+import type { ComponentStyle } from '@instructure/emotion'
 
-export type {
-  PrimitivesDark,
-  PrimitivesLight,
-  PrimitivesCanvas,
-  PrimitivesCanvasHighContrast
+import type { GlobalNavAccount } from '../props.js'
+
+type AccountItemProps = {
+  /**
+   * The data of the account.
+   */
+  account: GlobalNavAccount
+  /**
+   * Whether the rail is collapsed.
+   */
+  collapsed: boolean
+  /**
+   * Whether the account panel is open.
+   */
+  open: boolean
+  /**
+   * The id of the open account panel, set only while it is open.
+   */
+  panelId?: string
+  /**
+   * Called when the user clicks the item.
+   */
+  onActivate: (event: MouseEvent<HTMLElement>) => void
+  /**
+   * Called with the button element of the item.
+   */
+  elementRef: (element: HTMLElement | null) => void
 }
 
-export {
-  primitivesDark,
-  primitivesLight,
-  primitivesCanvas,
-  primitivesCanvasHighContrast
-}
+type AccountItemStyle = ComponentStyle<
+  | 'item'
+  | 'avatar'
+  | 'verification'
+  | 'pill'
+  | 'name'
+  | 'end'
+  | 'tooltipTrigger'
+>
+
+export type { AccountItemProps, AccountItemStyle }

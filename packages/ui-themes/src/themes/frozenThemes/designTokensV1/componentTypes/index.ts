@@ -22,25 +22,13 @@
  * SOFTWARE.
  */
 
-import type { Semantics as SemanticsDark } from '../../newThemeTokens/dark/semantics'
-import type { Semantics as SemanticsLight } from '../../newThemeTokens/light/semantics'
-import type { Semantics as SemanticsCanvas } from '../../newThemeTokens/legacyCanvas/semantics'
-import type { Semantics as SemanticsCanvasHighContrast } from '../../newThemeTokens/legacyCanvasHighContrast/semantics'
+import type Alert from './alert'
+import type Pill from './pill'
 
-import semanticsDark from '../../newThemeTokens/dark/semantics'
-import semanticsLight from '../../newThemeTokens/light/semantics'
-import semanticsCanvas from '../../newThemeTokens/legacyCanvas/semantics'
-import semanticsCanvasHighContrast from '../../newThemeTokens/legacyCanvasHighContrast/semantics'
+type ComponentTypes = {
+  Alert: (semantic: any) => Alert
+  Pill: (semantic: any) => Pill
+}
 
-export type {
-  SemanticsDark,
-  SemanticsLight,
-  SemanticsCanvas,
-  SemanticsCanvasHighContrast
-}
-export {
-  semanticsDark,
-  semanticsLight,
-  semanticsCanvas,
-  semanticsCanvasHighContrast
-}
+export type { ComponentTypes }
+export default ComponentTypes

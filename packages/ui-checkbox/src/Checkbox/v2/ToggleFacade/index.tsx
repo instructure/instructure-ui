@@ -91,7 +91,12 @@ export class ToggleFacadeBase extends Component<ToggleFacadeProps> {
     const iconColor = getIconColor()
 
     if (checked) {
-      return renderIconWithProps(CheckInstUIIcon, 'xs', iconColor)
+      // a check mark is not directional, so it must not be mirrored in RTL
+      return renderIconWithProps(
+        <CheckInstUIIcon bidirectional={false} />,
+        'xs',
+        iconColor
+      )
     } else {
       return renderIconWithProps(XInstUIIcon, 'xs', iconColor)
     }
@@ -108,7 +113,9 @@ export class ToggleFacadeBase extends Component<ToggleFacadeProps> {
 
     return (
       <span css={styles?.toggleFacade} ref={this.handleRef}>
-        {(labelPlacement === 'top' || labelPlacement === 'start') &&
+        {(labelPlacement === 'top' ||
+          labelPlacement === 'start' ||
+          labelPlacement === 'start-stretch') &&
           this.renderLabel()}
         <span css={styles?.facade} aria-hidden="true">
           <span css={styles?.icon}>
