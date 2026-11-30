@@ -16,6 +16,10 @@ The new theming system exposes the equivalents of the legacy Canvas `ic-brand-*`
 > - **`dark`** — branding support is coming soon.
 > - **High-contrast themes** — branding will **never** be available, by design. These themes maintain WCAG-compliant color contrast at all times, so user-customizable colors cannot override them.
 
+> Legacy (InstUI version 11.6 and older) ic-* override support -- canvas theme only: if you set no new style (semantics.color.institutional.*) overrides, the legacy ic-* overrides are applied if they exist. Note that this a stopgap while you move to the new system, please set the new semantics.color.institutional.* overrides instead.
+
+See the table below on how to convert legacy ic- values to the new ones:
+
 | Legacy variable                                     | New semantic token                      |
 | --------------------------------------------------- | --------------------------------------- |
 | `ic-brand-primary`                                  | `brandPrimary`                          |
@@ -27,11 +31,10 @@ The new theming system exposes the equivalents of the legacy Canvas `ic-brand-*`
 | `ic-global-nav-link-hover`                          | `globalNavLinkHover`                    |
 | `ic-brand-global-nav-menu-item__text-color`         | `brandGlobalNavMenuItemTextColor`       |
 | `ic-brand-global-nav-menu-item__text-color--active` | `brandGlobalNavMenuItemTextColorActive` |
+| `ic-brand-global-nav-ic-icon-svg-fill`              | `brandGlobalNavIconSVGFill`             |
+| `ic-brand-global-nav-ic-icon-svg-fill--active`      | `brandGlobalNavIconSVGFillActive`       |
 
-A handful of legacy variables are not in the new system, for two different reasons:
-
-- **SVG icon-fill variables** (`ic-brand-global-nav-ic-icon-svg-fill` and `--active`) — these _were_ consumed by the `v11.6` to recolor its icons, but `v11.7` uses a different icon-coloring mechanism so they were not migrated.
-- **Variables that no InstUI component ever consumed** (`ic-brand-button--secondary-bgd`, `ic-brand-button--secondary-text`, `ic-link-decoration`)
+A few legacy variables are not in the new system because no InstUI component ever consumed them (`ic-brand-button--secondary-bgd`, `ic-brand-button--secondary-text`, `ic-link-decoration`).
 
 ### Common variables — broad-impact branding
 
