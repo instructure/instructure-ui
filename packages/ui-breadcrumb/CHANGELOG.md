@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-breadcrumb:** fix text being clipped in Breadcrumb.Link ([#2791](https://github.com/instructure/instructure-ui/issues/2791)) ([fb67bae](https://github.com/instructure/instructure-ui/commit/fb67baea1ff22f4caabd3ef2eb69bffc132b3304))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-breadcrumb

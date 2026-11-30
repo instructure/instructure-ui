@@ -1,6 +1,6 @@
 {
   "name": "@instructure/ui-card",
-  "version": "11.7.10",
+  "version": "11.7.11",
   "description": "A basic wrapper component for grouping content with padding, border radius, shadow, and background.",
   "author": "Instructure, Inc. Engineering and Product Design",
   "module": "./es/index.js",
@@ -26,9 +26,9 @@
     "@babel/runtime": "^7.29.7",
     "@instructure/emotion": "workspace:*",
     "@instructure/shared-types": "workspace:*",
+    "@instructure/ui-heading": "workspace:*",
     "@instructure/ui-react-utils": "workspace:*",
-    "@instructure/ui-themes": "workspace:*",
-    "@instructure/ui-heading": "workspace:*"
+    "@instructure/ui-themes": "workspace:*"
   },
   "devDependencies": {
     "@instructure/ui-axe-check": "workspace:*",

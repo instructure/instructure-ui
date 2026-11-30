@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-form-field:** fix padding for inline layout in form componets ([#2778](https://github.com/instructure/instructure-ui/issues/2778)) ([5aa80c0](https://github.com/instructure/instructure-ui/commit/5aa80c0d8d2796e8a6deff08c8f2b240aeb365ab))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 ### Bug Fixes

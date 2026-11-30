@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-calendar:** add an accessible name to the calendar table ([#2795](https://github.com/instructure/instructure-ui/issues/2795)) ([f2c2424](https://github.com/instructure/instructure-ui/commit/f2c24243a0e03d77589f317e48a279296ec86652))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-calendar

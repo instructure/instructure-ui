@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Features
+
+* **ToggleDetails:** add asHeading prop to wrap toggle in a Heading element ([#2771](https://github.com/instructure/instructure-ui/issues/2771)) ([69f5b4a](https://github.com/instructure/instructure-ui/commit/69f5b4a7e46eecdd617ffcb41aef89971d08387e))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-toggle-details

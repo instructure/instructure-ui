@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-buttons:** set aria-disabled on disabled Button and IconButton ([#2761](https://github.com/instructure/instructure-ui/issues/2761)) ([5cd4562](https://github.com/instructure/instructure-ui/commit/5cd456264cb87db2987ac35150faef8f47562e1c))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-buttons

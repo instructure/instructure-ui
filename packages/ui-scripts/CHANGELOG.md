@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Features
+
+* **ui-global-nav:** add the GlobalNav API types, the collapsible rail, its items and the logo ([#2768](https://github.com/instructure/instructure-ui/issues/2768)) ([5cca5e2](https://github.com/instructure/instructure-ui/commit/5cca5e2e80b4c8a66d7aff309f76535cf596c3d2))
+* **ui-global-nav:** add the SubNav panel ([#2775](https://github.com/instructure/instructure-ui/issues/2775)) ([9c5d56e](https://github.com/instructure/instructure-ui/commit/9c5d56eadc27abd333d475ffdb40494f6c46ec40))
+* **ui-global-nav:** use the design tokens v2.7.0 ([#2820](https://github.com/instructure/instructure-ui/issues/2820)) ([04ed5ea](https://github.com/instructure/instructure-ui/commit/04ed5ea0a520986517f60b8c968c08d8d40bd5d4)), closes [#2786](https://github.com/instructure/instructure-ui/issues/2786) [#2819](https://github.com/instructure/instructure-ui/issues/2819)
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-scripts

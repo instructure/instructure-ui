@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-source-code-editor:** skip scroller tab stop when the editor is editable ([#2758](https://github.com/instructure/instructure-ui/issues/2758)) ([27e8d41](https://github.com/instructure/instructure-ui/commit/27e8d416271463690331a32ca30694e5c74a6446))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-source-code-editor

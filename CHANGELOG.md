@@ -3,6 +3,39 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **emotion:** infer the useStyleNew theme type from generateStyle ([#2772](https://github.com/instructure/instructure-ui/issues/2772)) ([9981444](https://github.com/instructure/instructure-ui/commit/99814447ba47bdf0374e49933950ebe7608572ea))
+* **ui-a11y-utils:** fix Modal closing on click after a Select closes ([#2753](https://github.com/instructure/instructure-ui/issues/2753)) ([46fe713](https://github.com/instructure/instructure-ui/commit/46fe71375b33a75bf142b66d73e68ccc9124729a))
+* **ui-breadcrumb:** fix text being clipped in Breadcrumb.Link ([#2791](https://github.com/instructure/instructure-ui/issues/2791)) ([fb67bae](https://github.com/instructure/instructure-ui/commit/fb67baea1ff22f4caabd3ef2eb69bffc132b3304))
+* **ui-buttons:** set aria-disabled on disabled Button and IconButton ([#2761](https://github.com/instructure/instructure-ui/issues/2761)) ([5cd4562](https://github.com/instructure/instructure-ui/commit/5cd456264cb87db2987ac35150faef8f47562e1c))
+* **ui-calendar:** add an accessible name to the calendar table ([#2795](https://github.com/instructure/instructure-ui/issues/2795)) ([f2c2424](https://github.com/instructure/instructure-ui/commit/f2c24243a0e03d77589f317e48a279296ec86652))
+* **ui-checkbox:** stop mirroring the checkmark in RTL ([#2824](https://github.com/instructure/instructure-ui/issues/2824)) ([b42dac1](https://github.com/instructure/instructure-ui/commit/b42dac142a8c159bb509069e47f8e052a5bdda2e))
+* **ui-checkbox:** use the switch role for the toggle variant ([#2757](https://github.com/instructure/instructure-ui/issues/2757)) ([83cae29](https://github.com/instructure/instructure-ui/commit/83cae29e8004d669a8d3d662e3fa545b895ce242))
+* **ui-dialog,ui-modal:** fix DrawerLayout tab escaping ([#2734](https://github.com/instructure/instructure-ui/issues/2734)) ([61dec98](https://github.com/instructure/instructure-ui/commit/61dec9891ef0410f1f09b1873d5322feef780695))
+* **ui-form-field:** fix padding for inline layout in form componets ([#2778](https://github.com/instructure/instructure-ui/issues/2778)) ([5aa80c0](https://github.com/instructure/instructure-ui/commit/5aa80c0d8d2796e8a6deff08c8f2b240aeb365ab))
+* **ui-overlays:** point the latest export at the v2 Mask ([#2780](https://github.com/instructure/instructure-ui/issues/2780)) ([3a836a2](https://github.com/instructure/instructure-ui/commit/3a836a21528eb5fc4aace5131878816441129d86))
+* **ui-source-code-editor:** skip scroller tab stop when the editor is editable ([#2758](https://github.com/instructure/instructure-ui/issues/2758)) ([27e8d41](https://github.com/instructure/instructure-ui/commit/27e8d416271463690331a32ca30694e5c74a6446))
+* **ui-themes:** freeze all parts of the theme along with the already frozen components ([#2769](https://github.com/instructure/instructure-ui/issues/2769)) ([f618786](https://github.com/instructure/instructure-ui/commit/f618786d86616248940a1b52f277897f98723f25))
+
+### Features
+
+* **emotion:** apply legacy ic-brand values as institutional overrides for canvas ([#2822](https://github.com/instructure/instructure-ui/issues/2822)) ([96a2b60](https://github.com/instructure/instructure-ui/commit/96a2b605cda10d1db4010b3defd5575833c3b3a3))
+* **ui-themes:** new skeleton loader ([#2720](https://github.com/instructure/instructure-ui/issues/2720)) ([f83433e](https://github.com/instructure/instructure-ui/commit/f83433ee71854ecc409ee042fabbcf9b92336a3a))
+* **ToggleDetails:** add asHeading prop to wrap toggle in a Heading element ([#2771](https://github.com/instructure/instructure-ui/issues/2771)) ([69f5b4a](https://github.com/instructure/instructure-ui/commit/69f5b4a7e46eecdd617ffcb41aef89971d08387e))
+* **ui-card,ui-scripts,ui:** add ImageCard component ([#2767](https://github.com/instructure/instructure-ui/issues/2767)) ([ee4d5b9](https://github.com/instructure/instructure-ui/commit/ee4d5b9ddaa5834ebdc60d7e388dd438b8f36ec5))
+* **ui-checkbox:** add the start-stretch label placement to the toggle ([#2819](https://github.com/instructure/instructure-ui/issues/2819)) ([3cff160](https://github.com/instructure/instructure-ui/commit/3cff160ee97356736cc8c685e0c9d9be189d1e96)), closes [#2786](https://github.com/instructure/instructure-ui/issues/2786)
+* **ui-global-nav:** add GlobalNav package scaffolding ([#2759](https://github.com/instructure/instructure-ui/issues/2759)) ([0441b0d](https://github.com/instructure/instructure-ui/commit/0441b0d8278614206289f20d9c771bc282e68352))
+* **ui-global-nav:** add the account menu ([#2821](https://github.com/instructure/instructure-ui/issues/2821)) ([8ab62d2](https://github.com/instructure/instructure-ui/commit/8ab62d22f29ef5c1f2322701edd02455063e4c97)), closes [#2820](https://github.com/instructure/instructure-ui/issues/2820) [#2819](https://github.com/instructure/instructure-ui/issues/2819) [#2786](https://github.com/instructure/instructure-ui/issues/2786)
+* **ui-global-nav:** add the GlobalNav API types, the collapsible rail, its items and the logo ([#2768](https://github.com/instructure/instructure-ui/issues/2768)) ([5cca5e2](https://github.com/instructure/instructure-ui/commit/5cca5e2e80b4c8a66d7aff309f76535cf596c3d2))
+* **ui-global-nav:** add the SubNav panel ([#2775](https://github.com/instructure/instructure-ui/issues/2775)) ([9c5d56e](https://github.com/instructure/instructure-ui/commit/9c5d56eadc27abd333d475ffdb40494f6c46ec40))
+* **ui-global-nav:** use the design tokens v2.7.0 ([#2820](https://github.com/instructure/instructure-ui/issues/2820)) ([04ed5ea](https://github.com/instructure/instructure-ui/commit/04ed5ea0a520986517f60b8c968c08d8d40bd5d4)), closes [#2786](https://github.com/instructure/instructure-ui/issues/2786) [#2819](https://github.com/instructure/instructure-ui/issues/2819)
+* **ui-icons:** add message-square-text, messages-square and pin solid custom icons ([#2817](https://github.com/instructure/instructure-ui/issues/2817)) ([cce96c7](https://github.com/instructure/instructure-ui/commit/cce96c716636ef0e76118cee0690c7e75d178b2f))
+* **ui-tabs:** add roving tabindex and manual activation mode ([#2723](https://github.com/instructure/instructure-ui/issues/2723)) ([bc4bbdc](https://github.com/instructure/instructure-ui/commit/bc4bbdc3def4f353f8dc7b5e6ef672625e9efb1b))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 ### Bug Fixes

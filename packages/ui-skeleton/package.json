@@ -1,6 +1,6 @@
 {
   "name": "@instructure/ui-skeleton",
-  "version": "11.7.6",
+  "version": "11.7.11",
   "description": "Skeleton loader primitives that render a correctly sized placeholder from server HTML, with no DOM measurement.",
   "author": "Instructure, Inc. Engineering and Product Design",
   "module": "./es/index.js",

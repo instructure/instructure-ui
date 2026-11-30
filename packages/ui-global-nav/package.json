@@ -1,6 +1,6 @@
 {
   "name": "@instructure/ui-global-nav",
-  "version": "11.7.10",
+  "version": "11.7.11",
   "description": "Main navigation of an app: a rail with items, sub navigation and an account menu.",
   "author": "Instructure, Inc. Engineering and Product Design",
   "module": "./es/index.js",
