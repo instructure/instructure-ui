@@ -755,7 +755,7 @@ importers:
         specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/shared-types:
@@ -1033,7 +1033,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-a11y-utils:
@@ -1073,7 +1073,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-alerts:
@@ -1134,7 +1134,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-avatar:
@@ -1177,7 +1177,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-axe-check:
@@ -1263,7 +1263,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-billboard:
@@ -1309,7 +1309,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-icons
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-breadcrumb:
@@ -1361,7 +1361,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-buttons:
@@ -1425,7 +1425,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-byline:
@@ -1462,7 +1462,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-calendar:
@@ -1520,7 +1520,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-card:
@@ -1554,7 +1554,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-checkbox:
@@ -1615,7 +1615,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-codemods:
@@ -1640,7 +1640,7 @@ importers:
         specifier: 3.8.1
         version: 3.8.1
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-color-picker:
@@ -1722,7 +1722,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-color-utils:
@@ -1796,7 +1796,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-date-time-input:
@@ -1848,7 +1848,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-decorator:
@@ -1892,7 +1892,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-dom-utils:
@@ -1917,7 +1917,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-drawer-layout:
@@ -1981,7 +1981,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-buttons
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-drilldown:
@@ -2045,7 +2045,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-editable:
@@ -2100,7 +2100,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-expandable:
@@ -2122,7 +2122,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-file-drop:
@@ -2174,7 +2174,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-flex:
@@ -2211,7 +2211,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-focusable:
@@ -2245,7 +2245,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-form-field:
@@ -2297,7 +2297,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-global-nav:
@@ -2367,7 +2367,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-grid:
@@ -2407,7 +2407,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-heading:
@@ -2447,7 +2447,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-i18n:
@@ -2490,7 +2490,7 @@ importers:
         specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-icons:
@@ -2567,7 +2567,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-instructure:
@@ -2625,7 +2625,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-link:
@@ -2677,7 +2677,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-list:
@@ -2717,7 +2717,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-menu:
@@ -2778,7 +2778,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-metric:
@@ -2815,7 +2815,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-modal:
@@ -2879,7 +2879,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-tooltip
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-motion:
@@ -2913,7 +2913,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-navigation:
@@ -2989,7 +2989,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-number-input:
@@ -3038,7 +3038,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-options:
@@ -3081,7 +3081,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-overlays:
@@ -3157,7 +3157,7 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-pages:
@@ -3200,7 +3200,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-pagination:
@@ -3267,7 +3267,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-pill:
@@ -3322,7 +3322,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-popover:
@@ -3386,7 +3386,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-portal:
@@ -3420,7 +3420,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-position:
@@ -3466,7 +3466,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-progress:
@@ -3509,7 +3509,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-radio-input:
@@ -3552,7 +3552,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-range-input:
@@ -3607,7 +3607,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-rating:
@@ -3656,7 +3656,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-react-utils:
@@ -3699,7 +3699,7 @@ importers:
         specifier: ^3.3.7
         version: 3.3.7(@types/react@18.3.26)
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-responsive:
@@ -3736,7 +3736,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-scripts:
@@ -3888,7 +3888,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-selectable:
@@ -3922,7 +3922,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-side-nav-bar:
@@ -3977,7 +3977,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-simple-select:
@@ -4020,7 +4020,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-skeleton:
@@ -4054,7 +4054,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-source-code-editor:
@@ -4148,7 +4148,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-spinner:
@@ -4200,7 +4200,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-svg-images:
@@ -4237,7 +4237,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-table:
@@ -4292,7 +4292,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-tabs:
@@ -4353,7 +4353,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-tag:
@@ -4399,7 +4399,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-text:
@@ -4485,7 +4485,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-text-input:
@@ -4534,7 +4534,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-theme-tokens:
@@ -4566,7 +4566,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-time-select:
@@ -4606,7 +4606,7 @@ importers:
         specifier: ^0.6.5
         version: 0.6.5
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-toggle-details:
@@ -4664,7 +4664,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-tooltip:
@@ -4707,7 +4707,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-top-nav-bar:
@@ -4795,7 +4795,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-scripts
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-tray:
@@ -4847,7 +4847,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-tree-browser:
@@ -4893,7 +4893,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-color-utils
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-truncate-list:
@@ -4939,7 +4939,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-themes
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-truncate-text:
@@ -4988,7 +4988,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-text
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-utils:
@@ -5031,7 +5031,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-view:
@@ -5080,7 +5080,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
   packages/ui-webpack-config:
@@ -5111,7 +5111,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-babel-preset
       vitest:
-        specifier: ^5.0.5
+        specifier: ^5.0.0
         version: 5.0.5(@types/node@24.19.1)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(vite@7.3.7(@types/node@24.19.1)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.9.1))
 
 packages:
