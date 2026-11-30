@@ -16,7 +16,9 @@ The new theming system exposes the equivalents of the legacy Canvas `ic-brand-*`
 > - **`dark`** — branding support is coming soon.
 > - **High-contrast themes** — branding will **never** be available, by design. These themes maintain WCAG-compliant color contrast at all times, so user-customizable colors cannot override them.
 
-> **Legacy `ic-brand-*` fallback (`canvas` only):** if you set no `semantics.color.institutional` overrides, the legacy `ic-brand-*` values from `theme` are applied as overrides automatically. Keeping them works, but only as a stopgap while you move to the new system. Set `semantics.color.institutional` overrides instead. `light` uses the same token structure, so the same overrides work there, but the legacy values are **not** applied automatically.
+> Legacy (InstUI version 11.6 and older) ic-* override support -- canvas theme only: if you set no new style (semantics.color.institutional.*) overrides, the legacy ic-* overrides are applied if they exist. Note that this a stopgap while you move to the new system, please set the new semantics.color.institutional.* overrides instead.
+
+See the table below on how to convert legacy ic- values to the new ones:
 
 | Legacy variable                                     | New semantic token                      |
 | --------------------------------------------------- | --------------------------------------- |

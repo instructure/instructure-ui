@@ -147,6 +147,7 @@ const withStyleNew = decorator(
 
       // this is for the new overrides. theme.themeOverride has all the overrides
       const themeOverride = themeInContext.themeOverride
+
       // if a new theme has been added to the lib since this component version has been frozen, it can't be used with this
       // theme, so we throw an error. Solution: upgrade to the latest version, it will support it
       if (frozenTheme && !frozenTheme[themeKey]) {
