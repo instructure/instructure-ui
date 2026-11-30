@@ -124,7 +124,7 @@ const generateStyle = (
       height: componentTheme.verificationBadgeSize,
       // MainNavAccountItem has no badge border width token
       border: `0.0625rem solid ${componentTheme.verificationBadgeBorderColor}`,
-      borderRadius: componentTheme.verificationBadgeborderRadius,
+      borderRadius: componentTheme.verificationBadgeBorderRadius,
       backgroundColor: componentTheme.verificationBadgeBackgroundColor
     },
     pill: {
