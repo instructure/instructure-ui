@@ -1,11 +1,24 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "npm"
+    # the root pnpm workspace and the standalone regression-test app (npm lockfile)
+    directories:
+      - "/"
+      - "/regression-test"
     schedule:
       interval: "weekly"
+    groups:
+      # vitest packages pin each other's versions exactly, so they must move together.
+      # Group order matters: a dependency joins the first group it matches.
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      vitest-security:
+        applies-to: security-updates
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      all-dependencies:
+        patterns:
+          - "*"
