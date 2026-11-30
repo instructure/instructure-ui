@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-checkbox:** stop mirroring the checkmark in RTL ([#2824](https://github.com/instructure/instructure-ui/issues/2824)) ([b42dac1](https://github.com/instructure/instructure-ui/commit/b42dac142a8c159bb509069e47f8e052a5bdda2e))
+* **ui-checkbox:** use the switch role for the toggle variant ([#2757](https://github.com/instructure/instructure-ui/issues/2757)) ([83cae29](https://github.com/instructure/instructure-ui/commit/83cae29e8004d669a8d3d662e3fa545b895ce242))
+
+### Features
+
+* **ui-checkbox:** add the start-stretch label placement to the toggle ([#2819](https://github.com/instructure/instructure-ui/issues/2819)) ([3cff160](https://github.com/instructure/instructure-ui/commit/3cff160ee97356736cc8c685e0c9d9be189d1e96)), closes [#2786](https://github.com/instructure/instructure-ui/issues/2786)
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 ### Bug Fixes

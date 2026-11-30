@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-themes:** freeze all parts of the theme along with the already frozen components ([#2769](https://github.com/instructure/instructure-ui/issues/2769)) ([f618786](https://github.com/instructure/instructure-ui/commit/f618786d86616248940a1b52f277897f98723f25))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-themes

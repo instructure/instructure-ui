@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Features
+
+* **ui-icons:** add message-square-text, messages-square and pin solid custom icons ([#2817](https://github.com/instructure/instructure-ui/issues/2817)) ([cce96c7](https://github.com/instructure/instructure-ui/commit/cce96c716636ef0e76118cee0690c7e75d178b2f))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-icons

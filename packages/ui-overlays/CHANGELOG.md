@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-overlays:** point the latest export at the v2 Mask ([#2780](https://github.com/instructure/instructure-ui/issues/2780)) ([3a836a2](https://github.com/instructure/instructure-ui/commit/3a836a21528eb5fc4aace5131878816441129d86))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-overlays

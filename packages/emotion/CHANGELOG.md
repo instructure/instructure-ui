@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **emotion:** infer the useStyleNew theme type from generateStyle ([#2772](https://github.com/instructure/instructure-ui/issues/2772)) ([9981444](https://github.com/instructure/instructure-ui/commit/99814447ba47bdf0374e49933950ebe7608572ea))
+
+### Features
+
+* **emotion:** apply legacy ic-brand values as institutional overrides for canvas ([#2822](https://github.com/instructure/instructure-ui/issues/2822)) ([96a2b60](https://github.com/instructure/instructure-ui/commit/96a2b605cda10d1db4010b3defd5575833c3b3a3))
+* **INSTUI-5156:** new skeleton loader ([#2720](https://github.com/instructure/instructure-ui/issues/2720)) ([f83433e](https://github.com/instructure/instructure-ui/commit/f83433ee71854ecc409ee042fabbcf9b92336a3a))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/emotion

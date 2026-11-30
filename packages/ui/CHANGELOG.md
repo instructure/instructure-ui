@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Features
+
+* **INSTUI-5156:** new skeleton loader ([#2720](https://github.com/instructure/instructure-ui/issues/2720)) ([f83433e](https://github.com/instructure/instructure-ui/commit/f83433ee71854ecc409ee042fabbcf9b92336a3a))
+* **ui-card,ui-scripts,ui:** add ImageCard component ([#2767](https://github.com/instructure/instructure-ui/issues/2767)) ([ee4d5b9](https://github.com/instructure/instructure-ui/commit/ee4d5b9ddaa5834ebdc60d7e388dd438b8f36ec5))
+* **ui-global-nav:** add GlobalNav package scaffolding ([#2759](https://github.com/instructure/instructure-ui/issues/2759)) ([0441b0d](https://github.com/instructure/instructure-ui/commit/0441b0d8278614206289f20d9c771bc282e68352))
+* **ui-global-nav:** add the GlobalNav API types, the collapsible rail, its items and the logo ([#2768](https://github.com/instructure/instructure-ui/issues/2768)) ([5cca5e2](https://github.com/instructure/instructure-ui/commit/5cca5e2e80b4c8a66d7aff309f76535cf596c3d2))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 ### Features

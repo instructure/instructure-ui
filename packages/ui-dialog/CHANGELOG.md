@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
+
+### Bug Fixes
+
+* **ui-dialog,ui-modal:** fix DrawerLayout tab escaping ([#2734](https://github.com/instructure/instructure-ui/issues/2734)) ([61dec98](https://github.com/instructure/instructure-ui/commit/61dec9891ef0410f1f09b1873d5322feef780695))
+
+
 ## [11.7.10](https://github.com/instructure/instructure-ui/compare/v11.7.8...v11.7.10) (2026-10-14)
 
 **Note:** Version bump only for package @instructure/ui-dialog
