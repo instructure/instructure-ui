@@ -90,4 +90,60 @@ describe('<Table /> (v1)', () => {
       )
     })
   })
+
+  describe('with a ReactNode caption', () => {
+    it('uses the text of the element as the aria-label when a column is sorted', async () => {
+      const { container } = await render(
+        <Table caption={<span>Movies</span>}>
+          <Table.Head>
+            <Table.Row>
+              <Table.ColHeader id="foo" sortDirection="ascending">
+                Foo
+              </Table.ColHeader>
+            </Table.Row>
+          </Table.Head>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Cell</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+      )
+
+      const caption = container.querySelector('caption')
+      expect(caption).toMatchTextContent('Movies')
+      expect(caption).not.toMatchTextContent('[object Object]')
+      expect(container.querySelector('table')).toHaveAttribute(
+        'aria-label',
+        'Movies'
+      )
+    })
+    it('collects text from nested elements', async () => {
+      const { container } = await render(
+        <Table
+          caption={
+            <div>
+              Movies <b>2024</b>
+            </div>
+          }
+        >
+          <Table.Head>
+            <Table.Row>
+              <Table.ColHeader id="foo">Foo</Table.ColHeader>
+            </Table.Row>
+          </Table.Head>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Cell</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+      )
+
+      expect(container.querySelector('table')).toHaveAttribute(
+        'aria-label',
+        'Movies 2024'
+      )
+    })
+  })
 })
