@@ -340,6 +340,58 @@ describe('<TextInput/>', () => {
       expect(titles[1]).toMatchTextContent('Content after')
     })
 
+    describe('InstUI icons in before/after slots', () => {
+      // function name differs from the wrappers' so detection can't rely on it
+      const MarkedIcon = ({ size }: { size?: string }) => (
+        <svg data-testid="marked-icon" data-size={size} />
+      )
+      MarkedIcon.displayName = 'InstUIIcon_Marked'
+
+      const PlainIcon = ({ size }: { size?: string }) => (
+        <svg data-testid="plain-icon" data-size={size} />
+      )
+
+      it.each([
+        ['small', 'sm'],
+        ['medium', 'md'],
+        ['large', 'lg']
+      ] as const)(
+        'should size icons for the %s input as %s',
+        async (inputSize, iconSize) => {
+          const { container } = await render(
+            <TextInput
+              renderLabel="Name"
+              size={inputSize}
+              renderBeforeInput={<MarkedIcon />}
+              renderAfterInput={<MarkedIcon />}
+            />
+          )
+
+          const icons = container.querySelectorAll(
+            '[data-testid="marked-icon"]'
+          )
+          expect(icons).toHaveLength(2)
+          icons.forEach((icon) => {
+            expect(icon).toHaveAttribute('data-size', iconSize)
+          })
+        }
+      )
+
+      it('should not set a size on elements that are not InstUI icons', async () => {
+        const { container } = await render(
+          <TextInput
+            renderLabel="Name"
+            size="large"
+            renderBeforeInput={<PlainIcon />}
+          />
+        )
+
+        expect(
+          container.querySelector('[data-testid="plain-icon"]')
+        ).not.toHaveAttribute('data-size')
+      })
+    })
+
     // Providing a renderBeforeInput/renderAfterInput slot applies the horizontal
     // gap padding based on the slot's *existence*, not its contents — an empty
     // slot still gets the gap.
