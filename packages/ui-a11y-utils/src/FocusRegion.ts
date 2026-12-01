@@ -126,19 +126,10 @@ class FocusRegion {
   }
 
   handleDocumentClick = (event: React.PointerEvent) => {
-    // The region may become active between mousedown and click (e.g., when closing a
-    // Select inside a Modal). Since it missed the mousedown, check the click's event path.
-    // The path is a snapshot, so it remains valid even if a click handler removes the element.
-    let contextContainsTarget = this._contextContainsTarget
-    let clickTarget = this._documentClickTarget
-    if (!this._hasMouseDownTarget) {
-      const path = (event as unknown as Event).composedPath?.() ?? []
-      contextContainsTarget =
-        this._contextElement !== null && path.includes(this._contextElement)
-      clickTarget = event.target as Node
-    }
-
+    const sawMouseDown = this._hasMouseDownTarget
     this._hasMouseDownTarget = false
+    // a click whose mousedown happened before this region was active can't dismiss it
+    if (!sawMouseDown) return
 
     // we used event.pointerType === 'mouse' here, but it is not supported in Safari
     // https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerType
@@ -147,12 +138,12 @@ class FocusRegion {
       this._options.shouldCloseOnDocumentClick &&
       event.button === 0 &&
       event.detail > 0 && // if event.detail is 0 then this is a keyboard and not a mouse press
-      !contextContainsTarget &&
+      !this._contextContainsTarget &&
       //this prevents clicking on Tooltip from closing the parent dialog
       !(
         canUseDOM &&
-        clickTarget instanceof HTMLElement &&
-        clickTarget.closest('[role="tooltip"]')
+        this._documentClickTarget instanceof HTMLElement &&
+        this._documentClickTarget.closest('[role="tooltip"]')
       )
     ) {
       this.handleDismiss(event, true)
