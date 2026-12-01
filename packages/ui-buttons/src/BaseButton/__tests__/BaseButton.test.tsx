@@ -499,6 +499,15 @@ describe('<BaseButton/>', () => {
     })
 
     describe('when enabled', () => {
+      it('keeps an aria-disabled passed by the caller', async () => {
+        await render(<BaseButton aria-disabled="true">Hello World</BaseButton>)
+
+        const button = page
+          .getByRole('button', { name: 'Hello World' })
+          .element()
+        expect(button).toHaveAttribute('aria-disabled', 'true')
+      })
+
       it('does not set aria-disabled', async () => {
         await render(
           <BaseButton href="https://example.com">Hello World</BaseButton>
