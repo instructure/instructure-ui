@@ -71,7 +71,8 @@ const generateStyle = (
     sizeVariants[size as keyof typeof sizeVariants] ?? sizeVariants.medium
 
   return {
-    requiredInvalid: {
+    requiredAsterisk: {
+      label: 'checkbox__requiredAsterisk',
       color: componentTheme.asteriskColor
     },
     indentedError: {

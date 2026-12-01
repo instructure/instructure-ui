@@ -37,7 +37,6 @@ type StyleParams = FormFieldStyleProps & {
   labelAlign: FormFieldLayoutProps['labelAlign']
   margin: FormFieldLayoutProps['margin']
   isRequired: FormFieldLayoutProps['isRequired']
-  invalid: boolean
 }
 
 const generateGridLayout = (

@@ -71,15 +71,6 @@ const PasswordExample = () => {
 render(<PasswordExample/>)
 ```
 
-```js
----
-type: embed
----
-<Alert variant="warning" margin="0 0 medium">
-  The following section describes behavior introduced in <strong>v11.7</strong>: the updated <code>error</code> type and the required asterisk feature. If you are viewing the v11.6 version, <Link href={window.location.pathname.match(/v\d+_\d+/) ? window.location.pathname.replace(/v\d+_\d+/, 'v11_7') : `/v11_7${window.location.pathname}`}>switch to v11.7</Link> to see these features working correctly.
-</Alert>
-```
-
 The `error` type has been updated to meet accessibility requirements with proper icons and visual styling. Previously, there was a `newError` type that provided this enhanced behavior, but it has been consolidated into the standard `error` type for consistency. `newError` has been deprecated.
 
 We also introduced the "required asterisk" which displays an `*` character next to field labels that are required. This update applies to **all** InstUI form components, so if you were relying on a custom solution for this feature before, you need to remove that to avoid having double asterisks.
@@ -94,30 +85,28 @@ const Example = () => {
   const [showError, setShowError] = useState(true)
   const [showLongError, setShowLongError] = useState(false)
   const [isRequired, setIsRequired] = useState(true)
+  const [isDark, setIsDark] = useState(false)
 
   const messages = showError
     ? [{type: 'error', text: showLongError ? 'Long error. Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos voluptas, esse commodi eos facilis voluptatibus harum exercitationem. Et magni est consectetur, eveniet veniam unde! Molestiae labore libero sapiente ad ratione.' : 'Short error message'}]
     : []
 
-  const handleSettingsChange = (v) => {
-    setShowError(v.includes('showError'))
-    setShowLongError(v.includes('showLongError'))
-    setIsRequired(v.includes('isRequired'))
-  }
-
   return (
     <div>
-      <CheckboxGroup
-        name="errorOptions"
-        description="Error message options"
-        onChange={handleSettingsChange}
-        defaultValue={['showError', 'isRequired']}
-      >
-        <Checkbox label="Show error message" value="showError"/>
-        <Checkbox label="Use long message" value="showLongError" />
-        <Checkbox label="Make fields required" value="isRequired" />
-      </CheckboxGroup>
-      <div style={{display: 'flex', gap: '2rem', marginTop: '3rem', flexDirection: 'column'}}>
+      <FormFieldGroup description="Example options" rowSpacing="small">
+        <div style={{display: 'flex', gap: '2rem'}}>
+          <Checkbox label="Show error message" checked={showError} onChange={(e) => setShowError(e.target.checked)}/>
+          <Checkbox label="Use long message" checked={showLongError} onChange={(e) => setShowLongError(e.target.checked)}/>
+        </div>
+        <div style={{display: 'flex', gap: '2rem'}}>
+          <Checkbox label="Make fields required" checked={isRequired} onChange={(e) => setIsRequired(e.target.checked)}/>
+          <Checkbox label="Use dark theme" checked={isDark} onChange={(e) => setIsDark(e.target.checked)}/>
+        </div>
+      </FormFieldGroup>
+      <hr style={{width: '100%', margin: '2rem 0'}}/>
+      <InstUISettingsProvider theme={isDark ? dark : light}>
+      <View as="div" background="primary" padding="medium">
+      <div style={{display: 'flex', gap: '2rem', flexDirection: 'column'}}>
 
         {isRequired && <Text>Fields marked with an asterisk <span aria-hidden="true">(*)</span> are required.</Text>}
 
@@ -210,6 +199,8 @@ const Example = () => {
         />
 
       </div>
+      </View>
+      </InstUISettingsProvider>
     </div>
   )
 }
