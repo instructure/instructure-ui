@@ -22,7 +22,13 @@
  * SOFTWARE.
  */
 
-import { Component, Children, isValidElement, ReactElement } from 'react'
+import {
+  Component,
+  Children,
+  isValidElement,
+  ReactElement,
+  ReactNode
+} from 'react'
 
 import { safeCloneElement, omitProps } from '@instructure/ui-react-utils'
 import { View } from '@instructure/ui-view/v11_6'
@@ -45,6 +51,21 @@ import type { TableProps } from './props'
 import { allowedProps } from './props.js'
 import TableContext from './TableContext.js'
 import { error } from '@instructure/console'
+
+// aria-label and the live region only accept strings, so element captions
+// are flattened to the text they render
+const getNodeText = (node: ReactNode): string =>
+  Children.toArray(node)
+    .map((child) => {
+      if (typeof child === 'string' || typeof child === 'number') {
+        return String(child)
+      }
+      if (isValidElement<{ children?: ReactNode }>(child)) {
+        return getNodeText(child.props.children)
+      }
+      return ''
+    })
+    .join('')
 
 /**
 ---
@@ -98,12 +119,7 @@ export class TableBase extends Component<TableProps> {
     const sortingChanged =
       prevSortInfo?.header !== currentSortInfo?.header ||
       prevSortInfo?.direction !== currentSortInfo?.direction
-    if (
-      sortingChanged &&
-      currentSortInfo &&
-      // typeof this.props.caption === 'function' &&
-      this._liveRegionRef
-    ) {
+    if (sortingChanged && currentSortInfo && this._liveRegionRef) {
       // Clear any pending announcement
       clearTimeout(this._announcementTimeout)
       // Clear the live region first (part of the clear-then-set pattern)
@@ -112,9 +128,11 @@ export class TableBase extends Component<TableProps> {
       this._announcementTimeout = setTimeout(() => {
         if (this._liveRegionRef) {
           const currentCaption = this.getCaptionText(this.props)
+          const captionString = getNodeText(currentCaption)
+          if (!captionString) return
           // Append non-breaking space (\u00A0) to force Safari/VoiceOver to treat
           // repeated captions as different announcements
-          this._liveRegionRef.textContent = currentCaption + '\u00A0'
+          this._liveRegionRef.textContent = captionString + '\u00A0'
         }
       }, 100)
     }
@@ -176,8 +194,8 @@ export class TableBase extends Component<TableProps> {
     // An unsorted table has no sort state to describe. Falling through would
     // put ' Sorted by undefined (undefined)' into the accessible name of every
     // unsorted table.
-    if (!sortInfo) {
-      return caption as string
+    if (!sortInfo || typeof caption !== 'string') {
+      return caption
     }
     const sortText = ` Sorted by ${sortInfo.header} (${sortInfo.direction})`
 
@@ -189,6 +207,7 @@ export class TableBase extends Component<TableProps> {
       this.props
     const isStacked = layout === 'stacked'
     const captionText = this.getCaptionText(this.props)
+    const captionString = getNodeText(captionText)
 
     if (!caption) {
       error(false, `[Table] required prop caption is not set.`)
@@ -226,7 +245,7 @@ export class TableBase extends Component<TableProps> {
           elementRef={this.handleRef}
           css={styles?.table}
           role={isStacked ? 'table' : undefined}
-          aria-label={captionText}
+          aria-label={captionString || undefined}
         >
           {/* Caption for visual display and semantic HTML */}
           {!isStacked && caption && (
