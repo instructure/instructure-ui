@@ -301,6 +301,126 @@ const Example = () => {
 render(<Example />)
 ```
 
+### Loading and errors
+
+For a SubNav whose content the app loads, set `status` while there is nothing to show. `GlobalNav` shows a loading or error screen in place of `items` or `renderContent`, and reads it to screen readers. It works on deeper levels too. An empty list is the app's own content, shown with `renderContent`.
+
+`onRequestSubNavContent` is called when the user opens a SubNav, and earlier when the pointer or focus stays on its item for a moment or the user touches it, so loading can start before the click. It can be called more than once for the same item, so skip a load that already started or finished. `renderFooter` stays under the scrolling area, for example for a link to all items or pagination.
+
+Courses load in about a second and a half. Groups fail on the first try and load on the next.
+
+```js
+---
+type: example
+---
+const Example = () => {
+  const [collapsed, setCollapsed] = React.useState(false)
+  const [openSubNav, setOpenSubNav] = React.useState()
+  // undefined until requested, then 'loading', 'error' or the loaded names
+  const [courses, setCourses] = React.useState()
+  const [groups, setGroups] = React.useState()
+  const groupTries = React.useRef(0)
+
+  // a real app fetches here, the example only waits
+  const loadCourses = () => {
+    if (courses) return
+    setCourses('loading')
+    setTimeout(
+      () => setCourses(['Biology 101', 'World history', 'Algebra II']),
+      1500
+    )
+  }
+  const loadGroups = () => {
+    groupTries.current += 1
+    const fails = groupTries.current === 1
+    setGroups('loading')
+    setTimeout(
+      () => setGroups(fails ? 'error' : ['Lab partners', 'Study group']),
+      1500
+    )
+  }
+  const load = (itemID) => {
+    if (itemID === 'courses') loadCourses()
+    if (itemID === 'groups' && groups === undefined) loadGroups()
+  }
+
+  const isLoading = (data) => data === undefined || data === 'loading'
+
+  const items = [
+    {
+      itemID: 'courses',
+      icon: <BookOpenInstUIIcon />,
+      label: 'Courses',
+      subNav: {
+        title: 'Courses',
+        status: isLoading(courses)
+          ? {
+              type: 'loading',
+              label: 'Loading courses',
+              loadedLabel: 'Courses loaded'
+            }
+          : undefined,
+        items: Array.isArray(courses)
+          ? courses.map((name) => ({
+              itemID: name,
+              label: name,
+              href: '#GlobalNav'
+            }))
+          : [],
+        renderFooter: () => <Link href="#GlobalNav">All courses</Link>
+      }
+    },
+    {
+      itemID: 'groups',
+      icon: <UsersInstUIIcon />,
+      label: 'Groups',
+      subNav: {
+        title: 'Groups',
+        status: isLoading(groups)
+          ? { type: 'loading', label: 'Loading groups' }
+          : groups === 'error'
+          ? {
+              type: 'error',
+              title: "Groups didn't load",
+              message: 'Check your connection and try again.',
+              retry: { label: 'Try again', onClick: loadGroups }
+            }
+          : undefined,
+        items: Array.isArray(groups)
+          ? groups.map((name) => ({
+              itemID: name,
+              label: name,
+              href: '#GlobalNav'
+            }))
+          : []
+      }
+    }
+  ]
+
+  return (
+    <View as="div" height="24rem">
+      <GlobalNav
+        label="Main navigation"
+        collapsed={collapsed}
+        onCollapse={(_e, isCollapsed) => setCollapsed(isCollapsed)}
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+        backLabel={(title) => `Back to ${title}`}
+        closeSubNavLabel="Close sub navigation"
+        expandSubNavLabel="Open sub navigation"
+        openSubNav={openSubNav}
+        onSubNavChange={(_e, itemID) => setOpenSubNav(itemID)}
+        onRequestSubNavContent={(_e, itemID) => load(itemID)}
+        logo={{ name: 'My app', href: '#GlobalNav' }}
+        items={items}
+      />
+    </View>
+  )
+}
+
+render(<Example />)
+```
+
 ### How it behaves
 
 - One SubNav is open at a time. Clicking its rail item again, its close handle or a rail item without a `subNav` closes it. A click with a modifier key, for example to open a link in a new tab, keeps it open.
@@ -312,4 +432,7 @@ render(<Example />)
 - The back button shows the title of the level it returns to, and `backLabel` gets that title for the screen reader text, for example "Back to Courses".
 - `renderContent` shows any content in place of `items`, inside the panel frame. Use it for content that can't be navigation items yet, for example while migrating an existing product.
 - `account.renderContent` shows any content above the account `items`, inside the panel.
+- A SubNav with a `status` opens at once. The loading screen shows only after 400 ms, so a fast load doesn't flicker. When the app removes the status, the content takes its place without moving focus, and screen readers hear `loadedLabel` if it is set.
+- Focus that was on an element the new content removed, for example the retry button, moves to the first item, else to the close handle.
+- Hover, focus and touch don't call `onRequestSubNavContent` for an item whose SubNav is already open, or when `GlobalNav` moves focus back to the item after closing its SubNav.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.

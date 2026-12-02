@@ -96,6 +96,10 @@ const generateStyle = (
       listStyle: 'none',
       margin: 0,
       padding: 0
+    },
+    footer: {
+      label: 'subNavLevel__footer',
+      flexShrink: 0
     }
   }
 }

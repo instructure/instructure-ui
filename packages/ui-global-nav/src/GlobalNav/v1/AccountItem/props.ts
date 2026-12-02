@@ -27,6 +27,7 @@ import type { MouseEvent } from 'react'
 import type { ComponentStyle } from '@instructure/emotion'
 
 import type { GlobalNavAccount } from '../props.js'
+import type { ContentRequestHandlers } from '../utils/useSubNavContentRequest.js'
 
 type AccountItemProps = {
   /**
@@ -53,6 +54,10 @@ type AccountItemProps = {
    * Called with the button element of the item.
    */
   elementRef: (element: HTMLElement | null) => void
+  /**
+   * Hover, focus and touch handlers that call `onRequestSubNavContent` of `GlobalNav`.
+   */
+  contentRequestHandlers?: ContentRequestHandlers
 }
 
 type AccountItemStyle = ComponentStyle<
