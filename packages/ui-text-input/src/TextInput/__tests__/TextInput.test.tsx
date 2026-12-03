@@ -202,6 +202,50 @@ describe('<TextInput/>', () => {
       expect(input).not.toHaveAttribute('forcemessages')
     })
 
+    it('should show the error border when readonly and `forceMessages` is set', async () => {
+      const { container, rerender } = await render(
+        <TextInput renderLabel="Name" interaction="readonly" forceMessages />
+      )
+      const facade = container.querySelector<HTMLElement>(
+        '[class*="textInput__facade"]'
+      )!
+      const defaultBorderColor = getComputedStyle(facade).borderColor
+
+      await rerender(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={errorMessages}
+          forceMessages
+        />
+      )
+
+      expect(getComputedStyle(facade).borderColor).not.toBe(defaultBorderColor)
+    })
+
+    it('should not show the error border when readonly without `forceMessages`', async () => {
+      const { container } = await render(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={errorMessages}
+        />
+      )
+      const facade = container.querySelector<HTMLElement>(
+        '[class*="textInput__facade"]'
+      )!
+      const { container: baseContainer } = await render(
+        <TextInput renderLabel="Name" interaction="readonly" />
+      )
+      const baseFacade = baseContainer.querySelector<HTMLElement>(
+        '[class*="textInput__facade"]'
+      )!
+
+      expect(getComputedStyle(facade).borderColor).toBe(
+        getComputedStyle(baseFacade).borderColor
+      )
+    })
+
     it('should not render error messages when disabled and `forceMessages` is set', async () => {
       await render(
         <TextInput
@@ -234,6 +278,33 @@ describe('<TextInput/>', () => {
       const input = page.getByRole('textbox').element()
 
       expect(input).toHaveAttribute('aria-invalid')
+    })
+
+    it('should not set aria-invalid when readonly without `forceMessages`', async () => {
+      await render(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={[{ type: 'error', text: 'some error message' }]}
+        />
+      )
+      const input = page.getByRole('textbox').element()
+
+      expect(input).not.toHaveAttribute('aria-invalid')
+    })
+
+    it('should set aria-invalid when readonly with `forceMessages`', async () => {
+      await render(
+        <TextInput
+          renderLabel="Name"
+          interaction="readonly"
+          messages={[{ type: 'error', text: 'some error message' }]}
+          forceMessages
+        />
+      )
+      const input = page.getByRole('textbox').element()
+
+      expect(input).toHaveAttribute('aria-invalid', 'true')
     })
 
     it('associates messages with the input as its description, not its accessible name', async () => {

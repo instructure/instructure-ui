@@ -156,6 +156,11 @@ export class TextInputBase extends Component<TextInputProps> {
   }
 
   get invalid() {
+    // FormField hides messages on readonly inputs unless forceMessages is set,
+    // so the input must not be marked invalid for an error nobody can see
+    if (this.interaction === 'readonly' && !this.props.forceMessages) {
+      return false
+    }
     return (
       !!this.props.messages &&
       this.props.messages.findIndex((message) => {
