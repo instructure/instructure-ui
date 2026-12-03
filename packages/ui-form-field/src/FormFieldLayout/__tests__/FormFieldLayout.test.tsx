@@ -145,6 +145,33 @@ describe('<FormFieldLayout />', () => {
       expect(label).toMatchTextContent('Username')
       expect(window.getComputedStyle(label).textAlign).toBe('start')
     })
+
+    it('should keep the required asterisk color when the field has an error', async () => {
+      const getAsteriskColor = (container: Element) =>
+        window.getComputedStyle(
+          container.querySelector(
+            '[class$="-formFieldLayout__requiredAsterisk"]'
+          )!
+        ).color
+
+      const { container: valid } = await render(
+        <FormFieldLayout id="ffl-valid" label="Username" isRequired>
+          <input type="text" />
+        </FormFieldLayout>
+      )
+      const { container: invalid } = await render(
+        <FormFieldLayout
+          id="ffl-invalid"
+          label="Username"
+          isRequired
+          messages={[{ type: 'error', text: 'Some error' }]}
+        >
+          <input type="text" />
+        </FormFieldLayout>
+      )
+
+      expect(getAsteriskColor(invalid)).toBe(getAsteriskColor(valid))
+    })
   })
 
   describe('message placement', () => {

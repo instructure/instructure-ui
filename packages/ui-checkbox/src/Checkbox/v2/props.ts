@@ -104,7 +104,7 @@ type CheckboxStyle = ComponentStyle<
   | 'input'
   | 'control'
   | 'container'
-  | 'requiredInvalid'
+  | 'requiredAsterisk'
   | 'indentedError'
   | 'indentedToggleError'
 >
