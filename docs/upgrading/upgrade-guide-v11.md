@@ -2,6 +2,7 @@
 title: Upgrade guide from v10 to v11
 category: Upgrading
 order: 1
+relevantForAI: true
 ---
 
 # Upgrade guide for v10 -> 11
