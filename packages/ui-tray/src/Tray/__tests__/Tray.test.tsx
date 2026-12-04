@@ -250,6 +250,7 @@ describe('<Tray />', () => {
     // page, so dispatch the click on the document instead of pointing at a
     // spot outside it. event.detail and button are needed because
     // FocusRegion.ts/handleDocumentClick
+    fireEvent.mouseDown(document)
     fireEvent.click(document, { button: 0, detail: 1 })
     await vi.waitFor(() => {
       expect(onDismiss).toHaveBeenCalled()

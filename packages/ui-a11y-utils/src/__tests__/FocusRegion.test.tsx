@@ -69,6 +69,7 @@ describe('FocusRegion', () => {
       const outsideElement = document.createElement('div')
       document.body.appendChild(outsideElement)
 
+      fireEvent.mouseDown(outsideElement)
       fireEvent.click(outsideElement, { button: 0, detail: 1 })
 
       await vi.waitFor(() => {
@@ -253,7 +254,22 @@ describe('FocusRegion', () => {
       expect(onDismiss).not.toHaveBeenCalled()
     })
 
-    it('should dismiss when the region is activated after mousedown and the click is outside', () => {
+    it('should not dismiss when the region is activated after mousedown, even if the click is outside', () => {
+      const onDismiss = vi.fn()
+      focusRegion = new FocusRegion(container, {
+        shouldCloseOnDocumentClick: true,
+        onDismiss
+      })
+
+      // e.g. a stacked dialog closing on mouseup hands control back to this region
+      fireEvent.mouseDown(outside)
+      focusRegion.activate()
+      click(outside)
+
+      expect(onDismiss).not.toHaveBeenCalled()
+    })
+
+    it('should dismiss on a later click that has its own mousedown outside', () => {
       const onDismiss = vi.fn()
       focusRegion = new FocusRegion(container, {
         shouldCloseOnDocumentClick: true,
@@ -262,6 +278,8 @@ describe('FocusRegion', () => {
 
       fireEvent.mouseDown(outside)
       focusRegion.activate()
+      click(outside)
+      fireEvent.mouseDown(outside)
       click(outside)
 
       expect(onDismiss).toHaveBeenCalledTimes(1)
@@ -315,10 +333,10 @@ describe('FocusRegion', () => {
 
       fireEvent.mouseDown(button)
       click(button)
-      // this click has no mousedown, so it must be judged by its own target
+      // this click has no mousedown of its own, so the earlier one doesn't apply
       click(outside)
 
-      expect(onDismiss).toHaveBeenCalledTimes(1)
+      expect(onDismiss).not.toHaveBeenCalled()
     })
 
     it('should drop a stale mousedown result when the region is reactivated', () => {
@@ -328,13 +346,13 @@ describe('FocusRegion', () => {
         onDismiss
       })
       focusRegion.activate()
-      fireEvent.mouseDown(page.getByTestId('button1').element())
+      fireEvent.mouseDown(outside)
 
       focusRegion.deactivate()
       focusRegion.activate()
       click(outside)
 
-      expect(onDismiss).toHaveBeenCalledTimes(1)
+      expect(onDismiss).not.toHaveBeenCalled()
     })
   })
 
