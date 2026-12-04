@@ -118,6 +118,29 @@ type GlobalNavSubNavStatus =
       }
     }
 
+type GlobalNavSubNavSearch = {
+  /**
+   * The accessible name of the search field, for example "Search courses".
+   */
+  label: string
+  /**
+   * The text in the empty field.
+   */
+  placeholder?: string
+  /**
+   * The text in the field.
+   */
+  value: string
+  /**
+   * Called when the user types, and with an empty string when Escape clears the field.
+   */
+  onChange: (event: SyntheticEvent, value: string) => void
+  /**
+   * Read by screen readers when the user stops typing, for example "3 courses found".
+   */
+  resultsLabel?: string
+}
+
 type GlobalNavSubNavCommon = {
   /**
    * The heading of the panel.
@@ -127,6 +150,10 @@ type GlobalNavSubNavCommon = {
    * A loading or error screen in place of `items` or `renderContent`, for content that the app loads.
    */
   status?: GlobalNavSubNavStatus
+  /**
+   * A search field above the items or content, for long lists. The app filters the items.
+   */
+  search?: GlobalNavSubNavSearch
   /**
    * Content under the scrolling area that stays visible, for example a link to all items or pagination.
    */
@@ -409,6 +436,7 @@ export type {
   GlobalNavSubNav,
   GlobalNavSubNavItem,
   GlobalNavSubNavStatus,
+  GlobalNavSubNavSearch,
   GlobalNavLogo,
   GlobalNavAccount,
   GlobalNavAccountItem,

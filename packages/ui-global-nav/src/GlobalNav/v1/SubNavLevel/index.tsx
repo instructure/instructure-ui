@@ -41,6 +41,7 @@ import { callRenderProp } from '@instructure/ui-react-utils'
 
 import type { GlobalNavSubNavStatus } from '../props.js'
 import { SubNavItem } from '../SubNavItem/index.js'
+import { SubNavSearch } from '../SubNavSearch/index.js'
 import { SubNavStatus } from '../SubNavStatus/index.js'
 import type { SubNavLevelProps } from './props.js'
 import generateStyle from './styles.js'
@@ -198,6 +199,9 @@ const SubNavLevel = (props: SubNavLevelProps) => {
       </h2>
       <div css={styles?.divider} />
       <div ref={bodyRef} css={styles?.body}>
+        {subNav.search && (
+          <SubNavSearch search={subNav.search} onClose={onClose} />
+        )}
         {subNav.status ? (
           <SubNavStatus
             // a new screen remounts, which restarts the loading delay and announces it again
