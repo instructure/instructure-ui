@@ -421,6 +421,113 @@ const Example = () => {
 render(<Example />)
 ```
 
+### Search
+
+Set `search` on a SubNav with a long list, for example 20 or more items. `GlobalNav` shows a search field above the items and calls `onChange` as the user types. The app filters the items, in the browser or on its server, and passes them back. `resultsLabel` tells screen readers how many items match. Show "no results" with `renderContent`, and a count or a "Show more" button with `renderFooter`. Clear `value` when the SubNav closes.
+
+Courses has 30 made-up courses, shown 10 at a time.
+
+```js
+---
+type: example
+---
+const Example = () => {
+  const [collapsed, setCollapsed] = React.useState(false)
+  const [openSubNav, setOpenSubNav] = React.useState()
+  const [query, setQuery] = React.useState('')
+  const [shown, setShown] = React.useState(10)
+
+  const courses = ['Biology', 'Chemistry', 'History', 'Algebra', 'Literature', 'Physics']
+    .flatMap((subject) => [101, 201, 301, 401, 501].map((level) => `${subject} ${level}`))
+  // a real app may search on its server instead
+  const matches = courses.filter((name) =>
+    name.toLowerCase().includes(query.trim().toLowerCase())
+  )
+  const visible = matches.slice(0, shown)
+
+  const items = [
+    {
+      itemID: 'courses',
+      icon: <BookOpenInstUIIcon />,
+      label: 'Courses',
+      subNav: {
+        title: 'Courses',
+        search: {
+          label: 'Search courses',
+          placeholder: 'Search',
+          value: query,
+          onChange: (_e, value) => {
+            setQuery(value)
+            setShown(10)
+          },
+          resultsLabel: query ? `${matches.length} courses found` : undefined
+        },
+        ...(matches.length > 0
+          ? {
+              items: visible.map((name) => ({
+                itemID: name,
+                label: name,
+                href: '#GlobalNav'
+              }))
+            }
+          : {
+              renderContent: () => (
+                <Text size="small" color="secondary">
+                  No courses match “{query}”.
+                </Text>
+              )
+            }),
+        renderFooter:
+          matches.length > shown
+            ? () => (
+                <View as="div">
+                  <View as="div" margin="0 0 small">
+                    <Text size="small" color="secondary">
+                      Showing {visible.length} of {matches.length} courses
+                    </Text>
+                  </View>
+                  <Button
+                    color="secondary"
+                    size="small"
+                    display="block"
+                    onClick={() => setShown(shown + 10)}
+                  >
+                    Show 10 more courses
+                  </Button>
+                </View>
+              )
+            : undefined
+      }
+    }
+  ]
+
+  return (
+    <View as="div" height="24rem">
+      <GlobalNav
+        label="Main navigation"
+        collapsed={collapsed}
+        onCollapse={(_e, isCollapsed) => setCollapsed(isCollapsed)}
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+        backLabel={(title) => `Back to ${title}`}
+        closeSubNavLabel="Close sub navigation"
+        expandSubNavLabel="Open sub navigation"
+        openSubNav={openSubNav}
+        onSubNavChange={(_e, itemID) => {
+          setOpenSubNav(itemID)
+          setQuery('')
+          setShown(10)
+        }}
+        logo={{ name: 'My app', href: '#GlobalNav' }}
+        items={items}
+      />
+    </View>
+  )
+}
+
+render(<Example />)
+```
+
 ### How it behaves
 
 - One SubNav is open at a time. Clicking its rail item again, its close handle or a rail item without a `subNav` closes it. A click with a modifier key, for example to open a link in a new tab, keeps it open.
@@ -435,4 +542,7 @@ render(<Example />)
 - A SubNav with a `status` opens at once. The loading screen shows only after 400 ms, so a fast load doesn't flicker. When the app removes the status, the content takes its place without moving focus, and screen readers hear `loadedLabel` if it is set.
 - Focus that was on an element the new content removed, for example the retry button, moves to the first item, else to the close handle.
 - Hover, focus and touch don't call `onRequestSubNavContent` for an item whose SubNav is already open, or when `GlobalNav` moves focus back to the item after closing its SubNav.
+- Escape in the search field clears it. In an empty field, Escape closes the SubNav.
+- The search field stays above the loading and error screens, so the user can keep typing.
+- `resultsLabel` is read half a second after the user stops typing, not when the panel opens.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.
