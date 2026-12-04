@@ -28,6 +28,7 @@ export type {
   GlobalNavSubNav,
   GlobalNavSubNavItem,
   GlobalNavSubNavStatus,
+  GlobalNavSubNavSearch,
   GlobalNavLogo,
   GlobalNavAccount,
   GlobalNavAccountItem,

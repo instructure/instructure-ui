@@ -189,6 +189,7 @@ export type {
   GlobalNavMainNavItem,
   GlobalNavSubNav,
   GlobalNavSubNavItem,
+  GlobalNavSubNavSearch,
   GlobalNavLogo,
   GlobalNavAccount,
   GlobalNavToggle,

@@ -22,7 +22,6 @@
  * SOFTWARE.
  */
 
-import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 
 import { useStyleNew } from '@instructure/emotion'
@@ -37,10 +36,6 @@ import { Text } from '@instructure/ui-text/latest'
 import type { SubNavStatusProps } from './props.js'
 import generateStyle from './styles.js'
 
-// a load that finishes sooner shows and announces nothing, so a fast panel doesn't flicker
-// the default announcementDelay of SkeletonLoader, so both loading screens wait the same time
-const LOADING_DELAY = 400
-
 /**
 ---
 private: true
@@ -48,20 +43,12 @@ id: GlobalNav.SubNavStatus
 ---
 **/
 const SubNavStatus = (props: SubNavStatusProps) => {
-  const { status } = props
+  const { status, loadingVisible } = props
 
   const styles = useStyleNew({
     generateStyle,
     componentId: 'SubNav'
   })
-
-  const [loadingVisible, setLoadingVisible] = useState(false)
-
-  useEffect(() => {
-    if (status.type !== 'loading') return undefined
-    const timeout = setTimeout(() => setLoadingVisible(true), LOADING_DELAY)
-    return () => clearTimeout(timeout)
-  }, [status.type])
 
   if (status.type === 'loading') {
     return (

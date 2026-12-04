@@ -421,10 +421,150 @@ const Example = () => {
 render(<Example />)
 ```
 
+### Search
+
+Set `search` on the SubNav of a rail item with a long list of `items`. `GlobalNav` shows a search field above the items and calls `onChange` as the user types. The app filters the items, in the browser or on its server, and passes them back. While a search runs, keep passing the current items with a loading `status`, so a fast search doesn't empty the list. `resultsLabel` tells screen readers how many items match. With server search, leave `resultsLabel` unset until the results arrive, and leave out `loadedLabel`, because `resultsLabel` already tells the result. Show "no results", a count or a "Show more" button with `renderAfterItems`, which scrolls with the items. Clear `value` when the SubNav closes.
+
+Courses has a link to all courses and 30 made-up courses, shown 10 at a time. The search answers in about a second. The icon stands in for an illustration.
+
+```js
+---
+type: example
+---
+const Example = () => {
+  const courses = ['Biology', 'Chemistry', 'History', 'Algebra', 'Literature', 'Physics']
+    .flatMap((subject) => [101, 201, 301, 401, 501].map((level) => `${subject} ${level}`))
+
+  const [collapsed, setCollapsed] = React.useState(false)
+  const [openSubNav, setOpenSubNav] = React.useState()
+  const [query, setQuery] = React.useState('')
+  // the last finished search, which stays in the list while the next one runs
+  const [result, setResult] = React.useState({ query: '', matches: courses })
+  const searching = query !== result.query
+  const [shown, setShown] = React.useState(10)
+
+  // a real app searches on its server here, the example only waits, except for an empty field
+  React.useEffect(() => {
+    const search = query.trim().toLowerCase()
+    const timeout = setTimeout(
+      () => setResult({ query, matches: courses.filter((name) => name.toLowerCase().includes(search)) }),
+      search ? 1000 : 0
+    )
+    return () => clearTimeout(timeout)
+  }, [query])
+
+  const visible = result.matches.slice(0, shown)
+
+  // a layout effect runs before GlobalNav moves focus from the removed "Show more" button to the search field
+  React.useLayoutEffect(() => {
+    if (shown > 10) {
+      document.getElementById(`course-${shown - 10}`)?.focus()
+    }
+  }, [shown])
+
+  const noResults = () => (
+    <Flex direction="column" alignItems="center" textAlign="center" gap="general.spaceSm">
+      <SearchXInstUIIcon size="illu-md" />
+      <Heading variant="label" level="h3">
+        No courses found
+      </Heading>
+      <Text variant="legend" color="secondary">
+        Nothing matches “{result.query}”. Check the spelling or try another name.
+      </Text>
+    </Flex>
+  )
+
+  const showMore = () => (
+    <View as="div">
+      <View as="div" margin="0 0 small">
+        <Text size="small" color="secondary">
+          Showing {visible.length} of {result.matches.length} courses
+        </Text>
+      </View>
+      <Button
+        color="secondary"
+        size="small"
+        display="block"
+        onClick={() => setShown(shown + 10)}
+      >
+        Show 10 more courses
+      </Button>
+    </View>
+  )
+
+  const items = [
+    {
+      itemID: 'courses',
+      icon: <BookOpenInstUIIcon />,
+      label: 'Courses',
+      subNav: {
+        title: 'Courses',
+        search: {
+          label: 'Search courses',
+          placeholder: 'Search',
+          value: query,
+          onChange: (_e, value) => {
+            setQuery(value)
+            setShown(10)
+          },
+          resultsLabel:
+            query && !searching
+              ? `${result.matches.length} ${result.matches.length === 1 ? 'course' : 'courses'} found`
+              : undefined
+        },
+        status: searching
+          ? { type: 'loading', label: 'Loading search results' }
+          : undefined,
+        items: [
+          { itemID: 'all-courses', label: 'All courses', href: '#GlobalNav' },
+          ...visible.map((name, index) => ({
+            itemID: name,
+            label: name,
+            href: '#GlobalNav',
+            elementProps: { id: `course-${index}` }
+          }))
+        ],
+        renderAfterItems:
+          result.matches.length === 0
+            ? noResults
+            : result.matches.length > shown
+              ? showMore
+              : undefined
+      }
+    }
+  ]
+
+  return (
+    <View as="div" height="24rem">
+      <GlobalNav
+        label="Main navigation"
+        collapsed={collapsed}
+        onCollapse={(_e, isCollapsed) => setCollapsed(isCollapsed)}
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+        backLabel={(title) => `Back to ${title}`}
+        closeSubNavLabel="Close sub navigation"
+        expandSubNavLabel="Open sub navigation"
+        openSubNav={openSubNav}
+        onSubNavChange={(_e, itemID) => {
+          setOpenSubNav(itemID)
+          setQuery('')
+          setShown(10)
+        }}
+        logo={{ name: 'My app', href: '#GlobalNav' }}
+        items={items}
+      />
+    </View>
+  )
+}
+
+render(<Example />)
+```
+
 ### How it behaves
 
 - One SubNav is open at a time. Clicking its rail item again, its close handle or a rail item without a `subNav` closes it. A click with a modifier key, for example to open a link in a new tab, keeps it open.
-- Opening a SubNav or a deeper level moves focus to its first item, to the first focusable element of custom content, or else to the close handle. Back returns focus to the item that opened the level, and closing returns it to the rail item. Focus doesn't move when the app sets `openSubNav` itself.
+- Opening a SubNav or a deeper level moves focus to its search field, to its first item, to the first focusable element of custom content, or else to the close handle. Back returns focus to the item that opened the level, and closing returns it to the rail item. Focus doesn't move when the app sets `openSubNav` itself.
 - A SubNav opens on the level of its deepest `current` item.
 - Set `current` on the rail item of the current page's section. Closing its SubNav then leaves a narrow strip that opens it again on click. Other SubNavs close completely.
 - The SubNav of the current page's section has a collapse handle, named by `collapseSubNavLabel`. Other SubNavs have a close button, named by `closeSubNavLabel`.
@@ -432,7 +572,9 @@ render(<Example />)
 - The back button shows the title of the level it returns to, and `backLabel` gets that title for the screen reader text, for example "Back to Courses".
 - `renderContent` shows any content in place of `items`, inside the panel frame. Use it for content that can't be navigation items yet, for example while migrating an existing product.
 - `account.renderContent` shows any content above the account `items`, inside the panel.
-- A SubNav with a `status` opens at once. The loading screen shows only after 400 ms, so a fast load doesn't flicker. When the app removes the status, the content takes its place without moving focus, and screen readers hear `loadedLabel` if it is set.
-- Focus that was on an element the new content removed, for example the retry button, moves to the first item, else to the close handle.
+- A SubNav with a `status` opens at once. The loading screen shows only after 400 ms, and the items or content stay until then, so a fast load doesn't flicker. When the app removes the status, the content takes its place without moving focus, and screen readers hear `loadedLabel` if it is set.
+- Focus that was on an element the new content removed, for example the retry button, moves to the search field, else to the first item, else to the close handle.
 - Hover, focus and touch don't call `onRequestSubNavContent` for an item whose SubNav is already open, or when `GlobalNav` moves focus back to the item after closing its SubNav.
+- The search field stays in view above the list and the loading and error screens, so the user can keep typing.
+- `resultsLabel` is read 400 ms after the text or the label last changes, not when the panel opens.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.
