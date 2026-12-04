@@ -69,7 +69,14 @@ type SubNavLevelProps = {
 }
 
 type SubNavLevelStyle = ComponentStyle<
-  'level' | 'header' | 'back' | 'title' | 'divider' | 'body' | 'items'
+  | 'level'
+  | 'header'
+  | 'back'
+  | 'title'
+  | 'divider'
+  | 'body'
+  | 'items'
+  | 'footer'
 >
 
 export type { SubNavLevelProps, SubNavLevelStyle }

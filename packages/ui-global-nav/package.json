@@ -37,6 +37,7 @@
     "@instructure/ui-menu": "workspace:*",
     "@instructure/ui-pill": "workspace:*",
     "@instructure/ui-react-utils": "workspace:*",
+    "@instructure/ui-spinner": "workspace:*",
     "@instructure/ui-text": "workspace:*",
     "@instructure/ui-themes": "workspace:*",
     "@instructure/ui-tooltip": "workspace:*",

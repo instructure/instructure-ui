@@ -46,7 +46,15 @@ id: GlobalNav.AccountItem
 ---
 **/
 const AccountItem = (props: AccountItemProps) => {
-  const { account, collapsed, open, panelId, onActivate, elementRef } = props
+  const {
+    account,
+    collapsed,
+    open,
+    panelId,
+    onActivate,
+    elementRef,
+    contentRequestHandlers
+  } = props
   const current = !!account.current
 
   const styles = useStyleNew({
@@ -121,6 +129,7 @@ const AccountItem = (props: AccountItemProps) => {
     <button
       // InstUI's own props come last, so the app can't override them
       {...account.elementProps}
+      {...contentRequestHandlers}
       type="button"
       ref={elementRef}
       css={styles?.item}

@@ -27,6 +27,7 @@ import type { MouseEvent } from 'react'
 import type { ComponentStyle } from '@instructure/emotion'
 
 import type { GlobalNavMainNavItem } from '../props.js'
+import type { ContentRequestHandlers } from '../utils/useSubNavContentRequest.js'
 
 type MainNavItemProps = {
   /**
@@ -56,6 +57,10 @@ type MainNavItemProps = {
    * Called with the link or button element of the item.
    */
   elementRef: (element: HTMLElement | null) => void
+  /**
+   * Hover, focus and touch handlers that call `onRequestSubNavContent` of `GlobalNav`.
+   */
+  contentRequestHandlers?: ContentRequestHandlers
 }
 
 type MainNavItemStyle = ComponentStyle<

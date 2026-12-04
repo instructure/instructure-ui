@@ -47,6 +47,9 @@
       "path": "../ui-react-utils/tsconfig.build.json"
     },
     {
+      "path": "../ui-spinner/tsconfig.build.json"
+    },
+    {
       "path": "../ui-text/tsconfig.build.json"
     },
     {
