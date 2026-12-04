@@ -2,6 +2,7 @@
 title: Upgrade guide for new theming
 category: Upgrading
 order: 2
+relevantForAI: true
 ---
 
 # Upgrade Guide to the /v11_7 components

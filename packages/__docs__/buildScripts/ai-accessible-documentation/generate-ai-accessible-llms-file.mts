@@ -85,7 +85,11 @@ function generateAIAccessibleLlmsFile(
       const sectionTitle = sectionData.title || sectionKey
 
       // Only process these specific sections
-      if (!['Getting Started', 'Guides', 'Patterns'].includes(sectionTitle)) {
+      if (
+        !['Getting Started', 'Guides', 'Patterns', 'Upgrading'].includes(
+          sectionTitle
+        )
+      ) {
         return
       }
 
@@ -95,11 +99,7 @@ function generateAIAccessibleLlmsFile(
         const uniqueDocs = [...new Set(sectionData.docs)]
         uniqueDocs.forEach((doc) => {
           // Skip unnecessary documents
-          if (
-            doc === 'CODE_OF_CONDUCT' ||
-            doc === 'LICENSE' ||
-            doc.includes('upgrade-guide')
-          ) {
+          if (doc === 'CODE_OF_CONDUCT' || doc === 'LICENSE') {
             return
           }
           const displayName = doc
