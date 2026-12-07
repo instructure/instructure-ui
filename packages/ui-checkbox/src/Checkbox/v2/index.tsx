@@ -381,6 +381,9 @@ export class CheckboxBase extends Component<CheckboxProps, CheckboxState> {
             htmlFor={this.id}
             css={styles?.control}
             onMouseDown={(e) => {
+              // Skipped while a text range is selected: Chrome does not forward the
+              // label click to the input when mousedown was cancelled.
+              if (window.getSelection()?.isCollapsed === false) return
               e.preventDefault()
               this._input?.focus()
             }}
