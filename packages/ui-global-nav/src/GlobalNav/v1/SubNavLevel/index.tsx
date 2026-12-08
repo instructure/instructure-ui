@@ -22,10 +22,11 @@
  * SOFTWARE.
  */
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FocusEvent, SyntheticEvent } from 'react'
 
 import { useStyleNew } from '@instructure/emotion'
+import { ScreenReaderContent } from '@instructure/ui-a11y-content'
 import {
   CloseButton,
   CondensedButton,
@@ -38,7 +39,9 @@ import {
 } from '@instructure/ui-icons'
 import { callRenderProp } from '@instructure/ui-react-utils'
 
+import type { GlobalNavSubNavStatus } from '../props.js'
 import { SubNavItem } from '../SubNavItem/index.js'
+import { SubNavStatus } from '../SubNavStatus/index.js'
 import type { SubNavLevelProps } from './props.js'
 import generateStyle from './styles.js'
 
@@ -97,6 +100,37 @@ const SubNavLevel = (props: SubNavLevelProps) => {
       }
     }
   }, [focusIntentRef])
+
+  // new content from the app, for example when loading ends, removes the focused element without a blur event
+  useEffect(() => {
+    const root = rootRef.current
+    if (
+      focusInsideRef.current &&
+      root &&
+      !root.contains(document.activeElement)
+    ) {
+      ;(
+        (findTabbable(bodyRef.current)[0] as HTMLElement | undefined) ??
+        closeRef.current
+      )?.focus()
+    }
+  })
+
+  // the region mounts empty with the level, because screen readers skip a region that appears with its message
+  const [loadedAnnouncement, setLoadedAnnouncement] = useState('')
+  const previousStatusRef = useRef<GlobalNavSubNavStatus | undefined>(
+    subNav.status
+  )
+  useEffect(() => {
+    const previous = previousStatusRef.current
+    previousStatusRef.current = subNav.status
+    if (subNav.status) {
+      // a region reads only changes, so the next load needs an empty one to announce the same text
+      setLoadedAnnouncement('')
+    } else if (previous?.type === 'loading') {
+      setLoadedAnnouncement(previous.loadedLabel ?? '')
+    }
+  }, [subNav.status])
 
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     focusInsideRef.current = event.currentTarget.contains(
@@ -164,27 +198,41 @@ const SubNavLevel = (props: SubNavLevelProps) => {
       </h2>
       <div css={styles?.divider} />
       <div ref={bodyRef} css={styles?.body}>
-        {subNav.renderContent !== undefined
-          ? callRenderProp(subNav.renderContent)
-          : items.length > 0 && (
-              <ul css={styles?.items}>
-                {items.map((item) => (
-                  <SubNavItem
-                    key={item.itemID}
-                    item={item}
-                    elementRef={(element) => {
-                      if (element) {
-                        itemRefs.current.set(item.itemID, element)
-                      } else {
-                        itemRefs.current.delete(item.itemID)
-                      }
-                    }}
-                    onDrillIn={onDrillIn}
-                  />
-                ))}
-              </ul>
-            )}
+        {subNav.status ? (
+          <SubNavStatus
+            // a new screen remounts, which restarts the loading delay and announces it again
+            key={subNav.status.type}
+            status={subNav.status}
+          />
+        ) : subNav.renderContent !== undefined ? (
+          callRenderProp(subNav.renderContent)
+        ) : (
+          items.length > 0 && (
+            <ul css={styles?.items}>
+              {items.map((item) => (
+                <SubNavItem
+                  key={item.itemID}
+                  item={item}
+                  elementRef={(element) => {
+                    if (element) {
+                      itemRefs.current.set(item.itemID, element)
+                    } else {
+                      itemRefs.current.delete(item.itemID)
+                    }
+                  }}
+                  onDrillIn={onDrillIn}
+                />
+              ))}
+            </ul>
+          )
+        )}
       </div>
+      {subNav.renderFooter !== undefined && (
+        <div css={styles?.footer}>{callRenderProp(subNav.renderFooter)}</div>
+      )}
+      <ScreenReaderContent role="status">
+        {loadedAnnouncement}
+      </ScreenReaderContent>
     </div>
   )
 }

@@ -96,11 +96,44 @@ type GlobalNavAccountItem = Omit<GlobalNavSubNavItem, 'subNav'> & {
   icon?: Renderable
 }
 
-type GlobalNavSubNavWithItems = {
+type GlobalNavSubNavStatus =
+  | {
+      type: 'loading'
+      /**
+       * The text under the spinner, also read by screen readers.
+       */
+      label: string
+      /**
+       * Read by screen readers when the app removes the loading status.
+       */
+      loadedLabel?: string
+    }
+  | {
+      type: 'error'
+      title: string
+      message?: string
+      retry?: {
+        label: string
+        onClick: (event: MouseEvent<HTMLElement>) => void
+      }
+    }
+
+type GlobalNavSubNavCommon = {
   /**
    * The heading of the panel.
    */
   title: string
+  /**
+   * A loading or error screen in place of `items` or `renderContent`, for content that the app loads.
+   */
+  status?: GlobalNavSubNavStatus
+  /**
+   * Content under the scrolling area that stays visible, for example a link to all items or pagination.
+   */
+  renderFooter?: Renderable
+}
+
+type GlobalNavSubNavWithItems = GlobalNavSubNavCommon & {
   /**
    * The links of the panel, and buttons that open a deeper level.
    */
@@ -108,11 +141,7 @@ type GlobalNavSubNavWithItems = {
   renderContent?: never
 }
 
-type GlobalNavSubNavWithContent = {
-  /**
-   * The heading of the panel.
-   */
-  title: string
+type GlobalNavSubNavWithContent = GlobalNavSubNavCommon & {
   /**
    * Any content in place of `items`, inside the panel frame.
    */
@@ -323,6 +352,10 @@ type GlobalNavOwnProps = {
    */
   onSubNavChange?: (event: SyntheticEvent, itemID: string | undefined) => void
   /**
+   * Called when the user opens the SubNav of a rail item or the account, and earlier when the pointer or focus stays on the item for 200 ms or the user touches it, so the app can load the content.
+   */
+  onRequestSubNavContent?: (event: SyntheticEvent, itemID: string) => void
+  /**
    * The rail items, top to bottom.
    */
   items: GlobalNavMainNavItem[]
@@ -362,6 +395,7 @@ const allowedProps: AllowedPropKeys = [
   'expandSubNavLabel',
   'openSubNav',
   'onSubNavChange',
+  'onRequestSubNavContent',
   'items',
   'logo',
   'account'
@@ -374,6 +408,7 @@ export type {
   GlobalNavMainNavItem,
   GlobalNavSubNav,
   GlobalNavSubNavItem,
+  GlobalNavSubNavStatus,
   GlobalNavLogo,
   GlobalNavAccount,
   GlobalNavAccountItem,

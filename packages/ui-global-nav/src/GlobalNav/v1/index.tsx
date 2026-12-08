@@ -42,6 +42,7 @@ import { InstitutionLogo } from './InstitutionLogo/index.js'
 import { MainNavItem } from './MainNavItem/index.js'
 import { SubNav } from './SubNav/index.js'
 import type { FocusIntent } from './SubNav/props.js'
+import { useSubNavContentRequest } from './utils/useSubNavContentRequest.js'
 
 // React 18 warns about useLayoutEffect on the server, where there is no layout to measure
 const useClientLayoutEffect =
@@ -67,6 +68,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       expandSubNavLabel,
       openSubNav,
       onSubNavChange,
+      onRequestSubNavContent,
       items,
       logo,
       account,
@@ -117,6 +119,9 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     const headerRef = useRef<HTMLDivElement>(null)
     const collapseButtonRef = useRef<Element | null>(null)
 
+    const { getContentRequestHandlers, skipNextFocus } =
+      useSubNavContentRequest(onRequestSubNavContent, openSubNav)
+
     // the SubNav buttons line up with the rail's collapse button, whose position depends on the logo
     const updateCollapseButtonTop = () => {
       const rail = railRef.current
@@ -163,7 +168,11 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
         closedID !== undefined &&
         (intent?.target === 'trigger' || intent?.target === 'rescue')
       ) {
-        triggerRefs.current.get(closedID)?.focus()
+        const trigger = triggerRefs.current.get(closedID)
+        if (trigger && trigger !== document.activeElement) {
+          skipNextFocus()
+          trigger.focus()
+        }
       }
     })
 
@@ -173,6 +182,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
         ? { target: 'first' }
         : { target: 'trigger' }
       onSubNavChange?.(event, next)
+      if (next) onRequestSubNavContent?.(event, next)
     }
 
     const handleItemActivate = (
@@ -200,6 +210,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       if (!currentSectionID) return
       focusIntentRef.current = { target: 'first' }
       onSubNavChange?.(event, currentSectionID)
+      onRequestSubNavContent?.(event, currentSectionID)
     }
 
     return (
@@ -235,6 +246,11 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
                     openPanel?.itemID === item.itemID ? subNavId : undefined
                   }
                   onActivate={handleItemActivate}
+                  contentRequestHandlers={
+                    item.subNav
+                      ? getContentRequestHandlers(item.itemID)
+                      : undefined
+                  }
                   elementRef={(element) => {
                     if (element) {
                       triggerRefs.current.set(item.itemID, element)
@@ -255,6 +271,9 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
                     openPanel?.itemID === account.itemID ? subNavId : undefined
                   }
                   onActivate={(event) => toggleSubNav(event, account.itemID)}
+                  contentRequestHandlers={getContentRequestHandlers(
+                    account.itemID
+                  )}
                   elementRef={(element) => {
                     if (element) {
                       triggerRefs.current.set(account.itemID, element)

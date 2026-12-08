@@ -25,10 +25,11 @@
 import { createRef } from 'react'
 import { render } from 'vitest-browser-react'
 import { page } from 'vitest/browser'
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { runAxeCheck } from '@instructure/ui-axe-check'
 
 import { GlobalNav } from '@instructure/ui-global-nav/latest'
+import type { GlobalNavSubNavStatus } from '@instructure/ui-global-nav/latest'
 
 const requiredProps = {
   label: 'Main navigation',
@@ -43,7 +44,18 @@ const requiredProps = {
   logo: { name: 'Canvas' }
 }
 
+const coursesItem = (status?: GlobalNavSubNavStatus) => ({
+  itemID: 'courses',
+  icon: null,
+  label: 'Courses',
+  subNav: { title: 'Courses', status, items: [] }
+})
+
 describe('<GlobalNav />', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('should render a navigation landmark named by the label', async () => {
     await render(<GlobalNav {...requiredProps} />)
     const nav = page.getByRole('navigation', { name: 'Main navigation' })
@@ -60,5 +72,65 @@ describe('<GlobalNav />', () => {
     const { container } = await render(<GlobalNav {...requiredProps} />)
     const axeCheck = await runAxeCheck(container)
     expect(axeCheck).toBe(true)
+  })
+
+  it('should wait before showing and announcing the loading status', async () => {
+    vi.useFakeTimers()
+    const { container } = await render(
+      <GlobalNav
+        {...requiredProps}
+        items={[coursesItem({ type: 'loading', label: 'Loading courses' })]}
+        openSubNav="courses"
+      />
+    )
+    const status = container.querySelector('[role="status"]')
+
+    await vi.advanceTimersByTimeAsync(399)
+    expect(container.textContent).not.toContain('Loading courses')
+
+    await vi.advanceTimersByTimeAsync(1)
+    expect(status?.textContent).toBe('Loading courses')
+  })
+
+  it('should call the retry of the error status', async () => {
+    const onClick = vi.fn()
+    await render(
+      <GlobalNav
+        {...requiredProps}
+        items={[
+          coursesItem({
+            type: 'error',
+            title: "Courses didn't load",
+            retry: { label: 'Try again', onClick }
+          })
+        ]}
+        openSubNav="courses"
+      />
+    )
+
+    await page.getByRole('button', { name: 'Try again' }).click()
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('should call onRequestSubNavContent when focus rests on an item', async () => {
+    vi.useFakeTimers()
+    const onRequestSubNavContent = vi.fn()
+    await render(
+      <GlobalNav
+        {...requiredProps}
+        items={[coursesItem()]}
+        onRequestSubNavContent={onRequestSubNavContent}
+      />
+    )
+
+    page.getByRole('button', { name: 'Courses' }).element().focus()
+    await vi.advanceTimersByTimeAsync(199)
+    expect(onRequestSubNavContent).not.toHaveBeenCalled()
+
+    await vi.advanceTimersByTimeAsync(1)
+    expect(onRequestSubNavContent).toHaveBeenCalledWith(
+      expect.anything(),
+      'courses'
+    )
   })
 })

@@ -43,7 +43,15 @@ id: GlobalNav.MainNavItem
 ---
 **/
 const MainNavItem = (props: MainNavItemProps) => {
-  const { item, collapsed, open, subNavId, onActivate, elementRef } = props
+  const {
+    item,
+    collapsed,
+    open,
+    subNavId,
+    onActivate,
+    elementRef,
+    contentRequestHandlers
+  } = props
   const current = !!item.current
 
   const styles = useStyleNew({
@@ -108,7 +116,12 @@ const MainNavItem = (props: MainNavItemProps) => {
     )
   } else {
     element = (
-      <button {...mergedProps} ref={elementRef} css={styles?.item}>
+      <button
+        {...mergedProps}
+        {...contentRequestHandlers}
+        ref={elementRef}
+        css={styles?.item}
+      >
         {content}
       </button>
     )

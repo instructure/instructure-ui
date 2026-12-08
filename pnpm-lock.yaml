@@ -2344,6 +2344,9 @@ importers:
       '@instructure/ui-react-utils':
         specifier: workspace:*
         version: link:../ui-react-utils
+      '@instructure/ui-spinner':
+        specifier: workspace:*
+        version: link:../ui-spinner
       '@instructure/ui-text':
         specifier: workspace:*
         version: link:../ui-text
