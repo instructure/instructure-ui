@@ -49,7 +49,7 @@ const getTransitionTime = (element: Element | null) => {
  * ---
  * private: true
  * ---
- * Returns the phase of the rail's collapse animation. The full DOM stays while the rail collapses and comes back at the collapsed sizes before it expands, so CSS transitions can run both ways
+ * Returns the phase of a collapse animation, of the rail or of the SubNav panel. The full DOM stays while it collapses and comes back at the collapsed sizes before it expands, so CSS transitions can run both ways
  */
 const useCollapsePhase = (
   collapsed: boolean,
