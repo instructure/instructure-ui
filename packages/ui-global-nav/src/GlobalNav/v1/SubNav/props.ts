@@ -74,6 +74,22 @@ type SubNavProps = {
    * The focus move that the user asked for, shared with GlobalNav.
    */
   focusIntentRef: MutableRefObject<FocusIntent | undefined>
+  /**
+   * Whether the panel has its closed width, at the start of the open animation and during the close animation.
+   */
+  shut: boolean
+  /**
+   * Whether the strip replaces the closed panel, so the panel closes to the strip's width.
+   */
+  toStrip: boolean
+  /**
+   * Whether the panel is animating between closed and open.
+   */
+  animating: boolean
+  /**
+   * Whether the panel only stays for its close animation, which it runs without its content.
+   */
+  closing: boolean
 }
 
 type SubNavStyle = ComponentStyle<'subNav'>

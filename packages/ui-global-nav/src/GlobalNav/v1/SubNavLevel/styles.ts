@@ -48,6 +48,8 @@ const generateStyle = (
       flexDirection: 'column',
       flex: 1,
       minHeight: 0,
+      // the open panel's width without its border, so the animating panel clips the level instead of reflowing it
+      minWidth: `calc(${componentTheme.width} - 0.0625rem)`,
       boxSizing: 'border-box',
       gap: componentTheme.gap,
       padding: componentTheme.padding,

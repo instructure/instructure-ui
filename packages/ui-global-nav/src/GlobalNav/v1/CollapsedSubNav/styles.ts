@@ -24,6 +24,7 @@
 
 import { calcFocusOutlineStyles } from '@instructure/emotion'
 import type { NewComponentTypes, SharedTokens } from '@instructure/ui-themes'
+import { toggleTransition } from '../utils/toggleTransition.js'
 import type { CollapsedSubNavStyle } from './props.js'
 
 /**
@@ -42,6 +43,14 @@ const generateStyle = (
 ): CollapsedSubNavStyle => {
   // SubNav has no border width token
   const borderWidth = '0.0625rem'
+  const focusStyles = calcFocusOutlineStyles(
+    {
+      ...sharedTokens.focusOutline,
+      // an outside ring would cover the main nav divider and the card border
+      inset: `calc(-1 * ${sharedTokens.focusOutline.width})`
+    },
+    { focusPosition: 'inset' }
+  )
 
   return {
     collapsedSubNav: {
@@ -51,7 +60,7 @@ const generateStyle = (
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
-      // the strip widens on hover, and the icon moves out with its outer edge
+      // the strip widens on hover and focus, and the icon moves out with its outer edge
       alignItems: 'flex-end',
       margin: 0,
       padding: 0,
@@ -64,15 +73,9 @@ const generateStyle = (
       backgroundColor: componentTheme.backgroundColor,
       color: componentTheme.textColor,
       cursor: 'pointer',
-      ...calcFocusOutlineStyles(
-        {
-          ...sharedTokens.focusOutline,
-          // an outside ring would cover the main nav divider and the card border
-          inset: `calc(-1 * ${sharedTokens.focusOutline.width})`
-        },
-        { focusPosition: 'inset' }
-      ),
-      '&:hover': {
+      ...focusStyles,
+      transition: `${focusStyles.transition}, ${toggleTransition('width')}`,
+      '&:hover, &:focus': {
         width: componentTheme.minimizedHoverWidth
       }
     },

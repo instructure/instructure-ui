@@ -62,6 +62,12 @@ const generateStyle = (
         : collapsed
         ? componentTheme.minimizedminWidth
         : componentTheme.minWidth,
+      // the SubNav opens from nothing, so the fit-content width would start below the fixed one
+      ...(subNavOpen && {
+        minWidth: collapsed
+          ? componentTheme.minimizedminWidth
+          : componentTheme.minWidth
+      }),
       flexShrink: 0,
       height: '100%',
       boxSizing: 'border-box',
