@@ -578,3 +578,5 @@ render(<Example />)
 - The search field stays in view above the list and the loading and error screens, so the user can keep typing.
 - `resultsLabel` is read 400 ms after the text or the label last changes, not when the panel opens.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.
+- The rail collapses and expands with an animation as long as the `toggleTransition` theme variable.
+- When the user asks for reduced motion in the operating system (`prefers-reduced-motion`), nothing animates.

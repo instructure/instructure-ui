@@ -39,6 +39,14 @@ type MainNavItemProps = {
    */
   collapsed: boolean
   /**
+   * Whether the item has its collapsed width, which also covers the parts of the animation where the full content is shown.
+   */
+  compact: boolean
+  /**
+   * Whether the rail is animating between collapsed and expanded.
+   */
+  animating: boolean
+  /**
    * Whether the SubNav of the item is open.
    */
   open: boolean
@@ -64,7 +72,13 @@ type MainNavItemProps = {
 }
 
 type MainNavItemStyle = ComponentStyle<
-  'item' | 'icon' | 'badge' | 'label' | 'chevron' | 'tooltipTrigger'
+  | 'item'
+  | 'icon'
+  | 'badge'
+  | 'label'
+  | 'inlineBadge'
+  | 'chevron'
+  | 'tooltipTrigger'
 >
 
 export type { MainNavItemProps, MainNavItemStyle }
