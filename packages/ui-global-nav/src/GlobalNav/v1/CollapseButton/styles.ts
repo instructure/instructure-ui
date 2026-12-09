@@ -24,6 +24,7 @@
 
 import type { NewComponentTypes } from '@instructure/ui-themes'
 import { calcBandFocusStyles } from '../utils/calcBandFocusStyles.js'
+import { toggleTransition } from '../utils/toggleTransition.js'
 import type {
   CollapseButtonMainNavItemStyle,
   CollapseButtonSizeStyle,
@@ -31,7 +32,7 @@ import type {
 } from './props.js'
 
 type StyleParams = {
-  collapsed: boolean
+  compact: boolean
 }
 
 /**
@@ -47,13 +48,30 @@ const generateStyle = (
   componentTheme: ReturnType<NewComponentTypes['CollapseButton']>,
   params: StyleParams
 ): CollapseButtonStyle => {
-  const { collapsed } = params
+  const { compact } = params
 
   return {
+    space: {
+      label: 'collapseButton__space',
+      // the header cell after the logo's row and column, which holds the space in either direction
+      gridRow: 2,
+      gridColumn: 2,
+      width: compact
+        ? 0
+        : `calc(var(--globalNav-collapseButtonSize) + ${componentTheme.rightMargin})`,
+      height: compact ? 'var(--globalNav-collapseButtonSize)' : 0,
+      transition: toggleTransition('width', 'height')
+    },
     collapseButton: {
       label: 'collapseButton',
+      position: 'absolute',
+      top: compact ? '100%' : '50%',
+      transform: compact ? 'translateY(-100%)' : 'translateY(-50%)',
       // the collapsed rail centers the button
-      marginInlineEnd: collapsed ? 0 : componentTheme.rightMargin
+      insetInlineEnd: compact
+        ? 'calc(50% - var(--globalNav-collapseButtonSize) / 2)'
+        : componentTheme.rightMargin,
+      transition: toggleTransition('top', 'transform', 'inset-inline-end')
     },
     button: {
       label: 'collapseButton__button',
@@ -102,7 +120,12 @@ const generateMainNavItemStyle = (
 const generateSizeStyle = (
   componentTheme: ReturnType<NewComponentTypes['BaseButton']>
 ): CollapseButtonSizeStyle => {
+  // the space and the positioned button are siblings, and both need the size
+  const size = { '--globalNav-collapseButtonSize': componentTheme.smallHeight }
+
   return {
+    space: { label: 'collapseButton__space', ...size },
+    collapseButton: { label: 'collapseButton', ...size },
     button: {
       label: 'collapseButton__button',
       // the size of a small IconButton, CollapseButton has no size tokens
