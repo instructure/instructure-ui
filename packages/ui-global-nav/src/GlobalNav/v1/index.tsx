@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { forwardRef, useEffect, useRef, useState } from 'react'
 import type { MouseEvent, SyntheticEvent } from 'react'
 import { useStyleNew } from '@instructure/emotion'
 import { omitProps, useDeterministicId } from '@instructure/ui-react-utils'
@@ -44,10 +44,6 @@ import { SubNav } from './SubNav/index.js'
 import type { FocusIntent } from './SubNav/props.js'
 import { useSubNavContentRequest } from './utils/useSubNavContentRequest.js'
 import { useCollapsePhase } from './utils/useCollapsePhase.js'
-
-// React 18 warns about useLayoutEffect on the server, where there is no layout to measure
-const useClientLayoutEffect =
-  typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
 ---
@@ -135,39 +131,9 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     const focusIntentRef = useRef<FocusIntent>()
     const triggerRefs = useRef(new Map<string, HTMLElement>())
     const renderedSubNavRef = useRef<string>()
-    const headerRef = useRef<HTMLDivElement>(null)
-    const collapseButtonRef = useRef<Element | null>(null)
 
     const { getContentRequestHandlers, skipNextFocus } =
       useSubNavContentRequest(onRequestSubNavContent, openSubNav)
-
-    // the SubNav buttons line up with the rail's collapse button, whose position depends on the logo
-    const updateCollapseButtonTop = () => {
-      const rail = railRef.current
-      const button = collapseButtonRef.current
-      if (!rail || !button) return
-      const buttonRect = button.getBoundingClientRect()
-      const top =
-        buttonRect.top - rail.getBoundingClientRect().top - rail.clientTop
-      rail.style.setProperty('--globalNav-collapseButtonTop', `${top}px`)
-      rail.style.setProperty(
-        '--globalNav-collapseButtonHeight',
-        `${buttonRect.height}px`
-      )
-    }
-
-    // after every render, because the theme and the collapsed state move the button,
-    // and before paint, so a SubNav that is open on page load doesn't jump
-    useClientLayoutEffect(updateCollapseButtonTop)
-
-    // the header also resizes without a render, for example when the logo image loads
-    useEffect(() => {
-      const header = headerRef.current
-      if (!header || typeof ResizeObserver === 'undefined') return
-      const observer = new ResizeObserver(updateCollapseButtonTop)
-      observer.observe(header)
-      return () => observer.disconnect()
-    }, [])
 
     // the SubNav of the current page collapses to a strip, other SubNavs close completely
     const currentSectionID =
@@ -242,7 +208,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       >
         <div ref={railRef} css={styles?.rail}>
           <div css={mainNavStyles?.mainNav}>
-            <div ref={headerRef} css={mainNavStyles?.header}>
+            <div css={mainNavStyles?.header}>
               <InstitutionLogo
                 logo={logo}
                 collapsed={iconOnly}
@@ -255,9 +221,6 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
                 collapseLabel={collapseLabel}
                 expandLabel={expandLabel}
                 onCollapse={onCollapse}
-                elementRef={(element) => {
-                  collapseButtonRef.current = element
-                }}
               />
             </div>
             {!iconOnly && <div css={mainNavStyles?.divider} />}

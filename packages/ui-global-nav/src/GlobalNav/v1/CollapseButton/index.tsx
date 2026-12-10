@@ -42,14 +42,7 @@ id: GlobalNav.CollapseButton
 ---
 **/
 const CollapseButton = (props: CollapseButtonProps) => {
-  const {
-    collapsed,
-    compact,
-    collapseLabel,
-    expandLabel,
-    onCollapse,
-    elementRef
-  } = props
+  const { collapsed, compact, collapseLabel, expandLabel, onCollapse } = props
 
   const styles = useStyleNew({
     generateStyle,
@@ -77,7 +70,6 @@ const CollapseButton = (props: CollapseButtonProps) => {
       <div css={[styles?.collapseButton, sizeStyles?.collapseButton]}>
         <button
           type="button"
-          ref={elementRef}
           css={[styles?.button, sizeStyles?.button, mainNavItemStyles?.button]}
           onClick={(event) => onCollapse(event, !collapsed)}
         >
