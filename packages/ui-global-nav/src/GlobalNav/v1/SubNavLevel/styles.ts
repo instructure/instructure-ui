@@ -52,9 +52,7 @@ const generateStyle = (
       minWidth: `calc(${componentTheme.width} - 0.0625rem)`,
       boxSizing: 'border-box',
       gap: componentTheme.gap,
-      padding: componentTheme.padding,
-      // GlobalNav sets the variable, so the close handle lines up with the rail's collapse button
-      paddingTop: `var(--globalNav-collapseButtonTop, ${componentTheme.padding})`
+      padding: componentTheme.padding
     },
     header: {
       label: 'subNavLevel__header',

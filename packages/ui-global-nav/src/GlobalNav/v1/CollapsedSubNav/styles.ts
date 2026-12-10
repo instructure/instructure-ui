@@ -64,7 +64,7 @@ const generateStyle = (
       alignItems: 'flex-end',
       margin: 0,
       padding: 0,
-      paddingTop: `var(--globalNav-collapseButtonTop, ${componentTheme.minimizedVerticalPadding})`,
+      paddingTop: componentTheme.minimizedVerticalPadding,
       border: 'none',
       borderInlineStart: `${borderWidth} solid ${componentTheme.borderColor}`,
       // the strip is the end of the rail card, so it takes the card's end corners
@@ -85,9 +85,7 @@ const generateStyle = (
       alignItems: 'center',
       justifyContent: 'center',
       // the width of the strip at rest, so the icon is centered until the strip widens
-      width: `calc(${componentTheme.minimizedWidth} - ${borderWidth})`,
-      // the height of the rail's collapse button, so both icons share a center line
-      height: 'var(--globalNav-collapseButtonHeight)'
+      width: `calc(${componentTheme.minimizedWidth} - ${borderWidth})`
     }
   }
 }
