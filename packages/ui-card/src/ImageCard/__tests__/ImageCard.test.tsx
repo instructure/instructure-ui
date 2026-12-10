@@ -24,7 +24,7 @@
 
 import { render } from 'vitest-browser-react'
 import { page } from 'vitest/browser'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { InstUISettingsProvider } from '@instructure/emotion'
 import { runAxeCheck } from '@instructure/ui-axe-check'
 
@@ -313,6 +313,22 @@ describe('<ImageCard />', () => {
       await expect.poll(() => fontSizeOf(headingOf(container))).toBe(30)
       wrapper.style.width = BETWEEN
       await expect.poll(() => fontSizeOf(headingOf(container))).toBe(20)
+    })
+
+    it('should size the title before the resize observer reports', async () => {
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe = vi.fn()
+          disconnect = vi.fn()
+        }
+      )
+      try {
+        const { container } = await renderWithTitleSizes(ABOVE_LG)
+        expect(fontSizeOf(headingOf(container))).toBe(30)
+      } finally {
+        vi.unstubAllGlobals()
+      }
     })
 
     it('should switch size at the token breakpoints', async () => {
