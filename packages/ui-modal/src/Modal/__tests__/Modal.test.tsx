@@ -659,6 +659,61 @@ describe('<Modal />', () => {
       expect(onDismiss).not.toHaveBeenCalled()
     })
 
+    it('should not close when a stacked Modal is closed from inside', async () => {
+      const onDismiss = vi.fn()
+      const TestModal = () => {
+        const [nestedOpen, setNestedOpen] = useState(false)
+
+        return (
+          <Modal
+            label="modal"
+            open
+            onDismiss={onDismiss}
+            shouldCloseOnDocumentClick
+          >
+            <Modal.Body>
+              <Button
+                data-testid="open-nested-button"
+                onClick={() => setNestedOpen(true)}
+              >
+                Open nested
+              </Button>
+              <Modal
+                label="nested"
+                open={nestedOpen}
+                onDismiss={() => setNestedOpen(false)}
+                shouldCloseOnDocumentClick
+              >
+                <Modal.Body>
+                  <Button
+                    data-testid="close-nested-button"
+                    onClick={() => setNestedOpen(false)}
+                  >
+                    Close nested
+                  </Button>
+                </Modal.Body>
+              </Modal>
+            </Modal.Body>
+          </Modal>
+        )
+      }
+
+      await render(<TestModal />)
+      await userEvent.click(page.getByTestId('open-nested-button'))
+      await expect
+        .element(page.getByTestId('close-nested-button'))
+        .toBeVisible()
+
+      await userEvent.click(page.getByTestId('close-nested-button'))
+
+      await vi.waitFor(() =>
+        expect(
+          page.getByTestId('close-nested-button').query()
+        ).not.toBeInTheDocument()
+      )
+      expect(onDismiss).not.toHaveBeenCalled()
+    })
+
     it('should not close with shouldCloseOnDocumentClick when Tooltip inside is clicked on', async () => {
       await render(<TooltipModal renderTip="Tooltip!" />)
 
