@@ -42,6 +42,13 @@ export default defineConfig({
     viewportWidth: 1280,
     viewportHeight: 800,
     setupNodeEvents(on, config) {
+      on('before:browser:launch', (browser, launchOptions) => {
+        if (browser.name === 'electron') {
+          launchOptions.preferences.width = 1280
+          launchOptions.preferences.height = 8000
+        }
+        return launchOptions
+      })
       on('before:run', () => {
         writeFileSync(META_FILE, '{}')
         writeFileSync(A11Y_FILE, '{}')
