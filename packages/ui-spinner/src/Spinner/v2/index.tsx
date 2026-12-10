@@ -35,6 +35,10 @@ import { logError as error } from '@instructure/console'
 
 import { AISpinnerIcon } from './AISpinnerIcon.js'
 import generateStyle from './styles.js'
+import {
+  syncSpinnerAnimations,
+  syncSpinnerAnimationStart
+} from '../syncSpinnerAnimations.js'
 import type { SpinnerProps } from './props'
 import { allowedProps } from './props.js'
 
@@ -84,6 +88,8 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>((props, ref) => {
 
   const renderCircle = () => (
     <svg
+      ref={syncSpinnerAnimations}
+      onAnimationStart={syncSpinnerAnimationStart}
       css={styles?.circle}
       role="img"
       aria-labelledby={titleId}
@@ -116,7 +122,11 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>((props, ref) => {
       <ScreenReaderContent id={titleId}>
         {callRenderProp(renderTitle)}
       </ScreenReaderContent>
-      <span css={styles?.aiSpin}>
+      <span
+        ref={syncSpinnerAnimations}
+        onAnimationStart={syncSpinnerAnimationStart}
+        css={styles?.aiSpin}
+      >
         <AISpinnerIcon color={variant === 'ai' ? 'ai' : 'onColor'} />
       </span>
     </>

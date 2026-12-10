@@ -35,6 +35,10 @@ import { logError as error } from '@instructure/console'
 import { withStyle } from '@instructure/emotion'
 
 import generateStyle from './styles.js'
+import {
+  syncSpinnerAnimations,
+  syncSpinnerAnimationStart
+} from '../syncSpinnerAnimations.js'
 import generateComponentTheme from './theme.js'
 import type { SpinnerProps, SpinnerState } from './props'
 import { allowedProps } from './props.js'
@@ -132,6 +136,8 @@ export class SpinnerBase extends Component<SpinnerProps, SpinnerState> {
         data-cid="Spinner"
       >
         <svg
+          ref={syncSpinnerAnimations}
+          onAnimationStart={syncSpinnerAnimationStart}
           css={this.props.styles?.circle}
           role="img"
           aria-labelledby={this.titleId}
