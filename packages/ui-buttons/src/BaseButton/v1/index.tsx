@@ -316,7 +316,7 @@ export class BaseButtonBase extends Component<BaseButtonProps> {
         disabled={isDisabled || isReadOnly}
         // for elements that do not support the "disabled" attribute
         // "aria-disabled" needs to be added so screen readers announce it as "dimmed"
-        aria-disabled={isDisabled ? 'true' : undefined}
+        aria-disabled={isDisabled ? 'true' : props['aria-disabled']}
         css={styles?.baseButton}
         withFocusOutline={withFocusOutline}
         data-cid={combineDataCid('BaseButton', this.props)}
