@@ -228,10 +228,7 @@ export class CheckboxBase extends Component<CheckboxProps, CheckboxState> {
       <span id={this._labelId}>
         {label}
         {isRequired && label && (
-          <span
-            css={this.invalid ? styles?.requiredInvalid : {}}
-            aria-hidden={true}
-          >
+          <span css={styles?.requiredAsterisk} aria-hidden={true}>
             {' '}
             *
           </span>

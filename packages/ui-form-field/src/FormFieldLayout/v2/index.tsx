@@ -131,10 +131,6 @@ const FormFieldLayout = forwardRef<Element, FormFieldLayoutProps>(
 
     const describedBy = hasMessages ? messagesId : undefined
 
-    const invalid = !!filteredMessages?.find(
-      (m) => m.type === 'error' || m.type === 'newError'
-    )
-
     // Styles
     const styles = useStyleNew({
       generateStyle,
@@ -149,8 +145,7 @@ const FormFieldLayout = forwardRef<Element, FormFieldLayoutProps>(
         vAlign,
         labelAlign,
         margin,
-        isRequired,
-        invalid
+        isRequired
       },
       componentId: 'FormFieldLayout',
       displayName: 'FormFieldLayout'
@@ -213,10 +208,7 @@ const FormFieldLayout = forwardRef<Element, FormFieldLayoutProps>(
         <>
           {label}
           {isRequired && (
-            <span
-              css={invalid ? styles?.requiredAsterisk : {}}
-              aria-hidden={true}
-            >
+            <span css={styles?.requiredAsterisk} aria-hidden={true}>
               {' '}
               *
             </span>
