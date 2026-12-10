@@ -481,7 +481,11 @@
     "summary": "Branding (user customizable theming) for version `/v11_7` and later. The legacy `ic-brand-*` variables map to `semantics.color.institutional.*` tokens (e.g. `brandPrimary`, `linkColor`), overridden via `themeOverride.semantics` on `InstUISettingsProvider`. Supported on `canvas` and `light`; `dark` is coming soon; high-contrast themes never support it."
   },
   {
-    "title": "Upgrade Guide for Version 11",
+    "title": "upgrade-guide-v11",
     "summary": "v11 removes deprecated APIs: `InstUISettingsProvider` `as` prop, Table props (use context), and global theming (`canvas.use()`). Codemods automate most changes. Check for API changes like `getComputedStyle` returning `undefined` and TimeSelect behavior on clear."
+  },
+  {
+    "title": "upgrade-guide",
+    "summary": "Upgrade from the `/v11_6` to the `/v11_7` components. Covers the new token-based theming engine (runs side-by-side with the legacy one), the switch to Lucide-based icons, central focus rings via `SharedTokens`, codemods (`updateInstUIImportVersions`, `migrateToNewIcons`, `multiVersionThemeVariablesCodemod`) and per-component breaking changes."
   }
 ]
