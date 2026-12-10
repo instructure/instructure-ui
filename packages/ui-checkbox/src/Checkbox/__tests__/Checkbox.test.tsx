@@ -135,6 +135,28 @@ describe('<Checkbox />', () => {
       })
     })
 
+    it('toggles when the label is clicked while a text range is selected', async () => {
+      const onChange = vi.fn()
+      await render(
+        <div>
+          <p data-testid="selectable">Some selectable text</p>
+          <Checkbox {...initProps} onChange={onChange} />
+        </div>
+      )
+      const range = document.createRange()
+      range.selectNodeContents(page.getByTestId('selectable').element())
+      const selection = window.getSelection()!
+      selection.removeAllRanges()
+      selection.addRange(range)
+      expect(selection.isCollapsed).toBe(false)
+
+      await userEvent.click(page.getByText(TEST_LABEL).element())
+
+      await vi.waitFor(() => {
+        expect(onChange).toHaveBeenCalledTimes(1)
+      })
+    })
+
     it('when clicked, does not call onClick or onChange when disabled', async () => {
       const onClick = vi.fn()
       const onChange = vi.fn()
