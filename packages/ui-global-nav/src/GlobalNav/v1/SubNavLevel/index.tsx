@@ -41,9 +41,15 @@ import { callRenderProp } from '@instructure/ui-react-utils'
 
 import type { GlobalNavSubNavStatus } from '../props.js'
 import { SubNavItem } from '../SubNavItem/index.js'
+import { SubNavSearch } from '../SubNavSearch/index.js'
 import { SubNavStatus } from '../SubNavStatus/index.js'
 import type { SubNavLevelProps } from './props.js'
 import generateStyle from './styles.js'
+
+// a load that finishes sooner shows and announces nothing, so a fast panel doesn't flicker
+// the default announcementDelay of SkeletonLoader, so both loading screens wait the same time
+// TODO: decide whether this delay becomes a theme token
+const LOADING_DELAY = 400
 
 /**
 ---
@@ -73,13 +79,17 @@ const SubNavLevel = (props: SubNavLevelProps) => {
   const focusInsideRef = useRef(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLInputElement | null>(null)
+
+  const findFirstElement = () =>
+    searchRef.current ??
+    (findTabbable(bodyRef.current)[0] as HTMLElement | undefined) ??
+    closeRef.current
 
   useEffect(() => {
     const root = rootRef.current
     const intent = focusIntentRef.current
-    const firstElement =
-      (findTabbable(bodyRef.current)[0] as HTMLElement | undefined) ??
-      closeRef.current
+    const firstElement = findFirstElement()
     if (intent?.target === 'rescue' || intent?.target === 'first') {
       focusIntentRef.current = undefined
       firstElement?.focus()
@@ -109,10 +119,7 @@ const SubNavLevel = (props: SubNavLevelProps) => {
       root &&
       !root.contains(document.activeElement)
     ) {
-      ;(
-        (findTabbable(bodyRef.current)[0] as HTMLElement | undefined) ??
-        closeRef.current
-      )?.focus()
+      findFirstElement()?.focus()
     }
   })
 
@@ -132,6 +139,20 @@ const SubNavLevel = (props: SubNavLevelProps) => {
     }
   }, [subNav.status])
 
+  const loading = subNav.status?.type === 'loading'
+  const [loadingVisible, setLoadingVisible] = useState(false)
+  useEffect(() => {
+    if (!loading) return undefined
+    const timeout = setTimeout(() => setLoadingVisible(true), LOADING_DELAY)
+    return () => {
+      clearTimeout(timeout)
+      setLoadingVisible(false)
+    }
+  }, [loading])
+  // the items stay until the loading screen shows, so a fast load or search doesn't empty the list
+  const statusShown =
+    subNav.status?.type === 'error' || (loading && loadingVisible)
+
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     focusInsideRef.current = event.currentTarget.contains(
       event.relatedTarget as Node | null
@@ -140,6 +161,10 @@ const SubNavLevel = (props: SubNavLevelProps) => {
 
   const handleCloseRef = (element: Element | null) => {
     closeRef.current = element as HTMLElement | null
+  }
+
+  const handleSearchRef = (element: HTMLInputElement | null) => {
+    searchRef.current = element
   }
 
   const items = subNav.items ?? []
@@ -197,34 +222,47 @@ const SubNavLevel = (props: SubNavLevelProps) => {
         {subNav.title}
       </h2>
       <div css={styles?.divider} />
+      {subNav.search && (
+        <SubNavSearch search={subNav.search} inputRef={handleSearchRef} />
+      )}
       <div ref={bodyRef} css={styles?.body}>
-        {subNav.status ? (
+        {subNav.status && (
           <SubNavStatus
-            // a new screen remounts, which restarts the loading delay and announces it again
+            // a new screen remounts, which announces it again
             key={subNav.status.type}
             status={subNav.status}
+            loadingVisible={loadingVisible}
           />
-        ) : subNav.renderContent !== undefined ? (
+        )}
+        {/* the content keeps its place next to the status, so it doesn't remount when a load starts */}
+        {statusShown ? null : subNav.renderContent !== undefined ? (
           callRenderProp(subNav.renderContent)
         ) : (
-          items.length > 0 && (
-            <ul css={styles?.items}>
-              {items.map((item) => (
-                <SubNavItem
-                  key={item.itemID}
-                  item={item}
-                  elementRef={(element) => {
-                    if (element) {
-                      itemRefs.current.set(item.itemID, element)
-                    } else {
-                      itemRefs.current.delete(item.itemID)
-                    }
-                  }}
-                  onDrillIn={onDrillIn}
-                />
-              ))}
-            </ul>
-          )
+          <>
+            {items.length > 0 && (
+              <ul css={styles?.items}>
+                {items.map((item) => (
+                  <SubNavItem
+                    key={item.itemID}
+                    item={item}
+                    elementRef={(element) => {
+                      if (element) {
+                        itemRefs.current.set(item.itemID, element)
+                      } else {
+                        itemRefs.current.delete(item.itemID)
+                      }
+                    }}
+                    onDrillIn={onDrillIn}
+                  />
+                ))}
+              </ul>
+            )}
+            {subNav.renderAfterItems !== undefined && (
+              <div css={styles?.afterItems}>
+                {callRenderProp(subNav.renderAfterItems)}
+              </div>
+            )}
+          </>
         )}
       </div>
       {subNav.renderFooter !== undefined && (

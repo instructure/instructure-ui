@@ -97,6 +97,10 @@ const generateStyle = (
       margin: 0,
       padding: 0
     },
+    afterItems: {
+      label: 'subNavLevel__afterItems',
+      marginBlockStart: componentTheme.gap
+    },
     footer: {
       label: 'subNavLevel__footer',
       flexShrink: 0

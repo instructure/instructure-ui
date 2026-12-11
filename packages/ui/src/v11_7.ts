@@ -189,8 +189,12 @@ export type {
   GlobalNavMainNavItem,
   GlobalNavSubNav,
   GlobalNavSubNavItem,
+  GlobalNavSubNavStatus,
+  GlobalNavSubNavSearch,
   GlobalNavLogo,
   GlobalNavAccount,
+  GlobalNavAccountItem,
+  GlobalNavAccountOption,
   GlobalNavToggle,
   GlobalNavCountLabel,
   GlobalNavElementProps

@@ -51,7 +51,6 @@ const useClientLayoutEffect =
 /**
 ---
 category: components
-isWIP: true
 ---
 **/
 const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(

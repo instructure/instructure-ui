@@ -2350,6 +2350,9 @@ importers:
       '@instructure/ui-text':
         specifier: workspace:*
         version: link:../ui-text
+      '@instructure/ui-text-input':
+        specifier: workspace:*
+        version: link:../ui-text-input
       '@instructure/ui-themes':
         specifier: workspace:*
         version: link:../ui-themes

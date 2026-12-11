@@ -76,6 +76,7 @@ type SubNavLevelStyle = ComponentStyle<
   | 'divider'
   | 'body'
   | 'items'
+  | 'afterItems'
   | 'footer'
 >
 
