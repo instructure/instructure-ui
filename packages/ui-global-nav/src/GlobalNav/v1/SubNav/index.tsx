@@ -73,11 +73,16 @@ const SubNav = (props: SubNavProps) => {
     closeSubNavLabel,
     backLabel,
     onClose,
-    focusIntentRef
+    focusIntentRef,
+    shut,
+    toStrip,
+    animating,
+    closing
   } = props
 
   const styles = useStyleNew({
     generateStyle,
+    params: { shut, toStrip, animating },
     componentId: 'SubNav'
   })
 
@@ -106,24 +111,27 @@ const SubNav = (props: SubNavProps) => {
 
   return (
     <nav id={subNavId} aria-labelledby={titleId} css={styles?.subNav}>
-      <SubNavLevel
-        // a new level remounts, which resets its refs, focus and scroll position
-        key={JSON.stringify(resolvedPath)}
-        subNav={level.subNav}
-        titleId={titleId}
-        collapsible={collapsible}
-        closeSubNavLabel={closeSubNavLabel}
-        onClose={onClose}
-        back={
-          parent && {
-            title: parent.subNav.title,
-            label: backLabel(parent.subNav.title),
-            onClick: handleBack
+      {/* the panel shrinks empty, so no content disappears when the strip or nothing replaces it */}
+      {!closing && (
+        <SubNavLevel
+          // a new level remounts, which resets its refs, focus and scroll position
+          key={JSON.stringify(resolvedPath)}
+          subNav={level.subNav}
+          titleId={titleId}
+          collapsible={collapsible}
+          closeSubNavLabel={closeSubNavLabel}
+          onClose={onClose}
+          back={
+            parent && {
+              title: parent.subNav.title,
+              label: backLabel(parent.subNav.title),
+              onClick: handleBack
+            }
           }
-        }
-        onDrillIn={handleDrillIn}
-        focusIntentRef={focusIntentRef}
-      />
+          onDrillIn={handleDrillIn}
+          focusIntentRef={focusIntentRef}
+        />
+      )}
     </nav>
   )
 }

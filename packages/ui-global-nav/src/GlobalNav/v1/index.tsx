@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react'
+import { forwardRef, useEffect, useRef, useState } from 'react'
 import type { MouseEvent, SyntheticEvent } from 'react'
 import { useStyleNew } from '@instructure/emotion'
 import { omitProps, useDeterministicId } from '@instructure/ui-react-utils'
@@ -43,10 +43,7 @@ import { MainNavItem } from './MainNavItem/index.js'
 import { SubNav } from './SubNav/index.js'
 import type { FocusIntent } from './SubNav/props.js'
 import { useSubNavContentRequest } from './utils/useSubNavContentRequest.js'
-
-// React 18 warns about useLayoutEffect on the server, where there is no layout to measure
-const useClientLayoutEffect =
-  typeof window === 'undefined' ? useEffect : useLayoutEffect
+import { useCollapsePhase } from './utils/useCollapsePhase.js'
 
 /**
 ---
@@ -74,28 +71,48 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       themeOverride
     } = props
 
-    const openItem = items.find(
-      (item) => item.itemID === openSubNav && item.subNav
-    )
-    // the account panel is a SubNav with the account content, so it shares the panel frame and the focus rules
-    const openPanel: { itemID: string; subNav: GlobalNavSubNav } | undefined =
-      account && openSubNav === account.itemID
-        ? {
-            itemID: account.itemID,
-            subNav: {
-              title: account.label,
-              renderContent: () => <AccountPanel account={account} />
-            }
+    const findPanel = (
+      itemID: string | undefined
+    ): { itemID: string; subNav: GlobalNavSubNav } | undefined => {
+      // the account panel is a SubNav with the account content, so it shares the panel frame and the focus rules
+      if (account && itemID === account.itemID) {
+        return {
+          itemID: account.itemID,
+          subNav: {
+            title: account.label,
+            renderContent: () => <AccountPanel account={account} />
           }
-        : openItem?.subNav && {
-            itemID: openItem.itemID,
-            subNav: openItem.subNav
-          }
+        }
+      }
+      const item = items.find((item) => item.itemID === itemID && item.subNav)
+      return item?.subNav && { itemID: item.itemID, subNav: item.subNav }
+    }
+    const openPanel = findPanel(openSubNav)
+
+    const railRef = useRef<HTMLDivElement>(null)
+    const phase = useCollapsePhase(collapsed, railRef)
+    // the sizes animate while the full content is still there, the icon-only content waits for the end
+    const compact = phase !== 'expanded' && phase !== 'expanding'
+    const iconOnly = phase === 'collapsed'
+    const animating = phase !== 'expanded' && phase !== 'collapsed'
+
+    // the panel stays while it closes, so its width can animate
+    const panelPhase = useCollapsePhase(!openPanel, railRef)
+    const [lastPanelID, setLastPanelID] = useState(openPanel?.itemID)
+    if (openPanel && openPanel.itemID !== lastPanelID) {
+      setLastPanelID(openPanel.itemID)
+    }
+    const renderedPanel =
+      openPanel ??
+      (panelPhase !== 'collapsed' ? findPanel(lastPanelID) : undefined)
+    const panelShut = panelPhase !== 'expanded' && panelPhase !== 'expanding'
+    const panelAnimating =
+      panelPhase !== 'expanded' && panelPhase !== 'collapsed'
 
     const styles = useStyleNew({
       generateStyle,
       themeOverride,
-      params: { collapsed, subNavOpen: !!openPanel },
+      params: { collapsed: compact, subNavOpen: !!renderedPanel },
       componentId: 'GlobalNav',
       displayName: 'GlobalNav'
     })
@@ -103,7 +120,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     // MainNav is a separate token set, and useStyleNew reads one set per call
     const mainNavStyles = useStyleNew({
       generateStyle: generateMainNavStyle,
-      params: { collapsed },
+      params: { collapsed: compact, logoMark: !!logo.src },
       componentId: 'MainNav'
     })
 
@@ -114,46 +131,16 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     const focusIntentRef = useRef<FocusIntent>()
     const triggerRefs = useRef(new Map<string, HTMLElement>())
     const renderedSubNavRef = useRef<string>()
-    const railRef = useRef<HTMLDivElement>(null)
-    const headerRef = useRef<HTMLDivElement>(null)
-    const collapseButtonRef = useRef<Element | null>(null)
 
     const { getContentRequestHandlers, skipNextFocus } =
       useSubNavContentRequest(onRequestSubNavContent, openSubNav)
-
-    // the SubNav buttons line up with the rail's collapse button, whose position depends on the logo
-    const updateCollapseButtonTop = () => {
-      const rail = railRef.current
-      const button = collapseButtonRef.current
-      if (!rail || !button) return
-      const buttonRect = button.getBoundingClientRect()
-      const top =
-        buttonRect.top - rail.getBoundingClientRect().top - rail.clientTop
-      rail.style.setProperty('--globalNav-collapseButtonTop', `${top}px`)
-      rail.style.setProperty(
-        '--globalNav-collapseButtonHeight',
-        `${buttonRect.height}px`
-      )
-    }
-
-    // after every render, because the theme and the collapsed state move the button,
-    // and before paint, so a SubNav that is open on page load doesn't jump
-    useClientLayoutEffect(updateCollapseButtonTop)
-
-    // the header also resizes without a render, for example when the logo image loads
-    useEffect(() => {
-      const header = headerRef.current
-      if (!header || typeof ResizeObserver === 'undefined') return
-      const observer = new ResizeObserver(updateCollapseButtonTop)
-      observer.observe(header)
-      return () => observer.disconnect()
-    }, [])
 
     // the SubNav of the current page collapses to a strip, other SubNavs close completely
     const currentSectionID =
       items.find((item) => item.current && item.subNav)?.itemID ??
       (account?.current ? account.itemID : undefined)
-    const collapsible = !!openPanel && openPanel.itemID === currentSectionID
+    const collapsible =
+      !!renderedPanel && renderedPanel.itemID === currentSectionID
 
     useEffect(() => {
       const intent = focusIntentRef.current
@@ -221,25 +208,30 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       >
         <div ref={railRef} css={styles?.rail}>
           <div css={mainNavStyles?.mainNav}>
-            <div ref={headerRef} css={mainNavStyles?.header}>
-              <InstitutionLogo logo={logo} collapsed={collapsed} />
+            <div css={mainNavStyles?.header}>
+              <InstitutionLogo
+                logo={logo}
+                collapsed={iconOnly}
+                compact={compact}
+                animating={animating}
+              />
               <CollapseButton
                 collapsed={collapsed}
+                compact={compact}
                 collapseLabel={collapseLabel}
                 expandLabel={expandLabel}
                 onCollapse={onCollapse}
-                elementRef={(element) => {
-                  collapseButtonRef.current = element
-                }}
               />
             </div>
-            {!collapsed && <div css={mainNavStyles?.divider} />}
+            {!iconOnly && <div css={mainNavStyles?.divider} />}
             <ul css={mainNavStyles?.items}>
               {items.map((item) => (
                 <MainNavItem
                   key={item.itemID}
                   item={item}
-                  collapsed={collapsed}
+                  collapsed={iconOnly}
+                  compact={compact}
+                  animating={animating}
                   open={openSubNav === item.itemID}
                   subNavId={
                     openPanel?.itemID === item.itemID ? subNavId : undefined
@@ -264,7 +256,9 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
               <div css={mainNavStyles?.account}>
                 <AccountItem
                   account={account}
-                  collapsed={collapsed}
+                  collapsed={iconOnly}
+                  compact={compact}
+                  animating={animating}
                   open={openSubNav === account.itemID}
                   panelId={
                     openPanel?.itemID === account.itemID ? subNavId : undefined
@@ -284,10 +278,10 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
               </div>
             )}
           </div>
-          {openPanel ? (
+          {renderedPanel ? (
             <SubNav
-              key={openPanel.itemID}
-              subNav={openPanel.subNav}
+              key={renderedPanel.itemID}
+              subNav={renderedPanel.subNav}
               subNavId={subNavId}
               titleId={titleId}
               collapsible={collapsible}
@@ -299,6 +293,10 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
               backLabel={backLabel}
               onClose={handleSubNavClose}
               focusIntentRef={focusIntentRef}
+              shut={panelShut}
+              toStrip={!!currentSectionID}
+              animating={panelAnimating}
+              closing={!openPanel}
             />
           ) : (
             currentSectionID && (

@@ -35,14 +35,14 @@ id: GlobalNav.InstitutionLogo
 ---
 **/
 const InstitutionLogo = (props: InstitutionLogoProps) => {
-  const { logo, collapsed } = props
+  const { logo, collapsed, compact, animating } = props
   const isLink = !!logo.href
   const { showName: showNameProp = true } = logo
   const showName = !collapsed && showNameProp
 
   const styles = useStyleNew({
     generateStyle,
-    params: { collapsed, isLink, wordmark: !showNameProp },
+    params: { collapsed, compact, animating, isLink, wordmark: !showNameProp },
     componentId: 'MainNavInstitutionLogo'
   })
 

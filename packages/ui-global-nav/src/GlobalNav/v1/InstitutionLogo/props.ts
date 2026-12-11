@@ -35,6 +35,14 @@ type InstitutionLogoProps = {
    * Whether the rail is collapsed.
    */
   collapsed: boolean
+  /**
+   * Whether the logo has its collapsed size, from the start of the collapse animation until the expand animation starts.
+   */
+  compact: boolean
+  /**
+   * Whether the rail is animating between collapsed and expanded.
+   */
+  animating: boolean
 }
 
 type InstitutionLogoStyle = ComponentStyle<'logo' | 'mark' | 'name'>

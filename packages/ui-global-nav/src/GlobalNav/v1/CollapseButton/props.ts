@@ -32,6 +32,10 @@ type CollapseButtonProps = {
    */
   collapsed: boolean
   /**
+   * Whether the button has its collapsed position, from the start of the collapse animation until the expand animation starts.
+   */
+  compact: boolean
+  /**
    * Screen reader text when the rail is expanded.
    */
   collapseLabel: string
@@ -43,17 +47,15 @@ type CollapseButtonProps = {
    * Called when the user clicks the button, with the new `collapsed` value.
    */
   onCollapse: (event: SyntheticEvent, collapsed: boolean) => void
-  /**
-   * Provides a reference to the underlying HTML element.
-   */
-  elementRef: (element: Element | null) => void
 }
 
-type CollapseButtonStyle = ComponentStyle<'collapseButton' | 'button'>
+type CollapseButtonStyle = ComponentStyle<'space' | 'collapseButton' | 'button'>
 
 type CollapseButtonMainNavItemStyle = ComponentStyle<'button' | 'icon'>
 
-type CollapseButtonSizeStyle = ComponentStyle<'button'>
+type CollapseButtonSizeStyle = ComponentStyle<
+  'space' | 'collapseButton' | 'button'
+>
 
 export type {
   CollapseButtonProps,

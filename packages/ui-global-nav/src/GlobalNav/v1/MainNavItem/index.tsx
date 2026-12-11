@@ -46,6 +46,8 @@ const MainNavItem = (props: MainNavItemProps) => {
   const {
     item,
     collapsed,
+    compact,
+    animating,
     open,
     subNavId,
     onActivate,
@@ -56,7 +58,7 @@ const MainNavItem = (props: MainNavItemProps) => {
 
   const styles = useStyleNew({
     generateStyle,
-    params: { collapsed, current, open },
+    params: { collapsed, compact, animating, current, open },
     componentId: 'MainNavItem'
   })
 
@@ -90,7 +92,7 @@ const MainNavItem = (props: MainNavItemProps) => {
     <>
       <span css={styles?.icon}>{callRenderProp(item.icon)}</span>
       <span css={styles?.label}>{label}</span>
-      {badge}
+      {badge && <span css={styles?.inlineBadge}>{badge}</span>}
       {item.subNav && (
         <span css={styles?.chevron}>
           <ChevronRightInstUIIcon />
