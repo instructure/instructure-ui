@@ -1,0 +1,5 @@
+:HL["/visual-regression/pr-2848/app/_next/static/media/586e57b3d60ee73a-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/visual-regression/pr-2848/app/_next/static/css/8a1648232b9679d8.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"imagecard","h":96,"c":"$Q2"}]]
+0:{"b":"IZrhg3rFN0jRa_1_iALaS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
