@@ -37,5 +37,9 @@
       "Bash(gh --help)",
       "Bash(gh * --help)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }
