@@ -21,13 +21,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useStyleNew } from '@instructure/emotion'
 import { passthroughProps } from '@instructure/ui-react-utils'
 import { Heading } from '@instructure/ui-heading/latest'
 
 import type { ImageCardProps } from './props.js'
 import generateStyle from './styles.js'
+
+// React 18 warns about useLayoutEffect on the server, where there is no layout to measure
+const useClientLayoutEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const headingVariantsBySize: {
   sm: 'titleCardMini'
@@ -76,12 +80,11 @@ const ImageCard = ({
     }
   }
 
-  useEffect(() => {
+  useClientLayoutEffect(() => {
     const element = ref.current
     if (!element) return
 
-    const observer = new ResizeObserver(([entry]) => {
-      const { width } = entry.contentRect
+    const updateSize = (width: number) => {
       const { breakpointMd, breakpointLg } = getBreakpointsInPx(
         styles.breakpointMd,
         styles.breakpointLg
@@ -94,6 +97,14 @@ const ImageCard = ({
       } else {
         setSize('md')
       }
+    }
+
+    // the observer reports asynchronously, so measuring first keeps the title
+    // from painting at the default size before it
+    updateSize(element.getBoundingClientRect().width)
+
+    const observer = new ResizeObserver(([entry]) => {
+      updateSize(entry.contentRect.width)
     })
 
     observer.observe(element)
