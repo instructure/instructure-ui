@@ -39,6 +39,7 @@
     "@instructure/ui-react-utils": "workspace:*",
     "@instructure/ui-spinner": "workspace:*",
     "@instructure/ui-text": "workspace:*",
+    "@instructure/ui-text-input": "workspace:*",
     "@instructure/ui-themes": "workspace:*",
     "@instructure/ui-tooltip": "workspace:*",
     "@instructure/ui-utils": "workspace:*"

@@ -53,6 +53,9 @@
       "path": "../ui-text/tsconfig.build.json"
     },
     {
+      "path": "../ui-text-input/tsconfig.build.json"
+    },
+    {
       "path": "../ui-themes/tsconfig.build.json"
     },
     {

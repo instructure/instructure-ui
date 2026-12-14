@@ -31,6 +31,10 @@ type SubNavStatusProps = {
    * The screen to show.
    */
   status: GlobalNavSubNavStatus
+  /**
+   * Whether the loading delay has passed, so the loading screen and its announcement show.
+   */
+  loadingVisible: boolean
 }
 
 type SubNavStatusStyle = ComponentStyle<'status'>

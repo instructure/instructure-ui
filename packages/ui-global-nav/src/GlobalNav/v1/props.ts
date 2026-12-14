@@ -67,14 +67,19 @@ type GlobalNavSubNavItem = {
   /**
    * The deeper level that the item opens as a disclosure button.
    */
-  subNav?: GlobalNavSubNav
+  // GlobalNav doesn't tell the app when the user leaves a deeper level, so the app couldn't clear its search
+  subNav?: GlobalNavSubNav & { search?: never }
   /**
    * HTML attributes for the item's link or button: `id`, `className`, `target`, `rel` and `data-*`.
    */
   elementProps?: GlobalNavElementProps
 }
 
-type GlobalNavMainNavItem = GlobalNavSubNavItem & {
+type GlobalNavMainNavItem = Omit<GlobalNavSubNavItem, 'subNav'> & {
+  /**
+   * The SubNav panel that the rail item opens.
+   */
+  subNav?: GlobalNavSubNav
   /**
    * The icon of the rail item.
    */
@@ -118,6 +123,29 @@ type GlobalNavSubNavStatus =
       }
     }
 
+type GlobalNavSubNavSearch = {
+  /**
+   * The accessible name of the search field, for example "Search courses".
+   */
+  label: string
+  /**
+   * The text in the empty field.
+   */
+  placeholder?: string
+  /**
+   * The text in the field.
+   */
+  value: string
+  /**
+   * Called when the user types.
+   */
+  onChange: (event: ChangeEvent<HTMLInputElement>, value: string) => void
+  /**
+   * Read by screen readers when the user stops typing, for example "3 courses found".
+   */
+  resultsLabel?: string
+}
+
 type GlobalNavSubNavCommon = {
   /**
    * The heading of the panel.
@@ -138,6 +166,14 @@ type GlobalNavSubNavWithItems = GlobalNavSubNavCommon & {
    * The links of the panel, and buttons that open a deeper level.
    */
   items?: GlobalNavSubNavItem[]
+  /**
+   * A search field above the items for long lists, which the app filters.
+   */
+  search?: GlobalNavSubNavSearch
+  /**
+   * Content in the scrolling area after the items, for example a button that shows more items.
+   */
+  renderAfterItems?: Renderable
   renderContent?: never
 }
 
@@ -147,6 +183,8 @@ type GlobalNavSubNavWithContent = GlobalNavSubNavCommon & {
    */
   renderContent: Renderable
   items?: never
+  search?: never
+  renderAfterItems?: never
 }
 
 // a SubNav shows either items or custom content, never both
@@ -409,6 +447,7 @@ export type {
   GlobalNavSubNav,
   GlobalNavSubNavItem,
   GlobalNavSubNavStatus,
+  GlobalNavSubNavSearch,
   GlobalNavLogo,
   GlobalNavAccount,
   GlobalNavAccountItem,
