@@ -24,7 +24,7 @@
 
 import { matchComponentTypes } from '@instructure/ui-react-utils'
 
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 import type { OptionsItemProps, OptionsItemStyle } from './props'
 import { ReactNode } from 'react'
 
@@ -39,7 +39,7 @@ import { ReactNode } from 'react'
  * @return {Object} The final style object, which will be used in the component
  */
 const generateStyle = (
-  componentTheme: ReturnType<NewComponentTypes['OptionsItem']>,
+  componentTheme: ReturnType<DesignTokensV2ComponentTypes['OptionsItem']>,
   props: OptionsItemProps
 ): OptionsItemStyle => {
   const {

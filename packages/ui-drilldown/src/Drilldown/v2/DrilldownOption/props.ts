@@ -35,7 +35,7 @@ import type {
 
 import Drilldown from '../index.js'
 import { Renderable } from '@instructure/shared-types'
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 
 type DrilldownOptionValue = string | number | undefined
 
@@ -182,7 +182,10 @@ type PropKeys = keyof DrilldownOptionOwnProps
 type AllowedPropKeys = Readonly<Array<PropKeys>>
 
 type DrilldownOptionProps = DrilldownOptionOwnProps &
-  WithStyleProps<ReturnType<NewComponentTypes['OptionsItem']>, null> &
+  WithStyleProps<
+    ReturnType<DesignTokensV2ComponentTypes['OptionsItem']>,
+    null
+  > &
   OtherHTMLAttributes<DrilldownOptionOwnProps>
 const allowedProps: AllowedPropKeys = [
   'id',

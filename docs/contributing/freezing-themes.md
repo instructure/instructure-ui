@@ -22,9 +22,18 @@ type: code
 ---
 packages/ui-themes/src/themes/frozenThemes/designTokensV3/
 ├── index.ts
-├── primitives.ts
-├── semantics.ts
-├── sharedTokens.ts
+├── commonTypes.ts
+├── primitives/
+│   ├── index.ts
+│   ├── canvas.ts
+│   ├── canvasHighContrast.ts
+│   ├── dark.ts
+│   └── light.ts
+├── semantics/        (same files as primitives/)
+├── sharedTokens/     (same files as primitives/)
+├── componentTypes/
+│   ├── index.ts
+│   └── <component>.ts
 └── components/
     ├── index.ts
     └── <component>/
@@ -35,14 +44,13 @@ packages/ui-themes/src/themes/frozenThemes/designTokensV3/
         └── light.ts
 ```
 
-The folder is a partial theme. Include only what broke:
+Copy the files from the generated `packages/ui-themes/src/themes/newThemeTokens/` folder before you bump the tokens. The generated `legacyCanvas` and `legacyCanvasHighContrast` folders become the `canvas` and `canvasHighContrast` files.
 
-- the themes of the components that broke in 4.0.0, one folder per component with a file per theme key (`canvas`, `canvas-high-contrast`, `dark`, `light`)
-- primitives, semantics, and shared tokens, but only if those broke too
+Only the components that broke get a folder under `components/` and `componentTypes/`. Primitives, semantics and shared tokens are always copied in full, because frozen component tokens read their values from them, so a live semantic layer would still change the frozen components.
 
 Then export the snapshot and its component types from `frozenThemes/index.ts` and from the `ui-themes` entry point, and register the component value types in the `FrozenComponentValues` union in `packages/ui-themes/src/index.ts`. That union is what makes `themeOverride.components` accept the frozen token shape.
 
-See `packages/ui-themes/src/themes/frozenThemes/designTokensV1` for a worked example.
+See `packages/ui-themes/src/themes/frozenThemes/designTokensV2` for a worked example.
 
 ## What's next?
 

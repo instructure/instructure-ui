@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 import type { OptionsSeparatorStyle } from './props'
 
 /**
@@ -36,7 +36,7 @@ import type { OptionsSeparatorStyle } from './props'
  * @return {Object} The final style object, which will be used in the component
  */
 const generateStyle = (
-  componentTheme: ReturnType<NewComponentTypes['OptionsSeparator']>
+  componentTheme: ReturnType<DesignTokensV2ComponentTypes['OptionsSeparator']>
 ): OptionsSeparatorStyle => {
   return {
     separator: {

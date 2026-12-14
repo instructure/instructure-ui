@@ -32,6 +32,7 @@ import {
 } from '@instructure/ui-react-utils'
 
 import { withStyleNew } from '@instructure/emotion'
+import { frozenThemesDesignTokensV2 } from '@instructure/ui-themes'
 
 import generateStyles from './styles.js'
 import type { OptionsItemProps, OptionsItemStyle } from './props'
@@ -181,7 +182,9 @@ export class ItemBase extends Component<OptionsItemProps> {
   }
 }
 
-const Item = withDeterministicId()(withStyleNew(generateStyles)(ItemBase))
+const Item = withDeterministicId()(
+  withStyleNew(generateStyles, null, frozenThemesDesignTokensV2)(ItemBase)
+)
 type Item = ItemBase
 
 export default Item

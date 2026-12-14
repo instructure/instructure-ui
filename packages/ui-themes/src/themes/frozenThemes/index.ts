@@ -23,6 +23,8 @@
  */
 
 import frozenThemesDesignTokensV1 from './designTokensV1'
+import frozenThemesDesignTokensV2 from './designTokensV2'
 export type { DesignTokensV1ComponentTypes } from './designTokensV1'
+export type { DesignTokensV2ComponentTypes } from './designTokensV2'
 
-export { frozenThemesDesignTokensV1 }
+export { frozenThemesDesignTokensV1, frozenThemesDesignTokensV2 }

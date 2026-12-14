@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 import type { OptionsStyle } from './props'
 
 /**
@@ -36,7 +36,7 @@ import type { OptionsStyle } from './props'
  * @return {Object} The final style object, which will be used in the component
  */
 const generateStyle = (
-  componentTheme: ReturnType<NewComponentTypes['Options']>
+  componentTheme: ReturnType<DesignTokensV2ComponentTypes['Options']>
 ): OptionsStyle => {
   return {
     options: {

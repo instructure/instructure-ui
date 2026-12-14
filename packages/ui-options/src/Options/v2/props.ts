@@ -27,7 +27,7 @@ import type {
   OtherHTMLAttributes
 } from '@instructure/shared-types'
 import type { WithStyleProps, ComponentStyle } from '@instructure/emotion'
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 import type { WithDeterministicIdProps } from '@instructure/ui-react-utils'
 import { Renderable } from '@instructure/shared-types'
 
@@ -59,7 +59,10 @@ type PropKeys = keyof OptionsOwnProps
 type AllowedPropKeys = Readonly<Array<PropKeys>>
 
 type OptionsProps = OptionsOwnProps &
-  WithStyleProps<ReturnType<NewComponentTypes['Options']>, OptionsStyle> &
+  WithStyleProps<
+    ReturnType<DesignTokensV2ComponentTypes['Options']>,
+    OptionsStyle
+  > &
   OtherHTMLAttributes<OptionsOwnProps> &
   WithDeterministicIdProps
 

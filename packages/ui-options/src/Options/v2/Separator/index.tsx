@@ -27,6 +27,7 @@ import { Component } from 'react'
 import { getElementType, omitProps } from '@instructure/ui-react-utils'
 
 import { withStyleNew } from '@instructure/emotion'
+import { frozenThemesDesignTokensV2 } from '@instructure/ui-themes'
 
 import generateStyles from './styles.js'
 import type { OptionsSeparatorProps } from './props'
@@ -75,7 +76,11 @@ export class SeparatorBase extends Component<OptionsSeparatorProps> {
   }
 }
 
-const Separator = withStyleNew(generateStyles)(SeparatorBase)
+const Separator = withStyleNew(
+  generateStyles,
+  null,
+  frozenThemesDesignTokensV2
+)(SeparatorBase)
 type Separator = SeparatorBase
 
 export default Separator

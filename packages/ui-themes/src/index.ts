@@ -63,8 +63,14 @@ import type {
   Light
 } from './themes/newThemeTokens'
 
-import { frozenThemesDesignTokensV1 } from './themes/frozenThemes'
-import type { DesignTokensV1ComponentTypes } from './themes/frozenThemes'
+import {
+  frozenThemesDesignTokensV1,
+  frozenThemesDesignTokensV2
+} from './themes/frozenThemes'
+import type {
+  DesignTokensV1ComponentTypes,
+  DesignTokensV2ComponentTypes
+} from './themes/frozenThemes'
 
 type ThemeMap = {
   canvas: CanvasTheme
@@ -86,11 +92,17 @@ type FrozenComponentValuesV1 = {
   Pill: ReturnType<DesignTokensV1ComponentTypes['Pill']>
 }
 
+type FrozenComponentValuesV2 = {
+  Options: ReturnType<DesignTokensV2ComponentTypes['Options']>
+  OptionsItem: ReturnType<DesignTokensV2ComponentTypes['OptionsItem']>
+  OptionsSeparator: ReturnType<DesignTokensV2ComponentTypes['OptionsSeparator']>
+}
+
 /**
  * Every frozen token-shape map. Register a new frozen version by adding it to
  * this union — nothing below needs to change.
  */
-type FrozenComponentValues = FrozenComponentValuesV1
+type FrozenComponentValues = FrozenComponentValuesV1 | FrozenComponentValuesV2
 
 type FrozenValueFor<
   K extends PropertyKey,
@@ -132,7 +144,8 @@ export {
   additionalPrimitives,
   dataVisualization,
   boxShadowObjectsToCSSString,
-  frozenThemesDesignTokensV1
+  frozenThemesDesignTokensV1,
+  frozenThemesDesignTokensV2
 }
 export default canvas
 export type {
@@ -156,6 +169,7 @@ export type {
   Light,
   NewComponentTypes,
   DesignTokensV1ComponentTypes,
+  DesignTokensV2ComponentTypes,
   NewBaseTheme,
   NewThemeOverrideObject,
   TokenBoxshadowValueInst,
