@@ -148,12 +148,17 @@ export class PaginationBase extends Component<PaginationProps> {
 
   getSnapshotBeforeUpdate(): PaginationSnapshot {
     const activeElement = getActiveElement()
-
+    // `data-page-number` can also appear on elements outside this component
+    const isPageButton =
+      !!activeElement &&
+      !!this.ref?.contains(activeElement) &&
+      !!(activeElement as HTMLElement).dataset?.pageNumber
     if (
       activeElement === this._firstButton ||
       activeElement === this._prevButton ||
       activeElement === this._nextButton ||
-      activeElement === this._lastButton
+      activeElement === this._lastButton ||
+      isPageButton
     ) {
       return { lastFocusedButton: activeElement as HTMLButtonElement }
     } else {
@@ -171,19 +176,6 @@ export class PaginationBase extends Component<PaginationProps> {
     snapshot: PaginationSnapshot
   ) {
     this.props.makeStyles?.()
-
-    // set focus on the currently active page
-    if (
-      this.props.currentPage !== prevProps.currentPage &&
-      document.activeElement !== this._firstButton &&
-      document.activeElement !== this._prevButton &&
-      document.activeElement !== this._nextButton &&
-      document.activeElement !== this._lastButton
-    ) {
-      // @ts-expect-error fix typing
-      this.currentPageRef?.ref?.focus?.()
-    }
-
     if (
       !this.props.shouldHandleFocus ||
       (!propsHaveCompactView(prevProps) && !propsHaveCompactView(this.props))
@@ -196,26 +188,29 @@ export class PaginationBase extends Component<PaginationProps> {
 
   focusElementAfterUpdate(snapshot: PaginationSnapshot) {
     const { lastFocusedButton } = snapshot
-
     if (lastFocusedButton) {
-      const focusable = findTabbable(this.ref)
+      const allFocusable = findTabbable(this.ref) as (HTMLElement | undefined)[]
+      // If a numbered button was focused, focus it again
+      if (lastFocusedButton.dataset?.pageNumber) {
+        const numberButton = allFocusable.find(
+          (focusCandidate) =>
+            focusCandidate?.dataset?.pageNumber ===
+            lastFocusedButton.dataset.pageNumber
+        )
+        numberButton?.focus()
+        return
+      }
+      // If an arrow button was focused, focus it again
+      // if the arrow button is not focusable anymore (we are already on the
+      // first/last page, or it got disabled), focus to the first/last page button
       const direction = lastFocusedButton.dataset.direction
-
-      // By default we want to focus the previously focused button
-      let nextFocusElement: Element = lastFocusedButton
-
-      // In case the button is not focusable anymore
-      // (disabled or not in the DOM), we focus to the next available page
-      if (!focusable.includes(nextFocusElement)) {
+      if (!allFocusable.includes(lastFocusedButton)) {
         if (direction === 'first' || direction === 'prev') {
-          nextFocusElement = focusable[0]
-        }
-        if (direction === 'next' || direction === 'last') {
-          nextFocusElement = focusable[focusable.length - 1]
+          allFocusable[0]?.focus()
+        } else if (direction === 'next' || direction === 'last') {
+          allFocusable[allFocusable.length - 1]?.focus()
         }
       }
-
-      ;(nextFocusElement as HTMLElement)?.focus()
     }
   }
 
@@ -320,6 +315,7 @@ export class PaginationBase extends Component<PaginationProps> {
               this.currentPageRef = e
             }
           }}
+          data-page-number={i}
           key={i}
           onClick={() => this.handleNavigation(i, currentPage)}
           onMouseEnter={() => this.handleOnMouseEnter(i)}
