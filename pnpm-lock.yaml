@@ -3754,8 +3754,8 @@ importers:
         specifier: workspace:*
         version: link:../command-utils
       '@instructure/instructure-design-tokens':
-        specifier: github:instructure/instructure-design-tokens#v2.8.0
-        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/98fee473ffc6313160c7d7702826c94cc904567e
+        specifier: github:instructure/instructure-design-tokens#v3.0.0
+        version: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354
       dprint:
         specifier: ^0.60.1
         version: 0.60.1
@@ -6447,8 +6447,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/98fee473ffc6313160c7d7702826c94cc904567e':
-    resolution: {gitHosted: true, integrity: sha512-rzEEsmcK/k7qXYXGZGa/yuNqmZF3nPwmxwVWV9xRYJGNPQs28EfVpjFsX3Sps/SqZyXNd0cA31qBP/rUpRJtIQ==, tarball: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/98fee473ffc6313160c7d7702826c94cc904567e}
+  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354':
+    resolution: {gitHosted: true, integrity: sha512-ZAYH/s9pnouzDfz9zzZhNbZssHUcQUcJ8pYLx2a3zfYBVcJVlPaOxn0EOaSaAVKgNc6W10obNrZqSbcXEx7Mpg==, tarball: https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354}
     version: 1.0.0
 
   '@isaacs/cliui@8.0.2':
@@ -13048,7 +13048,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 24.19.1
 
-  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/98fee473ffc6313160c7d7702826c94cc904567e':
+  '@instructure/instructure-design-tokens@https://codeload.github.com/instructure/instructure-design-tokens/tar.gz/99ba5472158d1b52b988c23203ef97dc30ead354':
     dependencies:
       glob: 13.0.6
 
