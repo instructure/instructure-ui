@@ -65,7 +65,7 @@ const Example = () => {
           </Flex>
         </Modal.Body>
         <Modal.Footer>
-          <Button color="primary-inverse" margin="none x-small none none" onClick={() => setIsModalOpen(false)}>Close</Button>
+          <Button color="secondary" margin="none x-small none none" onClick={() => setIsModalOpen(false)}>Close</Button>
           <Button color="primary" type="submit" onClick={() => setIsModalOpen(false)}>Submit</Button>
         </Modal.Footer>
       </Modal>
@@ -139,7 +139,7 @@ const Example = () => {
         <Modal.Footer>
           <Button
             margin="none x-small none none"
-            color="primary-inverse"
+            color="secondary"
             onClick={() => setIsModalOpen(false)}
           >
             Close
