@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **emotion,ui-link:** fall back to defaultProps when a prop is explicitly undefined ([#2796](https://github.com/instructure/instructure-ui/issues/2796)) ([26c29e9](https://github.com/instructure/instructure-ui/commit/26c29e9ddb91326df2e0c24de87b287a394d1dd4))
+* **ui-a11y-utils:** don't dismiss a region for a click it didn't see start ([#2840](https://github.com/instructure/instructure-ui/issues/2840)) ([6464f07](https://github.com/instructure/instructure-ui/commit/6464f07c11535210527791c249e04adc09b58eb0)), closes [#2753](https://github.com/instructure/instructure-ui/issues/2753) [#2753](https://github.com/instructure/instructure-ui/issues/2753)
+* **ui-buttons:** keep the caller's aria-disabled on an enabled Button ([#2838](https://github.com/instructure/instructure-ui/issues/2838)) ([5c58120](https://github.com/instructure/instructure-ui/commit/5c58120c375174324bbfc7b166d9b5203015c4ba)), closes [#2761](https://github.com/instructure/instructure-ui/issues/2761)
+* **ui-card:** size the ImageCard title before the first paint ([#2850](https://github.com/instructure/instructure-ui/issues/2850)) ([43f3ec9](https://github.com/instructure/instructure-ui/commit/43f3ec9e873e55bf13bbd2a7009703d06ce0a600))
+* **ui-checkbox,ui-form-field:** change the required asterisk to always red ([#2834](https://github.com/instructure/instructure-ui/issues/2834)) ([e4b4b03](https://github.com/instructure/instructure-ui/commit/e4b4b03b3221c8f30bc2c6008d2b88b186df91ba))
+* **ui-checkbox:** toggle v2 Checkbox on click while text is selected ([#2846](https://github.com/instructure/instructure-ui/issues/2846)) ([f9f9516](https://github.com/instructure/instructure-ui/commit/f9f95162b06e982222151912a414d286ff42dde5))
+* **ui-pagination:** stop Pagination taking focus on unrelated prop changes ([#2852](https://github.com/instructure/instructure-ui/issues/2852)) ([467ba97](https://github.com/instructure/instructure-ui/commit/467ba977a21c9158c4a18cda8e1d81d2c38f4f8c))
+* **ui-table:** handle non-string captions correctly on v1 ([#2836](https://github.com/instructure/instructure-ui/issues/2836)) ([1712f02](https://github.com/instructure/instructure-ui/commit/1712f0285bf838233ab0dd8645aaf091d87dfd81))
+* **ui-text-input,ui-file-drop,ui-number-input:** small visual error state fixes ([#2825](https://github.com/instructure/instructure-ui/issues/2825)) ([abb86df](https://github.com/instructure/instructure-ui/commit/abb86df7fef600c9a4bbe320cf1fa2017c5102b9))
+* **ui-text-input:** detect InstUI icons by displayName, not function name ([#2837](https://github.com/instructure/instructure-ui/issues/2837)) ([584626d](https://github.com/instructure/instructure-ui/commit/584626df9b5320747a52ea03a09576a712f73399))
+
+### Features
+
+* **ui-global-nav:** add loading and error states to the SubNav ([#2841](https://github.com/instructure/instructure-ui/issues/2841)) ([4a23fcd](https://github.com/instructure/instructure-ui/commit/4a23fcd792d6cebe483b6403ef105c47b15c0399))
+* **ui-global-nav:** add search to the SubNav ([#2845](https://github.com/instructure/instructure-ui/issues/2845)) ([a1e51a0](https://github.com/instructure/instructure-ui/commit/a1e51a06b6239fcddd21a3de77f87c2242aa4daa)), closes [#2841](https://github.com/instructure/instructure-ui/issues/2841) [#2841](https://github.com/instructure/instructure-ui/issues/2841)
+* **ui-source-code-editor:** add python language support ([#2799](https://github.com/instructure/instructure-ui/issues/2799)) ([898e2f6](https://github.com/instructure/instructure-ui/commit/898e2f6b9ab618cd8cbe80edf85218e7ad51de94))
+* **ui-spinner:** preserve animation phase across sequential mounts ([#2848](https://github.com/instructure/instructure-ui/issues/2848)) ([299ea80](https://github.com/instructure/instructure-ui/commit/299ea8018142a35567a1c8070658563b61e2bf70))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Bug Fixes

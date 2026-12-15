@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **ui-text-input,ui-file-drop,ui-number-input:** small visual error state fixes ([#2825](https://github.com/instructure/instructure-ui/issues/2825)) ([abb86df](https://github.com/instructure/instructure-ui/commit/abb86df7fef600c9a4bbe320cf1fa2017c5102b9))
+* **ui-text-input:** detect InstUI icons by displayName, not function name ([#2837](https://github.com/instructure/instructure-ui/issues/2837)) ([584626d](https://github.com/instructure/instructure-ui/commit/584626df9b5320747a52ea03a09576a712f73399))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 **Note:** Version bump only for package @instructure/ui-text-input

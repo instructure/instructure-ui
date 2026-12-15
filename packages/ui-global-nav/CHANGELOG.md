@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Features
+
+* **ui-global-nav:** add loading and error states to the SubNav ([#2841](https://github.com/instructure/instructure-ui/issues/2841)) ([4a23fcd](https://github.com/instructure/instructure-ui/commit/4a23fcd792d6cebe483b6403ef105c47b15c0399))
+* **ui-global-nav:** add search to the SubNav ([#2845](https://github.com/instructure/instructure-ui/issues/2845)) ([a1e51a0](https://github.com/instructure/instructure-ui/commit/a1e51a06b6239fcddd21a3de77f87c2242aa4daa)), closes [#2841](https://github.com/instructure/instructure-ui/issues/2841) [#2841](https://github.com/instructure/instructure-ui/issues/2841)
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Features

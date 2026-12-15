@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Features
+
+* **ui-spinner:** preserve animation phase across sequential mounts ([#2848](https://github.com/instructure/instructure-ui/issues/2848)) ([299ea80](https://github.com/instructure/instructure-ui/commit/299ea8018142a35567a1c8070658563b61e2bf70))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 **Note:** Version bump only for package @instructure/ui-spinner
