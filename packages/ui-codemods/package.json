@@ -19,7 +19,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "jscodeshift": "^17.3.0"
+    "jscodeshift": "^17.4.1"
   },
   "peerDependencies": {
     "prettier": "^2.8.8 || ^3.0.0"
@@ -31,11 +31,11 @@
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*",
-    "@types/jscodeshift": "^17.3.0",
-    "@types/node": "^24.19.1",
-    "ast-types": "^0.16.1",
-    "prettier": "3.8.1",
-    "vitest": "^5.0.0"
+    "@types/jscodeshift": "17.3.0",
+    "@types/node": "24.19.5",
+    "ast-types": "0.16.3",
+    "prettier": "3.10.3",
+    "vitest": "5.1.2"
   },
   "publishConfig": {
     "access": "public"

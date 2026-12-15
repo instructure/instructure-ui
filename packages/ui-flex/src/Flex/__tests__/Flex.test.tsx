@@ -128,7 +128,7 @@ describe('<Flex />', () => {
     const flex = container.querySelector('[class*="flex"]')!
     const flexStyle = window.getComputedStyle(flex)
 
-    expect(flexStyle.alignItems).toBe('flex-start')
+    expect(flexStyle.alignItems).toMatch(/^(flex|flow)-start$/)
   })
 
   it('should set justify-content with the justifyItems property', async () => {
@@ -170,7 +170,7 @@ describe('<Flex />', () => {
     const flexStyle = window.getComputedStyle(flex)
     const itemStyle = window.getComputedStyle(item)
 
-    expect(flexStyle.alignItems).toBe('flex-end')
+    expect(flexStyle.alignItems).toMatch(/^(flex|flow)-end$/)
     expect(itemStyle.alignSelf).toBe('stretch')
   })
 

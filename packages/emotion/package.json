@@ -23,8 +23,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/runtime": "^7.29.7",
-    "@emotion/react": "^11",
+    "@babel/runtime": "^7.29.19",
+    "@emotion/react": "^11.14.0",
     "@instructure/console": "workspace:*",
     "@instructure/shared-types": "workspace:*",
     "@instructure/ui-color-utils": "workspace:*",
@@ -37,9 +37,9 @@
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*",
-    "@types/hoist-non-react-statics": "^3.3.7",
+    "@types/hoist-non-react-statics": "3.3.7",
     "react-dom": "18.3.1",
-    "vitest": "^5.0.0"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "react": ">=18 <=19"

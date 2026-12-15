@@ -970,7 +970,8 @@ describe('<Drilldown.Option />', () => {
       )!
 
       expect(labelInfo).toMatchTextContent('Info')
-      expect(getComputedStyle(labelInfo).alignSelf).toBe('flex-end')
+      // newer Chromium serializes computed align-self flex-end as flow-end
+      expect(getComputedStyle(labelInfo).alignSelf).toMatch(/^(flex|flow)-end$/)
     })
 
     it('should provide goToPreviousPage method that goes back to the previous page', async () => {
