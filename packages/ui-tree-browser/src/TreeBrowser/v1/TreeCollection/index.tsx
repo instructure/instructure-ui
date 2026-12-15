@@ -264,7 +264,7 @@ export class TreeCollectionBase extends Component<
 
   renderCollectionNode(collection: CollectionProps, position: number) {
     return (
-      <TreeCollection
+      <TreeCollectionBase
         {...this.props}
         key={`c${position}`}
         id={collection.id}
