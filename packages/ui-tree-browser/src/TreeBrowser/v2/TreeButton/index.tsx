@@ -99,9 +99,12 @@ export class TreeButtonBase extends Component<
         <span css={styles!.text}>
           <span css={styles!.textName}>{name}</span>
           {descriptor ? (
-            <span css={styles!.textDescriptor} title={descriptor}>
-              {descriptor}
-            </span>
+            <>
+              {' '}
+              <span css={styles!.textDescriptor} title={descriptor}>
+                {descriptor}
+              </span>
+            </>
           ) : null}
         </span>
       </span>
