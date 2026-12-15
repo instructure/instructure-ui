@@ -124,8 +124,9 @@ export class TextInputBase extends Component<TextInputProps> {
     const iconSize = linkSizeToIconSize[this.props.size || 'medium']
     if (
       isValidElement(elementToRender) &&
-      (elementToRender as React.FunctionComponentElement<unknown>).type
-        ?.name === 'WrappedIcon'
+      (
+        elementToRender as React.FunctionComponentElement<unknown>
+      ).type?.displayName?.startsWith('InstUIIcon_')
     ) {
       return safeCloneElement(rendered, { size: iconSize })
     }

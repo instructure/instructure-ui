@@ -26,7 +26,7 @@ import type { MouseEvent } from 'react'
 
 import { safeLinkProps } from '@instructure/ui-utils'
 
-import type { GlobalNavSubNavItem } from '../props.js'
+import type { GlobalNavMainNavItem, GlobalNavSubNavItem } from '../props.js'
 
 type DisclosureProps = {
   'aria-expanded': boolean
@@ -40,7 +40,7 @@ type DisclosureProps = {
  * Returns the props of the item's `<a>` or `<button>`, and `isLink` to tell which one to render
  */
 const getItemElementProps = (
-  item: GlobalNavSubNavItem,
+  item: GlobalNavMainNavItem | GlobalNavSubNavItem,
   onActivate?: (event: MouseEvent<HTMLElement>) => void,
   disclosureProps?: DisclosureProps
 ) => {

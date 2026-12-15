@@ -22,6 +22,7 @@
  * SOFTWARE.
  */
 
+import { useState } from 'react'
 import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
@@ -30,6 +31,7 @@ import { runAxeCheck } from '@instructure/ui-axe-check'
 import { ScreenReaderContent } from '@instructure/ui-a11y-content'
 import { View } from '@instructure/ui-view/latest'
 import { Pagination, PaginationButton } from '@instructure/ui-pagination/latest'
+import type { PaginationProps } from '@instructure/ui-pagination/latest'
 import type { ViewOwnProps } from '@instructure/ui-view/latest'
 
 const buildPages = (count = 4, current = 0) => {
@@ -41,6 +43,27 @@ const buildPages = (count = 4, current = 0) => {
     )
   })
 }
+
+const ControlledPagination = ({
+  initialPage = 4,
+  ...rest
+}: { initialPage?: number } & Partial<PaginationProps>) => {
+  const [currentPage, setCurrentPage] = useState(initialPage)
+  return (
+    <Pagination
+      variant="compact"
+      labelNext="Next"
+      labelPrev="Previous"
+      totalPageNumber={20}
+      currentPage={currentPage}
+      onPageChange={setCurrentPage}
+      {...rest}
+    />
+  )
+}
+
+const pageButton = (n: number) =>
+  page.getByRole('button', { name: String(n), exact: true })
 
 describe('<Pagination />', () => {
   let consoleWarningMock: ReturnType<typeof vi.spyOn>
@@ -1241,6 +1264,186 @@ describe('<Pagination />', () => {
           `Page ${i + 1} of ${paginationButtons.length}`
         )
       }
+    })
+  })
+
+  describe('focus handling with the config-based API', () => {
+    it('should keep focus on a clicked page button when the visible pages shift', async () => {
+      await render(<ControlledPagination initialPage={4} />)
+
+      await userEvent.click(pageButton(5))
+
+      await vi.waitFor(() => {
+        const current = pageButton(5).element()
+        expect(current).toHaveAttribute('aria-current', 'page')
+        expect(current).toHaveFocus()
+      })
+    })
+
+    it('should keep focus on a page button activated with the keyboard', async () => {
+      await render(<ControlledPagination initialPage={4} />)
+
+      pageButton(5).element().focus()
+      await userEvent.keyboard('{Enter}')
+
+      await vi.waitFor(() => {
+        expect(pageButton(5).element()).toHaveAttribute('aria-current', 'page')
+        expect(pageButton(5).element()).toHaveFocus()
+      })
+    })
+
+    it('should keep focus on the Next Page button while paging forward', async () => {
+      await render(<ControlledPagination initialPage={4} />)
+
+      const nextButton = page.getByRole('button', { name: 'Next' }).element()
+      await userEvent.click(nextButton)
+
+      await vi.waitFor(() => {
+        expect(pageButton(5).element()).toHaveAttribute('aria-current', 'page')
+      })
+      expect(page.getByRole('button', { name: 'Next' }).element()).toHaveFocus()
+    })
+
+    it('should move focus to the last page button when the Next Page button disappears', async () => {
+      await render(<ControlledPagination initialPage={19} />)
+
+      await userEvent.click(
+        page.getByRole('button', { name: 'Next' }).element()
+      )
+
+      await vi.waitFor(() => {
+        expect(pageButton(20).element()).toHaveAttribute('aria-current', 'page')
+        expect(pageButton(20).element()).toHaveFocus()
+      })
+    })
+
+    it('should move focus to the first page button when the Previous Page button disappears', async () => {
+      await render(<ControlledPagination initialPage={2} />)
+
+      await userEvent.click(
+        page.getByRole('button', { name: 'Previous' }).element()
+      )
+
+      await vi.waitFor(() => {
+        expect(pageButton(1).element()).toHaveAttribute('aria-current', 'page')
+        expect(pageButton(1).element()).toHaveFocus()
+      })
+    })
+
+    it('should move focus to the last page button when the view stops being compact', async () => {
+      const props = {
+        variant: 'compact',
+        labelNext: 'Next',
+        labelPrev: 'Previous',
+        currentPage: 3
+      } as const
+      const { rerender } = await render(
+        <Pagination {...props} totalPageNumber={10} />
+      )
+      page.getByRole('button', { name: 'Next' }).element().focus()
+
+      // 4 pages is too few for the compact view, so the arrow buttons go away
+      await rerender(<Pagination {...props} totalPageNumber={4} />)
+
+      expect(pageButton(4).element()).toHaveFocus()
+    })
+
+    it('should not take focus when currentPage changes from outside', async () => {
+      const props = {
+        variant: 'compact',
+        labelNext: 'Next',
+        labelPrev: 'Previous',
+        totalPageNumber: 20
+      } as const
+      const { rerender } = await render(
+        <>
+          <button>outside</button>
+          <Pagination {...props} currentPage={4} />
+        </>
+      )
+      const outside = page.getByRole('button', { name: 'outside' }).element()
+      outside.focus()
+
+      await rerender(
+        <>
+          <button>outside</button>
+          <Pagination {...props} currentPage={10} />
+        </>
+      )
+
+      expect(pageButton(10).element()).toHaveAttribute('aria-current', 'page')
+      expect(outside).toHaveFocus()
+    })
+
+    it('should not take focus when totalPageNumber changes', async () => {
+      const props = {
+        variant: 'compact',
+        labelNext: 'Next',
+        labelPrev: 'Previous',
+        currentPage: 4
+      } as const
+      const { rerender } = await render(
+        <>
+          <button>outside</button>
+          <Pagination {...props} totalPageNumber={20} />
+        </>
+      )
+      const outside = page.getByRole('button', { name: 'outside' }).element()
+      outside.focus()
+
+      await rerender(
+        <>
+          <button>outside</button>
+          <Pagination {...props} totalPageNumber={30} />
+        </>
+      )
+
+      expect(pageButton(30).element()).toBeInTheDocument()
+      expect(outside).toHaveFocus()
+    })
+
+    it('should not take focus from an outside element that has a page number attribute', async () => {
+      const props = {
+        variant: 'compact',
+        labelNext: 'Next',
+        labelPrev: 'Previous',
+        currentPage: 4
+      } as const
+      const { rerender } = await render(
+        <>
+          <button data-page-number="3">outside</button>
+          <Pagination {...props} totalPageNumber={20} />
+        </>
+      )
+      const outside = page.getByRole('button', { name: 'outside' }).element()
+      outside.focus()
+
+      await rerender(
+        <>
+          <button data-page-number="3">outside</button>
+          <Pagination {...props} totalPageNumber={30} />
+        </>
+      )
+
+      expect(outside).toHaveFocus()
+    })
+
+    it('should keep focus on a page button when totalPageNumber changes', async () => {
+      const props = {
+        variant: 'compact',
+        labelNext: 'Next',
+        labelPrev: 'Previous',
+        currentPage: 4
+      } as const
+      const { rerender } = await render(
+        <Pagination {...props} totalPageNumber={20} />
+      )
+      pageButton(3).element().focus()
+
+      await rerender(<Pagination {...props} totalPageNumber={30} />)
+
+      expect(pageButton(30).element()).toBeInTheDocument()
+      expect(pageButton(3).element()).toHaveFocus()
     })
   })
 

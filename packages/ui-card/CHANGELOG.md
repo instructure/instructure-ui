@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **ui-card:** size the ImageCard title before the first paint ([#2850](https://github.com/instructure/instructure-ui/issues/2850)) ([43f3ec9](https://github.com/instructure/instructure-ui/commit/43f3ec9e873e55bf13bbd2a7009703d06ce0a600))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Features

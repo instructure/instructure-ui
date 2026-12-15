@@ -38,8 +38,6 @@ Keep it **short**. No preamble, no restating the title, no "this PR does X" fill
 - <only manual / non-CI checks a reviewer should do>
 
 Fixes INSTUI-XXXX
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
 
 Rules:
@@ -48,4 +46,3 @@ Rules:
 - **Test Plan**: only what CI **doesn't** cover — manual UI checks, RTL, a11y spot-checks, visual regression cases to look at, edge cases worth poking. Never include "tests pass", "lint passes", "types check", "build succeeds" — CI runs those.
 - If there's genuinely nothing to manually verify (e.g. pure refactor with full test coverage), write `- No manual verification needed; covered by existing tests.` and move on.
 - Omit the `Fixes` line entirely if no ticket applies. Don't write `Fixes INSTUI-XXXX (or omit if not applicable)`.
-- Keep the Claude Code footer.

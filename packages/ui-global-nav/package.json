@@ -1,6 +1,6 @@
 {
   "name": "@instructure/ui-global-nav",
-  "version": "11.7.11",
+  "version": "11.7.12",
   "description": "Main navigation of an app: a rail with items, sub navigation and an account menu.",
   "author": "Instructure, Inc. Engineering and Product Design",
   "module": "./es/index.js",
@@ -39,6 +39,7 @@
     "@instructure/ui-react-utils": "workspace:*",
     "@instructure/ui-spinner": "workspace:*",
     "@instructure/ui-text": "workspace:*",
+    "@instructure/ui-text-input": "workspace:*",
     "@instructure/ui-themes": "workspace:*",
     "@instructure/ui-tooltip": "workspace:*",
     "@instructure/ui-utils": "workspace:*"

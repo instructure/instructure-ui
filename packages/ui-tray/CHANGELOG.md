@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **ui-a11y-utils:** don't dismiss a region for a click it didn't see start ([#2840](https://github.com/instructure/instructure-ui/issues/2840)) ([6464f07](https://github.com/instructure/instructure-ui/commit/6464f07c11535210527791c249e04adc09b58eb0)), closes [#2753](https://github.com/instructure/instructure-ui/issues/2753) [#2753](https://github.com/instructure/instructure-ui/issues/2753)
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 **Note:** Version bump only for package @instructure/ui-tray

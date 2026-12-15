@@ -12,15 +12,12 @@ type(scope): imperative subject
 <optional body>
 
 BREAKING CHANGE: <only if applicable>
-
-Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
 - **type**: one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. `commitlint.config.js` extends [`@commitlint/config-conventional`](https://www.npmjs.com/package/@commitlint/config-conventional), which defines the allowed set — pick the type that genuinely matches the change (`feat`/`fix` only for actual features/bug fixes).
 - **scope**: full package name (`ui-button`, `ui-select`). Comma-separate for a few, use `many` for several, omit for repo-wide.
 - **subject**: imperative ("add loading state", not "added"). Must start with a lowercase letter (commitlint's `subject-case` rejects sentence/Start/PascalCase). No trailing period. **Hard limit 100 characters** (`subject-max-length`), but aim for ~70: the median subject in this repo is 50. If you're pushing the limit, you're listing everything the change touches instead of naming the change.
 - **Breaking changes**: add a `BREAKING CHANGE:` line in the body describing what breaks. See CLAUDE.md for what counts as breaking.
-- **Attribution**: no `🤖 Generated with` line in commit messages — that belongs in PR bodies (`/pr` handles it).
 
 ### Body
 

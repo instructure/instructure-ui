@@ -41,7 +41,16 @@ export default defineConfig({
   e2e: {
     viewportWidth: 1280,
     viewportHeight: 800,
-    setupNodeEvents(on, config) {
+    setupNodeEvents(on, _config) {
+      on('before:browser:launch', (browser, launchOptions) => {
+        if (browser.name === 'electron') {
+          // oxlint-disable-next-line no-param-reassign
+          launchOptions.preferences.width = 1280
+          // oxlint-disable-next-line no-param-reassign
+          launchOptions.preferences.height = 8000
+        }
+        return launchOptions
+      })
       on('before:run', () => {
         writeFileSync(META_FILE, '{}')
         writeFileSync(A11Y_FILE, '{}')
