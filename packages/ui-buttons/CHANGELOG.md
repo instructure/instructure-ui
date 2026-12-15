@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **ui-buttons:** keep the caller's aria-disabled on an enabled Button ([#2838](https://github.com/instructure/instructure-ui/issues/2838)) ([5c58120](https://github.com/instructure/instructure-ui/commit/5c58120c375174324bbfc7b166d9b5203015c4ba)), closes [#2761](https://github.com/instructure/instructure-ui/issues/2761)
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Bug Fixes

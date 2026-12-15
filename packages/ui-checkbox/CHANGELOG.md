@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **ui-checkbox,ui-form-field:** change the required asterisk to always red ([#2834](https://github.com/instructure/instructure-ui/issues/2834)) ([e4b4b03](https://github.com/instructure/instructure-ui/commit/e4b4b03b3221c8f30bc2c6008d2b88b186df91ba))
+* **ui-checkbox:** toggle v2 Checkbox on click while text is selected ([#2846](https://github.com/instructure/instructure-ui/issues/2846)) ([f9f9516](https://github.com/instructure/instructure-ui/commit/f9f95162b06e982222151912a414d286ff42dde5))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Bug Fixes

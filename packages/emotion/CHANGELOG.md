@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.7.12](https://github.com/instructure/instructure-ui/compare/v11.7.11...v11.7.12) (2026-12-15)
+
+### Bug Fixes
+
+* **emotion,ui-link:** fall back to defaultProps when a prop is explicitly undefined ([#2796](https://github.com/instructure/instructure-ui/issues/2796)) ([26c29e9](https://github.com/instructure/instructure-ui/commit/26c29e9ddb91326df2e0c24de87b287a394d1dd4))
+
+
 ## [11.7.11](https://github.com/instructure/instructure-ui/compare/v11.7.10...v11.7.11) (2026-11-30)
 
 ### Bug Fixes
