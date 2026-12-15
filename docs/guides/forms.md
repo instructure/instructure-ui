@@ -83,23 +83,34 @@ type: example
 ---
 const Example = () => {
   const [showError, setShowError] = useState(true)
+  const [showSuccess, setShowSuccess] = useState(false)
   const [showLongError, setShowLongError] = useState(false)
   const [isRequired, setIsRequired] = useState(true)
+  const [isReadOnly, setIsReadOnly] = useState(false)
+  const [forceMessages, setForceMessages] = useState(false)
   const [isDark, setIsDark] = useState(false)
 
-  const messages = showError
-    ? [{type: 'error', text: showLongError ? 'Long error. Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos voluptas, esse commodi eos facilis voluptatibus harum exercitationem. Et magni est consectetur, eveniet veniam unde! Molestiae labore libero sapiente ad ratione.' : 'Short error message'}]
-    : []
+  const interaction = isReadOnly ? 'readonly' : 'enabled'
+
+  const messages = [
+    ...(showError
+      ? [{type: 'error', text: showLongError ? 'Long error. Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos voluptas, esse commodi eos facilis voluptatibus harum exercitationem. Et magni est consectetur, eveniet veniam unde! Molestiae labore libero sapiente ad ratione.' : 'Short error message'}]
+      : []),
+    ...(showSuccess ? [{type: 'success', text: 'Success message'}] : [])
+  ]
 
   return (
     <div>
       <FormFieldGroup description="Example options" rowSpacing="small">
         <div style={{display: 'flex', gap: '2rem'}}>
           <Checkbox label="Show error message" checked={showError} onChange={(e) => setShowError(e.target.checked)}/>
-          <Checkbox label="Use long message" checked={showLongError} onChange={(e) => setShowLongError(e.target.checked)}/>
+          <Checkbox label="Show success message" checked={showSuccess} onChange={(e) => setShowSuccess(e.target.checked)}/>
+          <Checkbox label="Use long error message" checked={showLongError} onChange={(e) => setShowLongError(e.target.checked)}/>
         </div>
         <div style={{display: 'flex', gap: '2rem'}}>
           <Checkbox label="Make fields required" checked={isRequired} onChange={(e) => setIsRequired(e.target.checked)}/>
+          <Checkbox label="Make fields read-only" checked={isReadOnly} onChange={(e) => setIsReadOnly(e.target.checked)}/>
+          <Checkbox label="Force messages on read-only TextInput" checked={forceMessages} onChange={(e) => setForceMessages(e.target.checked)}/>
           <Checkbox label="Use dark theme" checked={isDark} onChange={(e) => setIsDark(e.target.checked)}/>
         </div>
       </FormFieldGroup>
@@ -110,33 +121,34 @@ const Example = () => {
 
         {isRequired && <Text>Fields marked with an asterisk <span aria-hidden="true">(*)</span> are required.</Text>}
 
-        <TextInput renderLabel="TextInput" messages={messages} isRequired={isRequired}/>
+        <TextInput renderLabel="TextInput" messages={messages} isRequired={isRequired} interaction={interaction} forceMessages={forceMessages}/>
 
-        <NumberInput renderLabel="NumberInput" messages={messages} isRequired={isRequired}/>
+        <NumberInput renderLabel="NumberInput" messages={messages} isRequired={isRequired} interaction={interaction}/>
 
-        <SimpleSelect renderLabel="SimpleSelect" messages={messages} isRequired={isRequired}>
+        <SimpleSelect renderLabel="SimpleSelect" messages={messages} isRequired={isRequired} interaction={interaction}>
           <SimpleSelect.Option id="simpleSelectOption1" value="option1">Option 1</SimpleSelect.Option>
           <SimpleSelect.Option id="simpleSelectOption2" value="option2">Option 2</SimpleSelect.Option>
           <SimpleSelect.Option id="simpleSelectOption3" value="option3">Option 3</SimpleSelect.Option>
         </SimpleSelect>
 
-        <TextArea messages={messages} label="TextArea" required={isRequired}/>
+        <TextArea messages={messages} label="TextArea" required={isRequired} readOnly={isReadOnly}/>
 
-        <Checkbox label="Checkbox" isRequired={isRequired} messages={messages}/>
+        <Checkbox label="Checkbox" isRequired={isRequired} messages={messages} readOnly={isReadOnly}/>
 
-        <Checkbox label={`Checkbox (variant="toggle")`} variant="toggle" isRequired={isRequired} messages={messages}/>
+        <Checkbox label={`Checkbox (variant="toggle")`} variant="toggle" isRequired={isRequired} messages={messages} readOnly={isReadOnly}/>
 
         <CheckboxGroup
           name="CheckboxGroup"
           messages={messages}
           description="CheckboxGroup"
+          readOnly={isReadOnly}
         >
           <Checkbox label="Checkbox 1" value="checkbox1"/>
           <Checkbox label="Checkbox 2"  value="checkbox2"/>
           <Checkbox label="Checkbox 3" value="checkbox3"/>
         </CheckboxGroup>
 
-        <RadioInputGroup name="radioInputGroup" description="RadioInputGroup" messages={messages} isRequired={isRequired}>
+        <RadioInputGroup name="radioInputGroup" description="RadioInputGroup" messages={messages} isRequired={isRequired} readOnly={isReadOnly}>
           <RadioInput
             label="RadioInput 1"
             value="radioInput1"
@@ -151,7 +163,7 @@ const Example = () => {
           />
         </RadioInputGroup>
 
-        <FileDrop messages={messages} renderLabel="FileDrop" />
+        <FileDrop messages={messages} renderLabel="FileDrop" interaction={interaction}/>
 
         <ColorPicker
           label="ColorPicker"
@@ -177,6 +189,7 @@ const Example = () => {
           layout="columns"
           isRequired={isRequired}
           messages={messages}
+          interaction={interaction}
         />
 
         <DateTimeInput
@@ -196,6 +209,7 @@ const Example = () => {
           layout="stacked"
           isRequired={isRequired}
           messages={messages}
+          interaction={interaction}
         />
 
       </div>
