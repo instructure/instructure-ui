@@ -203,7 +203,14 @@ export default defineConfig({
         plugins: [{ name: `instui-prebundle-stamp:${getPrebundleStamp()}` }],
         optimizeDeps: {
           // https://vite.dev/config/dep-optimization-options#optimizedeps-include
-          include: OPTIMIZED_DEPS
+          include: OPTIMIZED_DEPS,
+          // Vite 8's optimizer leaves NODE_ENV checks in place, so React's
+          // CJS entries pick the production build, which has no jsxDEV
+          rolldownOptions: {
+            transform: {
+              define: { 'process.env.NODE_ENV': JSON.stringify('test') }
+            }
+          }
         },
         resolve: {
           // Keep a single copy of React. 

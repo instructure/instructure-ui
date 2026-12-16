@@ -72,6 +72,19 @@ const outputPath = resolvePath(import.meta.dirname, '__build__')
 // startup banner is silenced.
 let localUrl = ''
 let networkUrl = ''
+let compiledOnce = false
+let readyAnnounced = false
+
+// The first compile can finish before the dev-server reports listening, so
+// whichever of the two happens last prints the banner.
+function announceReady() {
+  if (readyAnnounced || !compiledOnce || !localUrl) return
+  readyAnnounced = true
+  const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1)
+  const lines = [`Dev server ready in ${elapsed}s`, `  Local:   ${localUrl}`]
+  if (networkUrl) lines.push(`  Network: ${networkUrl}`)
+  console.log(lines.join('\n'))
+}
 
 const config = merge(baseConfig, {
   entry: {
@@ -106,6 +119,7 @@ const config = merge(baseConfig, {
         localUrl = `http://localhost:${port}${PUBLIC_PATH}`
         const lanIp = getLanIp()
         if (lanIp) networkUrl = `http://${lanIp}:${port}${PUBLIC_PATH}`
+        announceReady()
       }
     },
   },
@@ -137,22 +151,17 @@ const config = merge(baseConfig, {
       apply(compiler) {
         // The doc build runs concurrently in its own process and prints its own
         // timing line; this only reports webpack's side of startup.
-        let firstDone = false
         compiler.hooks.done.tap('DevServerStatus', (stats) => {
           if (!VERBOSE) {
             if (stats.hasErrors() || stats.hasWarnings()) {
               console.log(stats.toString({ preset: 'minimal', colors: true }))
-            } else if (firstDone) {
+            } else if (compiledOnce) {
               const { time } = stats.toJson({ all: false, timings: true })
               console.log(`Recompiled in ${time} ms`)
             }
           }
-          if (firstDone || !localUrl) return
-          firstDone = true
-          const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1)
-          const lines = [`Dev server ready in ${elapsed}s`, `  Local:   ${localUrl}`]
-          if (networkUrl) lines.push(`  Network: ${networkUrl}`)
-          console.log(lines.join('\n'))
+          compiledOnce = true
+          announceReady()
         })
       },
     },

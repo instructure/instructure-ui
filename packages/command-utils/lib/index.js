@@ -28,7 +28,7 @@ import path from 'path'
 import which from 'which'
 import rl from 'readline'
 import chalk from 'chalk'
-import { sync, spawn } from 'cross-spawn'
+import { spawnSync, spawn } from 'cross-spawn'
 
 const require = createRequire(import.meta.url)
 
@@ -100,7 +100,7 @@ async function runCommandsConcurrently(commands) {
 }
 
 function runCommandSync(bin, args = [], envVars = {}, opts = {}) {
-  return sync(bin, args, {
+  return spawnSync(bin, args, {
     env: { ...process.env, ...envVars },
     stdio: 'inherit',
     windowsHide: true,

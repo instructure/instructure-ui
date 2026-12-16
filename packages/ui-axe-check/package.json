@@ -22,8 +22,8 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/runtime": "^7.29.7",
-    "axe-core": "4.12.1"
+    "@babel/runtime": "^7.29",
+    "axe-core": "^4.14"
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*"

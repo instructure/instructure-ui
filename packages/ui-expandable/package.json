@@ -23,13 +23,13 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/runtime": "^7.29.7",
+    "@babel/runtime": "^7.29",
     "@instructure/ui-react-utils": "workspace:*",
     "@instructure/ui-utils": "workspace:*"
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*",
-    "vitest": "^5.0.0"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "react": ">=18 <=19"
