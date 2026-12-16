@@ -90,6 +90,10 @@ const generateStyle = (
             : componentTheme.hoverTextColor
         })
       },
+      '&:focus': {
+        // a page-wide a:focus rule is more specific than the base class
+        textDecoration: 'none'
+      },
       ...(!current && {
         '&:active': {
           backgroundColor: componentTheme.activeBackgroundColor,
