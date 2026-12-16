@@ -23,7 +23,8 @@
  */
 
 import { useStyleNew } from '@instructure/emotion'
-import { PanelLeftOpenInstUIIcon } from '@instructure/ui-icons'
+import { ChevronRightInstUIIcon } from '@instructure/ui-icons'
+import { Tooltip } from '@instructure/ui-tooltip/latest'
 
 import type { CollapsedSubNavProps } from './props.js'
 import generateStyle from './styles.js'
@@ -43,16 +44,18 @@ const CollapsedSubNav = (props: CollapsedSubNavProps) => {
   })
 
   return (
-    <button
-      type="button"
-      aria-label={label}
-      css={styles?.collapsedSubNav}
-      onClick={onExpand}
-    >
-      <span css={styles?.icon}>
-        <PanelLeftOpenInstUIIcon size="sm" />
-      </span>
-    </button>
+    <Tooltip renderTip={label} placement="end">
+      <button
+        type="button"
+        aria-label={label}
+        css={styles?.collapsedSubNav}
+        onClick={onExpand}
+      >
+        <span css={styles?.icon}>
+          <ChevronRightInstUIIcon size="sm" />
+        </span>
+      </button>
+    </Tooltip>
   )
 }
 
