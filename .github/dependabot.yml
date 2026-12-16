@@ -1,0 +1,91 @@
+version: 2
+
+# A dependency joins the first group whose patterns match it, so specific groups
+# must stay above the catch-all `all-dependencies` group in each block.
+updates:
+  # the root pnpm workspace
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # these packages peer on each other's exact versions; bumping only some of them
+      # breaks the type build (two copies of @vitest/browser, missing matcher types)
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      # security PRs only follow groups marked as such, so this repeats the group above
+      vitest-security:
+        applies-to: security-updates
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      # all @codemirror packages share @codemirror/state and /view; a partial bump can
+      # install two copies, which fails at runtime and not at build time
+      codemirror:
+        patterns:
+          - "@codemirror/*"
+          - "@lezer/*"
+      # webpack is pinned and its cli, dev server and loaders are built against its major
+      # version, so a partial bump breaks the docs build
+      webpack:
+        patterns:
+          - "webpack"
+          - "webpack-*"
+          - "*-loader"
+          - "html-webpack-plugin"
+          - "thread-loader"
+      # these run in the git hooks, so a bad bump blocks every commit; keeping them in
+      # their own PR stops that failure from holding up unrelated updates
+      commit-tooling:
+        patterns:
+          - "@commitlint/*"
+          - "husky"
+          - "lint-staged"
+          - "commitizen"
+          - "cz-git"
+      # a new version changes the icon set that `build-icons` generates, so it needs a
+      # review of its own
+      lucide:
+        patterns:
+          - "lucide-react"
+      all-dependencies:
+        patterns:
+          - "*"
+    ignore:
+      # 2.x has a problematic license (see //dependency-comments in ui-utils/package.json)
+      - dependency-name: "ua-parser-js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/ua-parser-js"
+        update-types: ["version-update:semver-major"]
+      # pinned through `overrides` in pnpm-workspace.yaml and the packages declare a
+      # `>=18 <=19` peer range, so a bumped devDependency would do nothing or break things
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+      - dependency-name: "@types/react"
+      - dependency-name: "@types/react-dom"
+
+  # the standalone regression-test app, which has its own npm lockfile and runs React 19
+  - package-ecosystem: "npm"
+    directory: "/regression-test"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Next.js is released against specific React and Tailwind versions
+      next-stack:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "@tailwindcss/*"
+      # exact-pinned and used together; axe-core is already out of step with the 4.12.1
+      # used by ui-axe-check, so bumping it with cypress-axe keeps that visible
+      cypress:
+        patterns:
+          - "cypress"
+          - "cypress-axe"
+          - "axe-core"
+      all-dependencies:
+        patterns:
+          - "*"
