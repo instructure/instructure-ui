@@ -133,4 +133,44 @@ describe('<GlobalNav />', () => {
       'courses'
     )
   })
+
+  it('should render top-level SubNav title inline with close button and a top divider on footer', async () => {
+    await render(
+      <GlobalNav
+        {...requiredProps}
+        openSubNav="courses"
+        items={[
+          {
+            itemID: 'courses',
+            icon: null,
+            label: 'Courses',
+            subNav: {
+              title: 'Courses',
+              items: [{ itemID: 'bio', label: 'Biology 101', href: '#bio' }],
+              renderFooter: () => <a href="#all">All Courses</a>
+            }
+          }
+        ]}
+      />
+    )
+
+    const heading = page
+      .getByRole('heading', { name: 'Courses' })
+      .element() as HTMLElement
+    const closeBtn = page
+      .getByRole('button', { name: 'Close sub navigation' })
+      .element() as HTMLElement
+    const headingRect = heading.getBoundingClientRect()
+    const closeRect = closeBtn.getBoundingClientRect()
+
+    // heading and close button share the same header row
+    expect(Math.abs(headingRect.top - closeRect.top)).toBeLessThan(12)
+
+    const footer = page.getByRole('link', { name: 'All Courses' }).element()
+      .parentElement!
+    expect(getComputedStyle(footer).borderTopStyle).toBe('solid')
+    expect(parseFloat(getComputedStyle(footer).borderTopWidth)).toBeGreaterThan(
+      0
+    )
+  })
 })
