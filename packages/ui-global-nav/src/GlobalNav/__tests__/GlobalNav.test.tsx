@@ -133,4 +133,46 @@ describe('<GlobalNav />', () => {
       'courses'
     )
   })
+
+  it('should render a visible background and flipped chevron on an open non-current rail item', async () => {
+    await render(
+      <GlobalNav
+        {...requiredProps}
+        openSubNav="courses"
+        items={[
+          {
+            itemID: 'dashboard',
+            icon: null,
+            label: 'Dashboard',
+            href: '#dashboard',
+            current: true
+          },
+          coursesItem(),
+          {
+            itemID: 'help',
+            icon: null,
+            label: 'Help',
+            subNav: { title: 'Help', items: [] }
+          }
+        ]}
+      />
+    )
+
+    const openBtn = page
+      .getByRole('button', { name: 'Courses' })
+      .element() as HTMLElement
+    const closedBtn = page
+      .getByRole('button', { name: 'Help' })
+      .element() as HTMLElement
+
+    expect(getComputedStyle(openBtn).backgroundColor).not.toBe(
+      getComputedStyle(closedBtn).backgroundColor
+    )
+    expect(getComputedStyle(openBtn).boxShadow).not.toBe('none')
+
+    const openChevron = openBtn.querySelector(
+      '[class*="mainNavItem__chevron"]'
+    )!
+    expect(getComputedStyle(openChevron).transform).not.toBe('none')
+  })
 })
