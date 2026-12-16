@@ -175,11 +175,17 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       }
     })
 
+    const isPointerActivation = (event: SyntheticEvent) =>
+      'detail' in event.nativeEvent &&
+      typeof (event.nativeEvent as UIEvent).detail === 'number' &&
+      (event.nativeEvent as UIEvent).detail > 0
+
     const toggleSubNav = (event: SyntheticEvent, itemID: string) => {
       const next = openSubNav === itemID ? undefined : itemID
+      const isPointer = isPointerActivation(event)
       focusIntentRef.current = next
-        ? { target: 'first' }
-        : { target: 'trigger' }
+        ? { target: isPointer ? 'panel' : 'first' }
+        : { target: isPointer ? 'none' : 'trigger' }
       onSubNavChange?.(event, next)
       if (next) onRequestSubNavContent?.(event, next)
     }
@@ -201,13 +207,17 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     }
 
     const handleSubNavClose = (event: SyntheticEvent) => {
-      focusIntentRef.current = { target: 'trigger' }
+      focusIntentRef.current = {
+        target: isPointerActivation(event) ? 'none' : 'trigger'
+      }
       onSubNavChange?.(event, undefined)
     }
 
     const handleSubNavExpand = (event: SyntheticEvent) => {
       if (!currentSectionID) return
-      focusIntentRef.current = { target: 'first' }
+      focusIntentRef.current = {
+        target: isPointerActivation(event) ? 'panel' : 'first'
+      }
       onSubNavChange?.(event, currentSectionID)
       onRequestSubNavContent?.(event, currentSectionID)
     }

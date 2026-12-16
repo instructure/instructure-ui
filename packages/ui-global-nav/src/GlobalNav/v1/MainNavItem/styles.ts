@@ -85,6 +85,10 @@ const generateStyle = (
         ...(!current &&
           !open && { backgroundColor: componentTheme.hoverBackgroundColor })
       },
+      '&:focus': {
+        // a page-wide a:focus rule is more specific than the base class
+        textDecoration: componentTheme.linkTextDecoration
+      },
       ...(!current &&
         !open && {
           '&:active': {

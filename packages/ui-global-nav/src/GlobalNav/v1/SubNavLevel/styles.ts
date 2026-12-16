@@ -52,7 +52,9 @@ const generateStyle = (
       gap: componentTheme.gap,
       padding: componentTheme.padding,
       // GlobalNav sets the variable, so the close handle lines up with the rail's collapse button
-      paddingTop: `var(--globalNav-collapseButtonTop, ${componentTheme.padding})`
+      paddingTop: `var(--globalNav-collapseButtonTop, ${componentTheme.padding})`,
+      // programmatically focused on pointer open so Tab enters the panel without ringing its first child
+      outline: 'none'
     },
     header: {
       label: 'subNavLevel__header',
