@@ -27,7 +27,7 @@ import type {
   OtherHTMLAttributes
 } from '@instructure/shared-types'
 import type { WithStyleProps, ComponentStyle } from '@instructure/emotion'
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 import { AllHTMLAttributes } from 'react'
 
 type OptionsSeparatorOwnProps = {
@@ -43,7 +43,7 @@ type AllowedPropKeys = Readonly<Array<PropKeys>>
 
 type OptionsSeparatorProps = OptionsSeparatorOwnProps &
   WithStyleProps<
-    ReturnType<NewComponentTypes['OptionsSeparator']>,
+    ReturnType<DesignTokensV2ComponentTypes['OptionsSeparator']>,
     OptionsSeparatorStyle
   > &
   OtherHTMLAttributes<OptionsSeparatorOwnProps, AllHTMLAttributes<any>>

@@ -34,6 +34,7 @@ import {
 import { View } from '@instructure/ui-view/latest'
 
 import { withStyleNew } from '@instructure/emotion'
+import { frozenThemesDesignTokensV2 } from '@instructure/ui-themes'
 
 import generateStyles from './styles.js'
 
@@ -190,7 +191,9 @@ export class OptionsBase extends Component<OptionsProps> {
   }
 }
 
-const Options = withDeterministicId()(withStyleNew(generateStyles)(OptionsBase))
+const Options = withDeterministicId()(
+  withStyleNew(generateStyles, null, frozenThemesDesignTokensV2)(OptionsBase)
+)
 type Options = OptionsBase
 
 export default Options

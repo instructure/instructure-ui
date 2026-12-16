@@ -29,7 +29,7 @@ import type {
 } from '@instructure/shared-types'
 import type { WithStyleProps } from '@instructure/emotion'
 import type { OptionsSeparatorProps } from '@instructure/ui-options/latest'
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 
 type DrilldownSeparatorOwnProps = {
   id: string
@@ -48,7 +48,10 @@ type DrilldownSeparatorProps =
   // we are passing all props to Options.Separator
   PickPropsWithExceptions<OptionsSeparatorProps, 'as'> &
     DrilldownSeparatorOwnProps &
-    WithStyleProps<ReturnType<NewComponentTypes['OptionsSeparator']>, null> &
+    WithStyleProps<
+      ReturnType<DesignTokensV2ComponentTypes['OptionsSeparator']>,
+      null
+    > &
     OtherHTMLAttributes<DrilldownSeparatorOwnProps>
 const allowedProps: AllowedPropKeys = ['id', 'as']
 

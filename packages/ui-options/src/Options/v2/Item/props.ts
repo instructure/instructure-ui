@@ -29,7 +29,7 @@ import type {
 } from '@instructure/shared-types'
 import type { WithDeterministicIdProps } from '@instructure/ui-react-utils'
 import type { WithStyleProps, ComponentStyle } from '@instructure/emotion'
-import type { NewComponentTypes } from '@instructure/ui-themes'
+import type { DesignTokensV2ComponentTypes } from '@instructure/ui-themes'
 
 type OptionsItemRenderProps = {
   children?: Renderable
@@ -104,7 +104,7 @@ type AllowedPropKeys = Readonly<Array<PropKeys>>
 
 type OptionsItemProps = OptionsItemOwnProps &
   WithStyleProps<
-    ReturnType<NewComponentTypes['OptionsItem']>,
+    ReturnType<DesignTokensV2ComponentTypes['OptionsItem']>,
     OptionsItemStyle
   > &
   WithDeterministicIdProps &
