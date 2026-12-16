@@ -28,6 +28,7 @@ import {
   PanelRightCloseInstUIIcon,
   PanelRightOpenInstUIIcon
 } from '@instructure/ui-icons'
+import { Tooltip } from '@instructure/ui-tooltip/latest'
 
 import type { CollapseButtonProps } from './props.js'
 import generateStyle, {
@@ -64,22 +65,23 @@ const CollapseButton = (props: CollapseButtonProps) => {
   })
 
   const Icon = collapsed ? PanelRightCloseInstUIIcon : PanelRightOpenInstUIIcon
+  const tipLabel = collapsed ? expandLabel : collapseLabel
 
   return (
     <div css={styles?.collapseButton}>
-      <button
-        type="button"
-        ref={elementRef}
-        css={[styles?.button, sizeStyles?.button, mainNavItemStyles?.button]}
-        onClick={(event) => onCollapse(event, !collapsed)}
-      >
-        <span css={mainNavItemStyles?.icon}>
-          <Icon size="sm" />
-        </span>
-        <ScreenReaderContent>
-          {collapsed ? expandLabel : collapseLabel}
-        </ScreenReaderContent>
-      </button>
+      <Tooltip renderTip={tipLabel} placement="end">
+        <button
+          type="button"
+          ref={elementRef}
+          css={[styles?.button, sizeStyles?.button, mainNavItemStyles?.button]}
+          onClick={(event) => onCollapse(event, !collapsed)}
+        >
+          <span css={mainNavItemStyles?.icon}>
+            <Icon size="sm" />
+          </span>
+          <ScreenReaderContent>{tipLabel}</ScreenReaderContent>
+        </button>
+      </Tooltip>
     </div>
   )
 }
