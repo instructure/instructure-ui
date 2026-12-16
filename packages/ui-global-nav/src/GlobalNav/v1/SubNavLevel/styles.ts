@@ -58,7 +58,8 @@ const generateStyle = (
       label: 'subNavLevel__header',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'flex-end'
+      justifyContent: 'space-between',
+      gap: componentTheme.gap
     },
     back: {
       label: 'subNavLevel__back',
@@ -68,11 +69,13 @@ const generateStyle = (
     },
     title: {
       label: 'subNavLevel__title',
+      minWidth: 0,
       margin: 0,
       fontFamily: componentTheme.titleFontFamily,
       fontSize: componentTheme.titleFontSize,
       fontWeight: componentTheme.titleFontWeight,
-      lineHeight: componentTheme.titleLineHeight
+      lineHeight: componentTheme.titleLineHeight,
+      overflowWrap: 'break-word'
     },
     divider: {
       label: 'subNavLevel__divider',
@@ -103,7 +106,10 @@ const generateStyle = (
     },
     footer: {
       label: 'subNavLevel__footer',
-      flexShrink: 0
+      flexShrink: 0,
+      // SubNav has no divider width token
+      borderTop: `0.0625rem solid ${componentTheme.strokeColor}`,
+      paddingBlockStart: componentTheme.gap
     }
   }
 }
