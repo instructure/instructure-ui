@@ -22,9 +22,9 @@
  * SOFTWARE.
  */
 
-import { createRef } from 'react'
+import { createRef, useState } from 'react'
 import { render } from 'vitest-browser-react'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { runAxeCheck } from '@instructure/ui-axe-check'
 
@@ -132,5 +132,40 @@ describe('<GlobalNav />', () => {
       expect.anything(),
       'courses'
     )
+  })
+
+  it('should clear the collapsed SubNav strip and not linger after pointer-closing a SubNav', async () => {
+    const Controlled = () => {
+      const [openSubNav, setOpenSubNav] = useState<string | undefined>()
+      return (
+        <GlobalNav
+          {...requiredProps}
+          collapsed
+          openSubNav={openSubNav}
+          onSubNavChange={(_e, id) => setOpenSubNav(id)}
+          items={[{ ...coursesItem(), current: true }]}
+        />
+      )
+    }
+
+    await render(<Controlled />)
+
+    const coursesBtn = page.getByRole('button', { name: 'Courses' })
+    const strip = page.getByRole('button', { name: 'Open sub navigation' })
+
+    // Hovering collapsed item shows tooltip to the right of the strip (no overlap)
+    await userEvent.hover(coursesBtn)
+    const tip = page.getByRole('tooltip', { name: 'Courses' })
+    await expect
+      .poll(() => tip.element().getBoundingClientRect().left)
+      .toBeGreaterThanOrEqual(strip.element().getBoundingClientRect().right - 2)
+
+    // Opening Courses hides its tooltip from the visible accessibility tree
+    await coursesBtn.click()
+    await expect.element(tip).not.toBeInTheDocument()
+
+    // Pointer-closing Courses should not resurrect or leave the tooltip lingering
+    await page.getByRole('button', { name: 'Close sub navigation' }).click()
+    await expect.element(tip).not.toBeInTheDocument()
   })
 })

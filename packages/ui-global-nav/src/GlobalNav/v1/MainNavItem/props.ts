@@ -43,6 +43,10 @@ type MainNavItemProps = {
    */
   open: boolean
   /**
+   * Whether the collapsed SubNav strip is currently visible beside the rail.
+   */
+  collapsedSubNavVisible?: boolean
+  /**
    * The id of the open SubNav panel, set only while the SubNav of this item is open.
    */
   subNavId?: string

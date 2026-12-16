@@ -22,6 +22,7 @@
  * SOFTWARE.
  */
 
+import { useState } from 'react'
 import { useStyleNew } from '@instructure/emotion'
 import {
   AccessibleContent,
@@ -50,12 +51,14 @@ const AccountItem = (props: AccountItemProps) => {
     account,
     collapsed,
     open,
+    collapsedSubNavVisible = false,
     panelId,
     onActivate,
     elementRef,
     contentRequestHandlers
   } = props
   const current = !!account.current
+  const [tooltipOpen, setTooltipOpen] = useState(false)
 
   const styles = useStyleNew({
     generateStyle,
@@ -136,14 +139,24 @@ const AccountItem = (props: AccountItemProps) => {
       aria-expanded={open}
       aria-controls={panelId}
       aria-current={current ? 'page' : undefined}
-      onClick={onActivate}
+      onClick={(event) => {
+        setTooltipOpen(false)
+        onActivate(event)
+      }}
     >
       {content}
     </button>
   )
 
   return collapsed ? (
-    <Tooltip renderTip={account.name} placement="end">
+    <Tooltip
+      renderTip={account.name}
+      placement="end"
+      isShowingContent={tooltipOpen && !open}
+      onShowContent={() => setTooltipOpen(true)}
+      onHideContent={() => setTooltipOpen(false)}
+      offsetX={collapsedSubNavVisible ? 40 : 0}
+    >
       {/* Tooltip overwrites the aria-expanded of its trigger, so the span is the trigger */}
       <span css={styles?.tooltipTrigger}>{element}</span>
     </Tooltip>
