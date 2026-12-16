@@ -29,6 +29,7 @@ import type { GlobalNavStyle, MainNavStyle } from './props.js'
 type StyleParams = {
   collapsed: boolean
   subNavOpen: boolean
+  hasCollapsibleSection: boolean
 }
 
 /**
@@ -44,18 +45,19 @@ const generateStyle = (
   componentTheme: ReturnType<NewComponentTypes['GlobalNav']>,
   params: StyleParams
 ): GlobalNavStyle => {
-  const { collapsed, subNavOpen } = params
+  const { collapsed, subNavOpen, hasCollapsibleSection } = params
 
   return {
     globalNav: {
       label: 'globalNav',
       display: 'flex',
-      // fixed while no SubNav is open, so showing the strip doesn't move the page
-      width: subNavOpen
-        ? 'fit-content'
-        : collapsed
-        ? componentTheme.minimizedminWidth
-        : componentTheme.minWidth,
+      // reserve the collapsed-strip hover width only when a collapsible section can render
+      width:
+        subNavOpen || !hasCollapsibleSection
+          ? 'fit-content'
+          : collapsed
+          ? componentTheme.minimizedminWidth
+          : componentTheme.minWidth,
       flexShrink: 0,
       height: '100%',
       boxSizing: 'border-box',
