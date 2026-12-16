@@ -155,46 +155,59 @@ const AccountPanel = (props: AccountPanelProps) => {
           ))}
         </ul>
       )}
-      <div css={styles?.footer}>
-        {toggles && (
-          <div css={styles?.toggles}>
-            <h3 css={styles?.togglesTitle}>
-              <Text weight="bold">{toggles.label}</Text>
-            </h3>
-            <ul css={styles?.toggleItems}>
-              {toggles.items.map((toggle) => (
-                <li key={toggle.itemID}>
-                  <Checkbox
-                    variant="toggle"
-                    size="small"
-                    labelPlacement="start-stretch"
-                    label={
-                      <span css={styles?.toggleLabel}>
-                        {toggle.icon &&
-                          renderIconWithProps(toggle.icon, 'md', undefined)}
-                        {toggle.label}
-                      </span>
-                    }
-                    checked={toggle.checked}
-                    disabled={toggle.disabled}
-                    onChange={(event) =>
-                      toggle.onChange(event, event.target.checked)
-                    }
-                  />
-                </li>
-              ))}
+      {(toggles || logout) && (
+        <div css={styles?.footer}>
+          {toggles && (
+            <div css={styles?.toggles}>
+              <h3 css={styles?.togglesTitle}>
+                <Text weight="bold">{toggles.label}</Text>
+              </h3>
+              <ul css={styles?.toggleItems}>
+                {toggles.items.map((toggle) => (
+                  <li key={toggle.itemID}>
+                    <Checkbox
+                      variant="toggle"
+                      size="small"
+                      labelPlacement="start-stretch"
+                      label={
+                        <span css={styles?.toggleLabel}>
+                          {toggle.icon && (
+                            <span css={styles?.toggleIcon}>
+                              {renderIconWithProps(
+                                toggle.icon,
+                                'md',
+                                undefined
+                              )}
+                            </span>
+                          )}
+                          <span css={styles?.toggleText}>{toggle.label}</span>
+                        </span>
+                      }
+                      checked={toggle.checked}
+                      disabled={toggle.disabled}
+                      onChange={(event) =>
+                        toggle.onChange(event, event.target.checked)
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {logout && (
+            <ul css={styles?.items}>
+              <SubNavItem
+                logout
+                item={{
+                  itemID: 'logout',
+                  icon: <LogOutInstUIIcon />,
+                  ...logout
+                }}
+              />
             </ul>
-          </div>
-        )}
-        {logout && (
-          <ul css={styles?.items}>
-            <SubNavItem
-              logout
-              item={{ itemID: 'logout', icon: <LogOutInstUIIcon />, ...logout }}
-            />
-          </ul>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

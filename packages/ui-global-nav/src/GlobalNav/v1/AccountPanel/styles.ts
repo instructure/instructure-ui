@@ -106,7 +106,10 @@ const generateStyle = (
       flexDirection: 'column',
       gap: componentTheme.gap,
       // pushes the toggles and log out to the end of the panel
-      marginBlockStart: 'auto'
+      marginBlockStart: 'auto',
+      // SubNav has no divider width token
+      borderTop: `0.0625rem solid ${componentTheme.strokeColor}`,
+      paddingBlockStart: componentTheme.gap
     },
     toggles: {
       label: 'accountPanel__toggles',
@@ -130,8 +133,20 @@ const generateStyle = (
     toggleLabel: {
       label: 'accountPanel__toggleLabel',
       display: 'flex',
-      alignItems: 'center',
-      gap: componentTheme.gap
+      alignItems: 'flex-start',
+      gap: componentTheme.gap,
+      minWidth: 0
+    },
+    toggleIcon: {
+      label: 'accountPanel__toggleIcon',
+      display: 'flex',
+      flexShrink: 0
+    },
+    toggleText: {
+      label: 'accountPanel__toggleText',
+      minWidth: 0,
+      overflowWrap: 'break-word',
+      lineHeight: 1.35
     }
   }
 }
