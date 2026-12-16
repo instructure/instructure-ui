@@ -106,7 +106,14 @@ const generateStyle = (
     },
     label: {
       label: 'subNavItem__label',
-      flex: 1
+      flex: 1,
+      minWidth: 0
+    },
+    endIcon: {
+      label: 'subNavItem__endIcon',
+      display: 'flex',
+      alignItems: 'center',
+      flexShrink: 0
     },
     chevron: {
       label: 'subNavItem__chevron',
