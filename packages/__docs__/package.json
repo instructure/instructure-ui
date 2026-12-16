@@ -133,7 +133,7 @@
     "@instructure/ui-scripts": "workspace:*",
     "@instructure/ui-webpack-config": "workspace:*",
     "@types/hoist-non-react-statics": "3.3.7",
-    "chokidar": "3.6.0",
+    "chokidar": "6.0.1",
     "css-loader": "7.1.5",
     "globby": "17.0.0",
     "html-webpack-plugin": "5.6.8",
@@ -144,8 +144,5 @@
     "thread-loader": "4.0.4",
     "typescript-compiler-api": "npm:@typescript/typescript6@6.0.2",
     "webpack-bundle-analyzer": "5.4.3"
-  },
-  "//dependency-comments": {
-    "chokidar": "4.0.1 seems to have issues watching an array of paths. Check later if fixed..."
   }
 }
