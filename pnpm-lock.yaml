@@ -651,7 +651,7 @@ importers:
   packages/canvas-high-contrast-theme:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
@@ -667,7 +667,7 @@ importers:
   packages/canvas-theme:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
@@ -683,19 +683,19 @@ importers:
   packages/command-utils:
     dependencies:
       chalk:
-        specifier: ^6.0.1
+        specifier: ^6.0
         version: 6.0.1
       cross-spawn:
-        specifier: ^8.0.0
+        specifier: ^8.0
         version: 8.0.0
       which:
-        specifier: ^7.0.0
+        specifier: ^7.0
         version: 7.0.0
 
   packages/console:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       react:
         specifier: 18.3.1
@@ -708,7 +708,7 @@ importers:
   packages/debounce:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -718,10 +718,10 @@ importers:
   packages/emotion:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@emotion/react':
-        specifier: ^11.14.0
+        specifier: ^11.14
         version: 11.14.0(@types/react@18.3.26)(react@18.3.1)(supports-color@11.0.0)
       '@instructure/console':
         specifier: workspace:*
@@ -748,7 +748,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       hoist-non-react-statics:
-        specifier: ^3.3.2
+        specifier: ^3.3
         version: 3.3.2
       react:
         specifier: 18.3.1
@@ -776,7 +776,7 @@ importers:
   packages/ui:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1020,7 +1020,7 @@ importers:
   packages/ui-a11y-content:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1048,7 +1048,7 @@ importers:
   packages/ui-a11y-utils:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1069,7 +1069,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -1088,7 +1088,7 @@ importers:
   packages/ui-alerts:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1121,7 +1121,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-view
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -1149,7 +1149,7 @@ importers:
   packages/ui-avatar:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1192,10 +1192,10 @@ importers:
   packages/ui-axe-check:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       axe-core:
-        specifier: ^4.14.1
+        specifier: ^4.14
         version: 4.14.1
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -1238,7 +1238,7 @@ importers:
   packages/ui-badge:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1278,7 +1278,7 @@ importers:
   packages/ui-billboard:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1324,7 +1324,7 @@ importers:
   packages/ui-breadcrumb:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1376,7 +1376,7 @@ importers:
   packages/ui-buttons:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1421,7 +1421,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-view
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -1440,7 +1440,7 @@ importers:
   packages/ui-byline:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1477,7 +1477,7 @@ importers:
   packages/ui-calendar:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1535,7 +1535,7 @@ importers:
   packages/ui-card:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1569,7 +1569,7 @@ importers:
   packages/ui-checkbox:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1608,7 +1608,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -1630,7 +1630,7 @@ importers:
   packages/ui-codemods:
     dependencies:
       jscodeshift:
-        specifier: ^17.4.1
+        specifier: ^17.4
         version: 17.4.1(@babel/preset-env@7.29.17(@babel/core@7.29.19(supports-color@11.0.0))(supports-color@11.0.0))(supports-color@11.0.0)
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -1655,7 +1655,7 @@ importers:
   packages/ui-color-picker:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1737,10 +1737,10 @@ importers:
   packages/ui-color-utils:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       tinycolor2:
-        specifier: ^1.6.0
+        specifier: ^1.6
         version: 1.6.0
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -1753,7 +1753,7 @@ importers:
   packages/ui-date-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1811,7 +1811,7 @@ importers:
   packages/ui-date-time-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1863,7 +1863,7 @@ importers:
   packages/ui-decorator:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -1873,7 +1873,7 @@ importers:
   packages/ui-dialog:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -1907,7 +1907,7 @@ importers:
   packages/ui-dom-utils:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1932,7 +1932,7 @@ importers:
   packages/ui-drawer-layout:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -1996,7 +1996,7 @@ importers:
   packages/ui-drilldown:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2060,7 +2060,7 @@ importers:
   packages/ui-editable:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2115,7 +2115,7 @@ importers:
   packages/ui-expandable:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/ui-react-utils':
         specifier: workspace:*
@@ -2137,7 +2137,7 @@ importers:
   packages/ui-file-drop:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2170,7 +2170,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -2189,7 +2189,7 @@ importers:
   packages/ui-flex:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2226,7 +2226,7 @@ importers:
   packages/ui-focusable:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2260,7 +2260,7 @@ importers:
   packages/ui-form-field:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2312,7 +2312,7 @@ importers:
   packages/ui-global-nav:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -2388,7 +2388,7 @@ importers:
   packages/ui-grid:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2428,7 +2428,7 @@ importers:
   packages/ui-heading:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2468,7 +2468,7 @@ importers:
   packages/ui-i18n:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
@@ -2486,10 +2486,10 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       hoist-non-react-statics:
-        specifier: ^3.3.2
+        specifier: ^3.3
         version: 3.3.2
       moment-timezone:
-        specifier: ^0.6.6
+        specifier: ^0.6
         version: 0.6.6
       react:
         specifier: 18.3.1
@@ -2511,7 +2511,7 @@ importers:
   packages/ui-icons:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -2548,7 +2548,7 @@ importers:
   packages/ui-img:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2588,7 +2588,7 @@ importers:
   packages/ui-instructure:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -2646,7 +2646,7 @@ importers:
   packages/ui-link:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2698,7 +2698,7 @@ importers:
   packages/ui-list:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2738,7 +2738,7 @@ importers:
   packages/ui-menu:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2777,7 +2777,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-view
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -2799,7 +2799,7 @@ importers:
   packages/ui-metric:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2836,7 +2836,7 @@ importers:
   packages/ui-modal:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -2900,7 +2900,7 @@ importers:
   packages/ui-motion:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -2934,7 +2934,7 @@ importers:
   packages/ui-navigation:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3010,7 +3010,7 @@ importers:
   packages/ui-number-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -3040,7 +3040,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -3059,7 +3059,7 @@ importers:
   packages/ui-options:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -3102,7 +3102,7 @@ importers:
   packages/ui-overlays:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3159,7 +3159,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       no-scroll:
-        specifier: ^2.1.1
+        specifier: ^2.1
         version: 2.1.1
       react:
         specifier: 18.3.1
@@ -3178,7 +3178,7 @@ importers:
   packages/ui-pages:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3221,7 +3221,7 @@ importers:
   packages/ui-pagination:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -3288,7 +3288,7 @@ importers:
   packages/ui-pill:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3343,7 +3343,7 @@ importers:
   packages/ui-popover:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3385,7 +3385,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -3407,7 +3407,7 @@ importers:
   packages/ui-portal:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
@@ -3441,7 +3441,7 @@ importers:
   packages/ui-position:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/debounce':
         specifier: workspace:*
@@ -3487,7 +3487,7 @@ importers:
   packages/ui-progress:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3530,7 +3530,7 @@ importers:
   packages/ui-radio-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -3573,7 +3573,7 @@ importers:
   packages/ui-range-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3628,7 +3628,7 @@ importers:
   packages/ui-rating:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3677,10 +3677,10 @@ importers:
   packages/ui-react-utils:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@emotion/is-prop-valid':
-        specifier: ^1.4.0
+        specifier: ^1.4
         version: 1.4.0
       '@instructure/console':
         specifier: workspace:*
@@ -3698,7 +3698,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       hoist-non-react-statics:
-        specifier: ^3.3.2
+        specifier: ^3.3
         version: 3.3.2
       react:
         specifier: 18.3.1
@@ -3720,7 +3720,7 @@ importers:
   packages/ui-responsive:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3839,7 +3839,7 @@ importers:
   packages/ui-select:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -3906,7 +3906,7 @@ importers:
   packages/ui-selectable:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -3924,7 +3924,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -3940,7 +3940,7 @@ importers:
   packages/ui-side-nav-bar:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/debounce':
         specifier: workspace:*
@@ -3995,7 +3995,7 @@ importers:
   packages/ui-simple-select:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4038,7 +4038,7 @@ importers:
   packages/ui-skeleton:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4072,46 +4072,46 @@ importers:
   packages/ui-source-code-editor:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@codemirror/autocomplete':
-        specifier: ^6.20.4
+        specifier: ^6.20
         version: 6.20.4
       '@codemirror/commands':
-        specifier: ^6.11.2
+        specifier: ^6.11
         version: 6.11.2
       '@codemirror/lang-css':
-        specifier: ^6.3.1
+        specifier: ^6.3
         version: 6.3.1
       '@codemirror/lang-html':
-        specifier: ^6.4.12
+        specifier: ^6.4
         version: 6.4.12
       '@codemirror/lang-javascript':
-        specifier: ^6.2.5
+        specifier: ^6.2
         version: 6.2.5
       '@codemirror/lang-json':
-        specifier: ^6.0.2
+        specifier: ^6.0
         version: 6.0.2
       '@codemirror/lang-markdown':
-        specifier: ^6.5.3
+        specifier: ^6.5
         version: 6.5.3
       '@codemirror/language':
-        specifier: ^6.13.1
+        specifier: ^6.13
         version: 6.13.1
       '@codemirror/legacy-modes':
-        specifier: ^6.5.5
+        specifier: ^6.5
         version: 6.5.5
       '@codemirror/lint':
-        specifier: ^6.9.8
+        specifier: ^6.9
         version: 6.9.8
       '@codemirror/search':
-        specifier: ^6.7.3
+        specifier: ^6.7
         version: 6.7.3
       '@codemirror/state':
-        specifier: ^6.7.6
+        specifier: ^6.7
         version: 6.7.6
       '@codemirror/view':
-        specifier: ^6.44.3
+        specifier: ^6.44
         version: 6.44.3
       '@instructure/emotion':
         specifier: workspace:*
@@ -4147,7 +4147,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       '@lezer/highlight':
-        specifier: ^1.2.5
+        specifier: ^1.2
         version: 1.2.5
       react:
         specifier: 18.3.1
@@ -4166,7 +4166,7 @@ importers:
   packages/ui-spinner:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4218,7 +4218,7 @@ importers:
   packages/ui-svg-images:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4239,7 +4239,7 @@ importers:
         specifier: workspace:*
         version: link:../uid
       dompurify:
-        specifier: ^3.5.1
+        specifier: ^3.5
         version: 3.5.1
       react:
         specifier: 18.3.1
@@ -4255,7 +4255,7 @@ importers:
   packages/ui-table:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4288,7 +4288,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-view
       '@tanstack/react-table':
-        specifier: ^9.3.1
+        specifier: ^9.3
         version: 9.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: 18.3.1
@@ -4310,7 +4310,7 @@ importers:
   packages/ui-tabs:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4349,7 +4349,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-view
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -4371,7 +4371,7 @@ importers:
   packages/ui-tag:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4417,7 +4417,7 @@ importers:
   packages/ui-text:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4451,7 +4451,7 @@ importers:
   packages/ui-text-area:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/debounce':
         specifier: workspace:*
@@ -4503,7 +4503,7 @@ importers:
   packages/ui-text-input:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4552,7 +4552,7 @@ importers:
   packages/ui-theme-tokens:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/ui-themes':
         specifier: workspace:*
@@ -4565,13 +4565,13 @@ importers:
   packages/ui-themes:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
         version: link:../shared-types
       '@tokens-studio/types':
-        specifier: ^0.5.2
+        specifier: ^0.5
         version: 0.5.2
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -4584,7 +4584,7 @@ importers:
   packages/ui-time-select:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/shared-types':
         specifier: workspace:*
@@ -4624,7 +4624,7 @@ importers:
   packages/ui-toggle-details:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4682,7 +4682,7 @@ importers:
   packages/ui-tooltip:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4725,7 +4725,7 @@ importers:
   packages/ui-top-nav-bar:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4813,7 +4813,7 @@ importers:
   packages/ui-tray:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4865,7 +4865,7 @@ importers:
   packages/ui-tree-browser:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/emotion':
         specifier: workspace:*
@@ -4889,7 +4889,7 @@ importers:
         specifier: workspace:*
         version: link:../ui-utils
       keycode:
-        specifier: ^2.2.1
+        specifier: ^2.2
         version: 2.2.1
       react:
         specifier: 18.3.1
@@ -4911,7 +4911,7 @@ importers:
   packages/ui-truncate-list:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -4957,7 +4957,7 @@ importers:
   packages/ui-truncate-text:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -5006,7 +5006,7 @@ importers:
   packages/ui-utils:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -5018,16 +5018,16 @@ importers:
         specifier: workspace:*
         version: link:../ui-dom-utils
       '@types/ua-parser-js':
-        specifier: ^0.7.39
+        specifier: ^0.7
         version: 0.7.39
       dompurify:
-        specifier: ^3.5.1
+        specifier: ^3.5
         version: 3.5.1
       fast-deep-equal:
-        specifier: ^3.1.3
+        specifier: ^3.1
         version: 3.1.3
       json-stable-stringify:
-        specifier: ^1.3.0
+        specifier: ^1.3
         version: 1.3.0
       react:
         specifier: 18.3.1
@@ -5036,7 +5036,7 @@ importers:
         specifier: 18.3.1
         version: 18.3.1(react@18.3.1)
       ua-parser-js:
-        specifier: ^1.0.42
+        specifier: ^1.0
         version: 1.0.42
     devDependencies:
       '@instructure/ui-babel-preset':
@@ -5049,7 +5049,7 @@ importers:
   packages/ui-view:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
       '@instructure/console':
         specifier: workspace:*
@@ -5116,7 +5116,7 @@ importers:
   packages/uid:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.19
+        specifier: ^7.29
         version: 7.29.19
     devDependencies:
       '@instructure/ui-babel-preset':

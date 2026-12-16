@@ -23,14 +23,14 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/runtime": "^7.29.19",
+    "@babel/runtime": "^7.29",
     "@instructure/emotion": "workspace:*",
     "@instructure/shared-types": "workspace:*",
     "@instructure/ui-react-utils": "workspace:*",
     "@instructure/ui-themes": "workspace:*",
     "@instructure/ui-utils": "workspace:*",
     "@instructure/uid": "workspace:*",
-    "dompurify": "^3.5.1"
+    "dompurify": "^3.5"
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*",

@@ -19,7 +19,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "jscodeshift": "^17.4.1"
+    "jscodeshift": "^17.4"
   },
   "peerDependencies": {
     "prettier": "^2.8.8 || ^3.0.0"

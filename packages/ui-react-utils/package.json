@@ -22,14 +22,14 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@babel/runtime": "^7.29.19",
-    "@emotion/is-prop-valid": "^1.4.0",
+    "@babel/runtime": "^7.29",
+    "@emotion/is-prop-valid": "^1.4",
     "@instructure/console": "workspace:*",
     "@instructure/shared-types": "workspace:*",
     "@instructure/ui-decorator": "workspace:*",
     "@instructure/ui-dom-utils": "workspace:*",
     "@instructure/ui-utils": "workspace:*",
-    "hoist-non-react-statics": "^3.3.2"
+    "hoist-non-react-statics": "^3.3"
   },
   "devDependencies": {
     "@instructure/ui-babel-preset": "workspace:*",

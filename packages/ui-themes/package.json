@@ -26,9 +26,9 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.19",
+    "@babel/runtime": "^7.29",
     "@instructure/shared-types": "workspace:*",
-    "@tokens-studio/types": "^0.5.2"
+    "@tokens-studio/types": "^0.5"
   },
   "publishConfig": {
     "access": "public"
