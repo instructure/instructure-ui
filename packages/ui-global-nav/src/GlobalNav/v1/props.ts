@@ -70,12 +70,23 @@ type GlobalNavSubNavItem = {
   // GlobalNav doesn't tell the app when the user leaves a deeper level, so the app couldn't clear its search
   subNav?: GlobalNavSubNav & { search?: never }
   /**
+   * An optional trailing icon or status indicator, for example a hidden-from-students icon.
+   */
+  endIcon?: Renderable
+  /**
+   * Accessible label and hover tooltip text for `endIcon`.
+   */
+  endIconLabel?: string
+  /**
    * HTML attributes for the item's link or button: `id`, `className`, `target`, `rel` and `data-*`.
    */
   elementProps?: GlobalNavElementProps
 }
 
-type GlobalNavMainNavItem = Omit<GlobalNavSubNavItem, 'subNav'> & {
+type GlobalNavMainNavItem = Omit<
+  GlobalNavSubNavItem,
+  'subNav' | 'endIcon' | 'endIconLabel'
+> & {
   /**
    * The SubNav panel that the rail item opens.
    */
