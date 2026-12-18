@@ -50,6 +50,8 @@ type SubNavItemProps = {
   ) => void
 }
 
-type SubNavItemStyle = ComponentStyle<'item' | 'icon' | 'label' | 'chevron'>
+type SubNavItemStyle = ComponentStyle<
+  'item' | 'icon' | 'label' | 'endIcon' | 'chevron'
+>
 
 export type { SubNavItemProps, SubNavItemStyle }

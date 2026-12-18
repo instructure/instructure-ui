@@ -139,6 +139,11 @@ const Example = () => {
               items: coursePages.map((coursePage) => ({
                 itemID: `${course.id}-${coursePage}`,
                 label: coursePage,
+                // a page that students can't see, as a teacher sees it
+                ...(coursePage === 'Modules' && {
+                  endIcon: <EyeOffInstUIIcon />,
+                  endIconLabel: 'Not visible to students'
+                }),
                 ...link(`courses/${course.id}/${coursePage}`)
               }))
             }
@@ -578,5 +583,6 @@ render(<Example />)
 - The search field stays in view above the list and the loading and error screens, so the user can keep typing.
 - `resultsLabel` is read 400 ms after the text or the label last changes, not when the panel opens.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.
+- `endIcon` shows an icon after the label of a SubNav item, for example on a page that students can't see. `endIconLabel` gives it screen reader text and a tooltip.
 - The rail collapses and expands, and a SubNav opens and closes, with an animation as long as the `toggleTransition` theme variable. Moving between levels and switching to another SubNav don't animate.
 - When the user asks for reduced motion in the operating system (`prefers-reduced-motion`), nothing animates.

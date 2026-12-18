@@ -111,6 +111,11 @@ const generateStyle = (
       label: 'subNavItem__label',
       flex: 1
     },
+    endIcon: {
+      label: 'subNavItem__endIcon',
+      display: 'flex',
+      flexShrink: 0
+    },
     chevron: {
       label: 'subNavItem__chevron',
       display: 'flex',
