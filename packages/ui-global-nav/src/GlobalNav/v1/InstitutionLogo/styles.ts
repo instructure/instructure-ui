@@ -82,6 +82,10 @@ const generateStyle = (
       overflow: animating ? 'hidden' : undefined,
       color: componentTheme.textColor,
       textDecoration: 'none',
+      // page-wide a:hover and a:focus rules are more specific than the base class
+      '&:hover, &:focus': {
+        textDecoration: 'none'
+      },
       ...focusStyles,
       transition: [
         focusStyles?.transition,

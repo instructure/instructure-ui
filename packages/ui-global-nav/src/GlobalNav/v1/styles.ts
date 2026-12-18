@@ -30,6 +30,7 @@ import { toggleTransition } from './utils/toggleTransition.js'
 type StyleParams = {
   collapsed: boolean
   subNavOpen: boolean
+  hasStrip: boolean
 }
 
 /**
@@ -45,7 +46,7 @@ const generateStyle = (
   componentTheme: ReturnType<NewComponentTypes['GlobalNav']>,
   params: StyleParams
 ): GlobalNavStyle => {
-  const { collapsed, subNavOpen } = params
+  const { collapsed, subNavOpen, hasStrip } = params
 
   return {
     globalNav: {
@@ -56,18 +57,20 @@ const generateStyle = (
         '--globalNav-toggleTransition': componentTheme.toggleTransition
       },
       display: 'flex',
-      // fixed while no SubNav is open, so showing the strip doesn't move the page
-      width: subNavOpen
-        ? 'fit-content'
-        : collapsed
-        ? componentTheme.minimizedminWidth
-        : componentTheme.minWidth,
-      // the SubNav opens from nothing, so the fit-content width would start below the fixed one
-      ...(subNavOpen && {
-        minWidth: collapsed
+      // fixed while the strip shows, so widening it doesn't move the page
+      width:
+        subNavOpen || !hasStrip
+          ? 'fit-content'
+          : collapsed
           ? componentTheme.minimizedminWidth
-          : componentTheme.minWidth
-      }),
+          : componentTheme.minWidth,
+      // the SubNav opens from nothing, so the fit-content width would start below the fixed one
+      ...(subNavOpen &&
+        hasStrip && {
+          minWidth: collapsed
+            ? componentTheme.minimizedminWidth
+            : componentTheme.minWidth
+        }),
       flexShrink: 0,
       height: '100%',
       boxSizing: 'border-box',

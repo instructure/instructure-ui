@@ -65,6 +65,14 @@ type GlobalNavSubNavItem = {
    */
   current?: boolean
   /**
+   * An icon after the label, for example to mark a page that students can't see.
+   */
+  endIcon?: Renderable
+  /**
+   * The screen reader text and tooltip of `endIcon`.
+   */
+  endIconLabel?: string
+  /**
    * The deeper level that the item opens as a disclosure button.
    */
   // GlobalNav doesn't tell the app when the user leaves a deeper level, so the app couldn't clear its search
@@ -75,7 +83,10 @@ type GlobalNavSubNavItem = {
   elementProps?: GlobalNavElementProps
 }
 
-type GlobalNavMainNavItem = Omit<GlobalNavSubNavItem, 'subNav'> & {
+type GlobalNavMainNavItem = Omit<
+  GlobalNavSubNavItem,
+  'subNav' | 'endIcon' | 'endIconLabel'
+> & {
   /**
    * The SubNav panel that the rail item opens.
    */
