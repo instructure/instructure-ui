@@ -6,7 +6,7 @@ The main navigation of an app. Work in progress: the API will change, don't use 
 
 The app passes the navigation as data (`items` and `logo`). `GlobalNav` is controlled: the app keeps `collapsed` and `openSubNav` in its state and updates them in `onCollapse` and `onSubNavChange`.
 
-`GlobalNav` fills the height of its container. An open SubNav makes it wider and pushes the page. While no SubNav is open, its width only depends on `collapsed`, so the strip showing or hiding doesn't move the page.
+`GlobalNav` fills the height of its container. An open SubNav makes it wider and pushes the page. While no SubNav is open, it keeps room for the strip of the current section, so the strip widening on hover doesn't move the page. A page with no current section gets no extra space.
 
 ### Minimal example
 
