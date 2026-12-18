@@ -36,6 +36,7 @@ import {
 import { Pill } from '@instructure/ui-pill/latest'
 import { Tooltip } from '@instructure/ui-tooltip/latest'
 
+import { useRailTooltip } from '../utils/useRailTooltip.js'
 import type { AccountItemProps } from './props.js'
 import generateStyle from './styles.js'
 
@@ -58,6 +59,7 @@ const AccountItem = (props: AccountItemProps) => {
     contentRequestHandlers
   } = props
   const current = !!account.current
+  const tooltipProps = useRailTooltip(open)
 
   const styles = useStyleNew({
     generateStyle,
@@ -145,7 +147,7 @@ const AccountItem = (props: AccountItemProps) => {
   )
 
   return collapsed ? (
-    <Tooltip renderTip={account.name} placement="end">
+    <Tooltip renderTip={account.name} placement="end" {...tooltipProps}>
       {/* Tooltip overwrites the aria-expanded of its trigger, so the span is the trigger */}
       <span css={styles?.tooltipTrigger}>{element}</span>
     </Tooltip>

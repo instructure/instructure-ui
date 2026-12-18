@@ -33,6 +33,7 @@ import { callRenderProp } from '@instructure/ui-react-utils'
 import { Tooltip } from '@instructure/ui-tooltip/latest'
 
 import { getItemElementProps } from '../utils/getItemElementProps.js'
+import { useRailTooltip } from '../utils/useRailTooltip.js'
 import type { MainNavItemProps } from './props.js'
 import generateStyle from './styles.js'
 
@@ -55,6 +56,7 @@ const MainNavItem = (props: MainNavItemProps) => {
     contentRequestHandlers
   } = props
   const current = !!item.current
+  const tooltipProps = useRailTooltip(open)
 
   const styles = useStyleNew({
     generateStyle,
@@ -132,7 +134,7 @@ const MainNavItem = (props: MainNavItemProps) => {
   return (
     <li>
       {collapsed ? (
-        <Tooltip renderTip={label} placement="end">
+        <Tooltip renderTip={label} placement="end" {...tooltipProps}>
           {/* Tooltip overwrites the aria-expanded of its trigger, so the span is the trigger */}
           <span css={styles?.tooltipTrigger}>{element}</span>
         </Tooltip>
