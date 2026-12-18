@@ -103,9 +103,12 @@ const generateStyle = (
       textAlign: 'start',
       textDecoration: componentTheme.linkTextDecoration,
       cursor: 'pointer',
+      // page-wide a:hover and a:focus rules are more specific than the base class,
+      // and the focus ring already uses the plain &:focus key
+      '&:hover, &:focus': {
+        textDecoration: componentTheme.linkTextDecoration
+      },
       '&:hover': {
-        // a page-wide a:hover rule is more specific than the base class
-        textDecoration: componentTheme.linkTextDecoration,
         ...(!current &&
           !open && { backgroundColor: componentTheme.hoverBackgroundColor })
       },

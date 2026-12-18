@@ -80,9 +80,12 @@ const generateStyle = (
         sharedTokens.focusOutline.infoColor,
         'transparent'
       ),
+      // page-wide a:hover and a:focus rules are more specific than the base class,
+      // and the focus ring already uses the plain &:focus key
+      '&:hover, &:focus': {
+        textDecoration: 'none'
+      },
       '&:hover': {
-        // a page-wide a:hover rule is more specific than the base class
-        textDecoration: 'none',
         ...(!current && {
           backgroundColor: componentTheme.hoverBackgroundColor,
           color: logout
