@@ -88,19 +88,28 @@ const SubNav = (props: SubNavProps) => {
   const level = levels[levels.length - 1]
   const parent = levels.length > 1 ? levels[levels.length - 2] : undefined
 
+  const isPointerActivation = (event: SyntheticEvent) =>
+    'detail' in event.nativeEvent &&
+    typeof (event.nativeEvent as UIEvent).detail === 'number' &&
+    (event.nativeEvent as UIEvent).detail > 0
+
   const handleDrillIn = (
-    _event: MouseEvent<HTMLElement>,
+    event: MouseEvent<HTMLElement>,
     item: GlobalNavSubNavItem
   ) => {
-    focusIntentRef.current = { target: 'first' }
+    focusIntentRef.current = {
+      target: isPointerActivation(event) ? 'panel' : 'first'
+    }
     setPath([...resolvedPath, item.itemID])
   }
 
-  const handleBack = (_event: SyntheticEvent) => {
-    focusIntentRef.current = {
-      target: 'item',
-      itemID: resolvedPath[resolvedPath.length - 1]
-    }
+  const handleBack = (event: SyntheticEvent) => {
+    focusIntentRef.current = isPointerActivation(event)
+      ? { target: 'panel' }
+      : {
+          target: 'item',
+          itemID: resolvedPath[resolvedPath.length - 1]
+        }
     setPath(resolvedPath.slice(0, -1))
   }
 

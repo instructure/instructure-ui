@@ -90,7 +90,10 @@ const SubNavLevel = (props: SubNavLevelProps) => {
     const root = rootRef.current
     const intent = focusIntentRef.current
     const firstElement = findFirstElement()
-    if (intent?.target === 'rescue' || intent?.target === 'first') {
+    if (intent?.target === 'panel') {
+      focusIntentRef.current = undefined
+      root?.focus()
+    } else if (intent?.target === 'rescue' || intent?.target === 'first') {
       focusIntentRef.current = undefined
       firstElement?.focus()
     } else if (intent?.target === 'item') {
@@ -172,6 +175,7 @@ const SubNavLevel = (props: SubNavLevelProps) => {
   return (
     <div
       ref={rootRef}
+      tabIndex={-1}
       css={styles?.level}
       onFocus={() => {
         focusInsideRef.current = true

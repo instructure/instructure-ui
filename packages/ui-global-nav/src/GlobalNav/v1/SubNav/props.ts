@@ -30,13 +30,15 @@ import type { GlobalNavSubNav } from '../props.js'
 
 // set in event handlers and applied in effects, after the app re-renders with the new state
 type FocusIntent =
-  // open or drill-in: the first focusable element in the level's body, else the close handle
+  // keyboard open or drill-in: the first focusable element in the level's body, else the close handle
   | { target: 'first' }
-  // back: the item that opened the level the user left
+  // pointer open, drill-in or back: focus the level container silently so Tab enters it without ringing the first child
+  | { target: 'panel' }
+  // keyboard back: the item that opened the level the user left
   | { target: 'item'; itemID: string }
-  // the user closed the SubNav: its rail item
+  // the user closed the SubNav with the keyboard: its rail item
   | { target: 'trigger' }
-  // a rail item without a SubNav closed it: focus stays where the user clicked
+  // a pointer close or a rail item without a SubNav closed it: don't yank focus back to the rail trigger
   | { target: 'none' }
   // a level with focus went away without a user action: the rail item, or the first element of the next level
   | { target: 'rescue' }

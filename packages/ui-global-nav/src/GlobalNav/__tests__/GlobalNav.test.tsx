@@ -22,9 +22,9 @@
  * SOFTWARE.
  */
 
-import { createRef } from 'react'
+import { createRef, useState } from 'react'
 import { render } from 'vitest-browser-react'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { runAxeCheck } from '@instructure/ui-axe-check'
 
@@ -132,5 +132,79 @@ describe('<GlobalNav />', () => {
       expect.anything(),
       'courses'
     )
+  })
+
+  it('should focus the SubNav container on pointer open and the first item on keyboard open', async () => {
+    const Controlled = () => {
+      const [openSubNav, setOpenSubNav] = useState<string | undefined>()
+      return (
+        <GlobalNav
+          {...requiredProps}
+          openSubNav={openSubNav}
+          onSubNavChange={(_e, id) => setOpenSubNav(id)}
+          items={[
+            {
+              itemID: 'courses',
+              icon: null,
+              label: 'Courses',
+              subNav: {
+                title: 'Courses',
+                items: [{ itemID: 'bio', label: 'Biology 101', href: '#bio' }]
+              }
+            }
+          ]}
+        />
+      )
+    }
+
+    await render(<Controlled />)
+
+    // Pointer click should not focus the first child link directly
+    const trigger = page.getByRole('button', { name: 'Courses' })
+    await trigger.click()
+    const firstLink = page.getByRole('link', { name: 'Biology 101' })
+    await expect.element(firstLink).toBeInTheDocument()
+    expect(document.activeElement).not.toBe(firstLink.element())
+
+    // Close via pointer click
+    await page.getByRole('button', { name: 'Close sub navigation' }).click()
+
+    // Keyboard activation (Enter) should move focus to the first child item
+    ;(trigger.element() as HTMLElement).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect.element(firstLink).toHaveFocus()
+  })
+
+  it('should prevent host a:focus underline rules from leaking onto SubNavItem links', async () => {
+    const style = document.createElement('style')
+    style.textContent = 'a:focus { text-decoration: underline; }'
+    document.head.appendChild(style)
+
+    try {
+      await render(
+        <GlobalNav
+          {...requiredProps}
+          openSubNav="courses"
+          items={[
+            {
+              itemID: 'courses',
+              icon: null,
+              label: 'Courses',
+              subNav: {
+                title: 'Courses',
+                items: [{ itemID: 'bio', label: 'Biology 101', href: '#bio' }]
+              }
+            }
+          ]}
+        />
+      )
+      const link = page
+        .getByRole('link', { name: 'Biology 101' })
+        .element() as HTMLElement
+      link.focus()
+      expect(getComputedStyle(link).textDecorationLine).toBe('none')
+    } finally {
+      style.remove()
+    }
   })
 })

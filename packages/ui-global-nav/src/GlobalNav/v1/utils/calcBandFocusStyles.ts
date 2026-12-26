@@ -51,7 +51,7 @@ const calcBandFocusStyles = (outerColor: string, innerColor: string) => ({
     transition: 'box-shadow 0.2s',
     pointerEvents: 'none' as const
   },
-  '&:focus': {
+  '&:focus-visible': {
     outlineColor: outerColor,
     '&::after': {
       boxShadow: `inset 0 0 0 0.125rem ${innerColor}`
