@@ -55,7 +55,7 @@ type PackagePathData = {
   themePath?: string
 }
 
-// YAML descriptions exported with gray-matter
+// YAML front matter of the markdown descriptions
 type YamlMetaInfo = {
   category?: string
   describes?: string

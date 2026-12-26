@@ -20,10 +20,10 @@
   "license": "MIT",
   "dependencies": {
     "buffer": "^6.0.3",
-    "css-loader": "^7.1.4",
+    "css-loader": "^7.1.5",
     "style-loader": "^4.0.0",
     "thread-loader": "^4.0.4",
-    "webpack": "5.111.1"
+    "webpack": "^5.113.0"
   },
   "publishConfig": {
     "access": "public"

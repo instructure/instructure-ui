@@ -18,7 +18,7 @@ The **source code** is parsed with the [TypeScript compiler API](https://github.
 
 These are in the "utilities" menu in the left navigation bar. Their JSDoc needs to be above an exported function and needs to have a `@module` annotation to be included in the docs. Our parser can handle 1 export/file. No need to define types in JSDoc, they will be parsed from the function itself.
 
-The gray-matter YAML defines meta information like which part of the side navigation this will be in (`category`).
+The YAML front matter defines meta information like which part of the side navigation this will be in (`category`).
 
 ```typescript
 ---

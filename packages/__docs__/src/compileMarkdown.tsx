@@ -24,7 +24,6 @@
 
 import { Children, isValidElement, ReactElement, ReactNode } from 'react'
 import Markdown from 'marked-react'
-import grayMatter from 'gray-matter'
 import { v4 as uuid } from 'uuid'
 
 import { InstUISettingsProvider } from '@instructure/emotion'
@@ -40,6 +39,7 @@ import { compileAndRenderExample } from './compileAndRenderExample'
 import { Heading } from './Heading'
 import { Link } from './Link'
 import { navigateTo, MINOR_VERSION_REGEX } from './navigationUtils'
+import { parseFrontMatter } from './parseFrontMatter'
 
 type CodeData = {
   code: string
@@ -207,7 +207,7 @@ const renderer = (title: string) => ({
   },
   code: (code: string, rawLanguage: string) => {
     if (rawLanguage) {
-      const matter = grayMatter(trimIndent(code))
+      const matter = parseFrontMatter(trimIndent(code))
       const data: CodeData = {
         code: matter.content,
         title
