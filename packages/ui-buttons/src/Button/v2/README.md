@@ -31,7 +31,7 @@ type: example
 
 ### Primary Inverse
 
-The `primary-inverse` color is designed for use on colored backgrounds. It provides adequate contrast when placed on colored surfaces.
+Use `primary-inverse` only on colorful surfaces, such as a brand-colored or dark `View`. It isn't an option on base surfaces. Its focus ring uses the `inverse` color by default, so the ring is only visible against a colorful surface.
 
 ```js
 ---
@@ -312,13 +312,13 @@ type: embed
     <Figure.Item>Use the <code>success</code> and <code>danger</code> colors for grading activities</Figure.Item>
     <Figure.Item>Use the <code>danger</code> color to warn the user of potentially destructive actions</Figure.Item>
     <Figure.Item>Use a button with color set to <code>secondary</code> as a secondary or tertiary option for actions such as Cancel</Figure.Item>
-    <Figure.Item>The <code>primary-inverse</code> color can be used as a secondary option instead of the <code>secondary</code> color when the background would otherwise match the <code>secondary</code> button color (example: ModalFooter). Set the focusColor to `info` as well with this configuration.</Figure.Item>
     <Figure.Item>The maximum string length of any button, including spaces, should be 20 characters</Figure.Item>
   </Figure>
   <Figure recommendation="no" title="Don't">
     <Figure.Item>Use more than one button with color set to <code>primary</code> per section of content
 </Figure.Item>
     <Figure.Item>Use buttons without backgrounds excessively</Figure.Item>
+    <Figure.Item>Use <code>primary-inverse</code> on base surfaces, such as a default page background or a modal footer. Use <code>secondary</code> instead</Figure.Item>
   </Figure>
 </Guidelines>
 ```
@@ -329,7 +329,7 @@ type: embed
 ---
 <Guidelines>
   <Figure recommendation="a11y" title="Accessibility">
-    <Figure.Item>When using buttons on a dark background, use the <code>primary-inverse</code> color to ensure adequate contrast</Figure.Item>
+    <Figure.Item>On colorful or dark backgrounds, use the <code>primary-inverse</code> color so the button and its focus ring keep at least 3:1 contrast against the surface</Figure.Item>
     <Figure.Item>Buttons are activated with both Enter and Spacebar keys, and either key press will fire an `onClick` event</Figure.Item>
     <Figure.Item>Disabled buttons do not need to meet color contrast ratio requirements or receive keyboard focus but will be read as "disabled" or "dimmed" by screen readers</Figure.Item>
     <Figure.Item>Icon only buttons must have ScreenReaderContent added so screen readers indicate what the button is used for</Figure.Item>
