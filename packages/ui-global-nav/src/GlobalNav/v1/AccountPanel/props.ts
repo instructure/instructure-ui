@@ -49,6 +49,8 @@ type AccountPanelStyle = ComponentStyle<
   | 'togglesTitle'
   | 'toggleItems'
   | 'toggleLabel'
+  | 'toggleIcon'
+  | 'toggleText'
 >
 
 type AccountPanelVerificationStyle = ComponentStyle<'verification'>

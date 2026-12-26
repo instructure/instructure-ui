@@ -133,4 +133,46 @@ describe('<GlobalNav />', () => {
       'courses'
     )
   })
+
+  it('should render a top divider on AccountPanel footer and keep toggle icons unshrunk', async () => {
+    const { container } = await render(
+      <GlobalNav
+        {...requiredProps}
+        openSubNav="account"
+        account={{
+          itemID: 'account',
+          label: 'Account',
+          name: 'Sam Lee',
+          items: [{ itemID: 'profile', label: 'Profile', href: '#profile' }],
+          toggles: {
+            label: 'User interface',
+            items: [
+              {
+                itemID: 'dyslexia',
+                icon: <span data-testid="toggle-icon">I</span>,
+                label: 'Dyslexia friendly font',
+                checked: false,
+                onChange: vi.fn()
+              }
+            ]
+          },
+          logout: { label: 'Log out', onClick: vi.fn() }
+        }}
+      />
+    )
+
+    const footer = container.querySelector('[class*="accountPanel__footer"]')!
+    expect(getComputedStyle(footer).borderTopStyle).toBe('solid')
+    expect(parseFloat(getComputedStyle(footer).borderTopWidth)).toBeGreaterThan(
+      0
+    )
+
+    const toggleIcon = container.querySelector(
+      '[class*="accountPanel__toggleIcon"]'
+    )!
+    expect(getComputedStyle(toggleIcon).flexShrink).toBe('0')
+
+    const axeCheck = await runAxeCheck(container)
+    expect(axeCheck).toBe(true)
+  })
 })
