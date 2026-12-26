@@ -133,4 +133,28 @@ describe('<GlobalNav />', () => {
       'courses'
     )
   })
+
+  it('should render accessible tooltips on CollapseButton and CollapsedSubNav', async () => {
+    const { container } = await render(
+      <div style={{ height: '400px' }}>
+        <GlobalNav
+          {...requiredProps}
+          collapsed
+          items={[{ ...coursesItem(), current: true }]}
+        />
+      </div>
+    )
+    const expandRail = page.getByRole('button', { name: 'Expand navigation' })
+    const expandStrip = page.getByRole('button', {
+      name: 'Open sub navigation'
+    })
+    await expect.element(expandRail).toHaveAttribute('aria-describedby')
+    await expect.element(expandStrip).toHaveAttribute('aria-describedby')
+    // strip still stretches to fill the rail height
+    expect(
+      expandStrip.element().getBoundingClientRect().height
+    ).toBeGreaterThan(300)
+    const axeCheck = await runAxeCheck(container)
+    expect(axeCheck).toBe(true)
+  })
 })

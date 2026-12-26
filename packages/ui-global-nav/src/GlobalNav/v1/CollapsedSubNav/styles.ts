@@ -47,6 +47,7 @@ const generateStyle = (
     collapsedSubNav: {
       label: 'collapsedSubNav',
       width: componentTheme.minimizedWidth,
+      height: '100%',
       flexShrink: 0,
       boxSizing: 'border-box',
       display: 'flex',
