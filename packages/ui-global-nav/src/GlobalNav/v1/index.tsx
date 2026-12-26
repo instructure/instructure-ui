@@ -92,10 +92,20 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
             subNav: openItem.subNav
           }
 
+    // the SubNav of the current page collapses to a strip, other SubNavs close completely
+    const currentSectionID =
+      items.find((item) => item.current && item.subNav)?.itemID ??
+      (account?.current ? account.itemID : undefined)
+    const collapsible = !!openPanel && openPanel.itemID === currentSectionID
+
     const styles = useStyleNew({
       generateStyle,
       themeOverride,
-      params: { collapsed, subNavOpen: !!openPanel },
+      params: {
+        collapsed,
+        subNavOpen: !!openPanel,
+        hasCollapsibleSection: !!currentSectionID
+      },
       componentId: 'GlobalNav',
       displayName: 'GlobalNav'
     })
@@ -148,12 +158,6 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       observer.observe(header)
       return () => observer.disconnect()
     }, [])
-
-    // the SubNav of the current page collapses to a strip, other SubNavs close completely
-    const currentSectionID =
-      items.find((item) => item.current && item.subNav)?.itemID ??
-      (account?.current ? account.itemID : undefined)
-    const collapsible = !!openPanel && openPanel.itemID === currentSectionID
 
     useEffect(() => {
       const intent = focusIntentRef.current

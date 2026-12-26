@@ -133,4 +133,49 @@ describe('<GlobalNav />', () => {
       'courses'
     )
   })
+
+  it('should not reserve collapsed strip width when no collapsible section exists', async () => {
+    const { container } = await render(
+      <GlobalNav
+        {...requiredProps}
+        items={[
+          {
+            itemID: 'inbox',
+            icon: null,
+            label: 'Inbox',
+            href: '#inbox',
+            current: true
+          }
+        ]}
+      />
+    )
+    const nav = container.querySelector('nav')!
+    const rail = nav.firstElementChild as HTMLElement
+    // nav width should fit the rail (+ padding) rather than reserving an extra 36px strip gutter
+    const navStyle = getComputedStyle(nav)
+    const paddingX =
+      parseFloat(navStyle.paddingLeft) + parseFloat(navStyle.paddingRight)
+    expect(nav.getBoundingClientRect().width).toBeCloseTo(
+      rail.getBoundingClientRect().width + paddingX,
+      0
+    )
+  })
+
+  it('should reserve collapsed strip hover width when the current section is collapsible', async () => {
+    const { container } = await render(
+      <GlobalNav
+        {...requiredProps}
+        items={[{ ...coursesItem(), current: true }]}
+      />
+    )
+    const nav = container.querySelector('nav')!
+    const rail = nav.firstElementChild as HTMLElement
+    const navStyle = getComputedStyle(nav)
+    const paddingX =
+      parseFloat(navStyle.paddingLeft) + parseFloat(navStyle.paddingRight)
+    // rail contains the 32px strip while nav reserves the 36px hover width
+    expect(nav.getBoundingClientRect().width).toBeGreaterThan(
+      rail.getBoundingClientRect().width + paddingX
+    )
+  })
 })
