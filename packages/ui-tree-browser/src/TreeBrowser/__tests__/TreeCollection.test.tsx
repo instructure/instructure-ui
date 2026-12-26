@@ -117,6 +117,34 @@ describe('<TreeCollection />', () => {
       })
     })
 
+    it('should not warn about manually passed styles for a nested collection', async () => {
+      await render(
+        <TreeCollection
+          level={1}
+          id={1}
+          name="Coll 1"
+          collections={[
+            {
+              id: 2,
+              name: 'Coll 2',
+              expanded: true,
+              items: [{ id: 1, name: 'Item 1' }]
+            }
+          ]}
+          expanded={true}
+        />
+      )
+      await vi.waitFor(() => {
+        expect(page.getByText('Item 1').element()).toBeInTheDocument()
+      })
+
+      const calls = [
+        ...consoleWarningMock.mock.calls,
+        ...consoleErrorMock.mock.calls
+      ]
+      expect(calls.flat().join(' ')).not.toMatch(/styles/i)
+    })
+
     it('should support the containerRef prop', async () => {
       const containerRef = vi.fn()
 
