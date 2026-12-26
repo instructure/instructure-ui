@@ -42,12 +42,11 @@ id: GlobalNav.CollapseButton
 ---
 **/
 const CollapseButton = (props: CollapseButtonProps) => {
-  const { collapsed, collapseLabel, expandLabel, onCollapse, elementRef } =
-    props
+  const { collapsed, compact, collapseLabel, expandLabel, onCollapse } = props
 
   const styles = useStyleNew({
     generateStyle,
-    params: { collapsed },
+    params: { compact },
     componentId: 'CollapseButton'
   })
 
@@ -66,21 +65,23 @@ const CollapseButton = (props: CollapseButtonProps) => {
   const Icon = collapsed ? PanelRightCloseInstUIIcon : PanelRightOpenInstUIIcon
 
   return (
-    <div css={styles?.collapseButton}>
-      <button
-        type="button"
-        ref={elementRef}
-        css={[styles?.button, sizeStyles?.button, mainNavItemStyles?.button]}
-        onClick={(event) => onCollapse(event, !collapsed)}
-      >
-        <span css={mainNavItemStyles?.icon}>
-          <Icon size="sm" />
-        </span>
-        <ScreenReaderContent>
-          {collapsed ? expandLabel : collapseLabel}
-        </ScreenReaderContent>
-      </button>
-    </div>
+    <>
+      <div css={[styles?.space, sizeStyles?.space]} />
+      <div css={[styles?.collapseButton, sizeStyles?.collapseButton]}>
+        <button
+          type="button"
+          css={[styles?.button, sizeStyles?.button, mainNavItemStyles?.button]}
+          onClick={(event) => onCollapse(event, !collapsed)}
+        >
+          <span css={mainNavItemStyles?.icon}>
+            <Icon size="sm" />
+          </span>
+          <ScreenReaderContent>
+            {collapsed ? expandLabel : collapseLabel}
+          </ScreenReaderContent>
+        </button>
+      </div>
+    </>
   )
 }
 

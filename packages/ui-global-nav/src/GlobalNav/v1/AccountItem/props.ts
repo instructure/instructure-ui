@@ -39,6 +39,14 @@ type AccountItemProps = {
    */
   collapsed: boolean
   /**
+   * Whether the item has its collapsed size, which also covers the parts of the animation where the full content is shown.
+   */
+  compact: boolean
+  /**
+   * Whether the rail is animating between collapsed and expanded.
+   */
+  animating: boolean
+  /**
    * Whether the account panel is open.
    */
   open: boolean

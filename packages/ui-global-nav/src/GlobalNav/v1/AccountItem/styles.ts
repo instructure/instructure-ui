@@ -24,10 +24,13 @@
 
 import type { NewComponentTypes } from '@instructure/ui-themes'
 import { calcBandFocusStyles } from '../utils/calcBandFocusStyles.js'
+import { toggleTransition } from '../utils/toggleTransition.js'
 import type { AccountItemStyle } from './props.js'
 
 type StyleParams = {
   collapsed: boolean
+  compact: boolean
+  animating: boolean
   current: boolean
   open: boolean
 }
@@ -45,7 +48,26 @@ const generateStyle = (
   componentTheme: ReturnType<NewComponentTypes['MainNavAccountItem']>,
   params: StyleParams
 ): AccountItemStyle => {
-  const { collapsed, current, open } = params
+  const { collapsed, compact, animating, current, open } = params
+
+  const focusStyles = current
+    ? calcBandFocusStyles(
+        componentTheme.selectedOuterFocusOutlineColor,
+        componentTheme.selectedInnerFocusOutlineColor
+      )
+    : calcBandFocusStyles(
+        componentTheme.outerFocusOutlineColor,
+        componentTheme.innerFocusOutlineColor
+      )
+  // the text fades out before the item swaps to the avatar-only content
+  const fade = {
+    opacity: compact ? 0 : 1,
+    transition: toggleTransition('opacity')
+  }
+  // MainNavAccountItem has no border width token
+  const borderWidth = '0.0625rem'
+  // the shrinking item keeps its border, so the avatar moves to where the avatar-only item centers it
+  const centered = compact && !collapsed
 
   return {
     item: {
@@ -66,13 +88,21 @@ const generateStyle = (
             display: 'grid',
             // the DOM order puts the name before the role, for screen readers
             gridTemplateColumns: '1fr auto',
+            // the height can't animate from auto, but a row can animate from 1fr to 0fr
+            gridTemplateRows: compact ? 'auto 0fr' : 'auto 1fr',
             gridTemplateAreas: '"avatar pill" "name end"',
             alignItems: 'center',
-            gap: componentTheme.padding,
-            width: '100%',
-            padding: componentTheme.padding,
-            // MainNavAccountItem has no border width token
-            border: `0.0625rem solid ${componentTheme.borderColor}`
+            gap: compact ? 0 : componentTheme.padding,
+            width: compact
+              ? componentTheme.minimizedItemSize
+              : 'var(--globalNav-contentWidth)',
+            // the collapsed height, so the swap to the avatar-only content doesn't move the avatar
+            minHeight: componentTheme.minimizedItemSize,
+            padding: compact ? 0 : componentTheme.padding,
+            overflow: animating ? 'hidden' : undefined,
+            border: `${borderWidth} solid ${
+              compact ? 'transparent' : componentTheme.borderColor
+            }`
           }),
       borderRadius: componentTheme.borderRadius,
       backgroundColor: current
@@ -93,22 +123,28 @@ const generateStyle = (
         !open && {
           '&:hover': { backgroundColor: componentTheme.hoverBackgroundColor }
         }),
-      ...(current
-        ? calcBandFocusStyles(
-            componentTheme.selectedOuterFocusOutlineColor,
-            componentTheme.selectedInnerFocusOutlineColor
-          )
-        : calcBandFocusStyles(
-            componentTheme.outerFocusOutlineColor,
-            componentTheme.innerFocusOutlineColor
-          ))
+      ...focusStyles,
+      transition: `${focusStyles.transition}, ${toggleTransition(
+        'width',
+        'padding',
+        'gap',
+        'grid-template-rows',
+        'border-color'
+      )}`
     },
     avatar: {
       label: 'accountItem__avatar',
       gridArea: 'avatar',
       justifySelf: 'start',
       position: 'relative',
-      display: 'flex'
+      display: 'flex',
+      // the translate is half of the avatar's own width, so any avatar size ends up centered
+      insetInlineStart: centered
+        ? `calc((${componentTheme.minimizedItemSize} - 2 * ${borderWidth}) / 2)`
+        : 0,
+      transform: centered ? 'translateX(-50%)' : 'none',
+      ...(centered && { '[dir="rtl"] &': { transform: 'translateX(50%)' } }),
+      transition: toggleTransition('inset-inline-start', 'transform')
     },
     verification: {
       label: 'accountItem__verification',
@@ -131,21 +167,29 @@ const generateStyle = (
       label: 'accountItem__pill',
       gridArea: 'pill',
       alignSelf: 'start',
-      display: 'flex'
+      display: 'flex',
+      ...fade
     },
     name: {
       label: 'accountItem__name',
       gridArea: 'name',
       minWidth: 0,
-      overflowWrap: 'anywhere'
+      // a grid item is at least as tall as its content, which would stop the row at 0fr
+      minHeight: 0,
+      overflowWrap: 'anywhere',
+      // a name that wraps while the width animates makes the item taller
+      whiteSpace: animating ? 'nowrap' : undefined,
+      ...fade
     },
     end: {
       label: 'accountItem__end',
       gridArea: 'end',
       justifySelf: 'end',
+      minHeight: 0,
       display: 'flex',
       alignItems: 'center',
-      gap: componentTheme.padding
+      gap: componentTheme.padding,
+      ...fade
     },
     tooltipTrigger: {
       label: 'accountItem__tooltipTrigger',

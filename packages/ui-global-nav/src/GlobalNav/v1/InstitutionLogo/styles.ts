@@ -24,10 +24,13 @@
 
 import { calcFocusOutlineStyles } from '@instructure/emotion'
 import type { NewComponentTypes, SharedTokens } from '@instructure/ui-themes'
+import { toggleTransition } from '../utils/toggleTransition.js'
 import type { InstitutionLogoStyle } from './props.js'
 
 type StyleParams = {
   collapsed: boolean
+  compact: boolean
+  animating: boolean
   isLink: boolean
   wordmark: boolean
 }
@@ -47,7 +50,15 @@ const generateStyle = (
   params: StyleParams,
   sharedTokens: SharedTokens
 ): InstitutionLogoStyle => {
-  const { collapsed, isLink, wordmark } = params
+  const { collapsed, compact, animating, isLink, wordmark } = params
+
+  const focusStyles = isLink
+    ? calcFocusOutlineStyles(sharedTokens.focusOutline)
+    : undefined
+  // the wordmark is shorter than the collapsed logo, so the padding centers it
+  const compactPadding = wordmark
+    ? `calc((${componentTheme.minimizedHeight} - ${componentTheme.wordmarkHeight}) / 2)`
+    : 0
 
   return {
     logo: {
@@ -55,16 +66,29 @@ const generateStyle = (
       display: 'flex',
       alignItems: 'center',
       gap: componentTheme.gap,
-      padding: collapsed ? 0 : componentTheme.padding,
-      flex: collapsed ? undefined : 1,
+      boxSizing: 'border-box',
+      // lets the header's row shrink the logo to nothing
+      minHeight: 0,
+      width: compact ? componentTheme.minimizedWidth : '100%',
+      padding: compact ? compactPadding : componentTheme.padding,
       ...(collapsed && {
-        width: componentTheme.minimizedWidth,
         height: componentTheme.minimizedHeight,
         justifyContent: 'center'
       }),
+      // the collapsed rail centers the logo
+      marginInlineStart: compact
+        ? `calc((var(--globalNav-contentWidth) - ${componentTheme.minimizedWidth}) / 2)`
+        : 0,
+      overflow: animating ? 'hidden' : undefined,
       color: componentTheme.textColor,
       textDecoration: 'none',
-      ...(isLink && calcFocusOutlineStyles(sharedTokens.focusOutline))
+      ...focusStyles,
+      transition: [
+        focusStyles?.transition,
+        toggleTransition('width', 'padding', 'margin-inline-start')
+      ]
+        .filter(Boolean)
+        .join(', ')
     },
     mark: {
       label: 'institutionLogo__mark',
@@ -81,7 +105,11 @@ const generateStyle = (
       fontFamily: componentTheme.fontFamily,
       fontWeight: componentTheme.fontWeight,
       fontSize: componentTheme.fontSize,
-      lineHeight: componentTheme.lineHeight
+      lineHeight: componentTheme.lineHeight,
+      // a name that wraps while the width animates makes the logo taller
+      whiteSpace: animating ? 'nowrap' : undefined,
+      opacity: compact ? 0 : 1,
+      transition: toggleTransition('opacity')
     }
   }
 }

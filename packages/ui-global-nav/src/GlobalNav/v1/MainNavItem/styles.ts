@@ -24,10 +24,13 @@
 
 import type { NewComponentTypes } from '@instructure/ui-themes'
 import { calcBandFocusStyles } from '../utils/calcBandFocusStyles.js'
+import { toggleTransition } from '../utils/toggleTransition.js'
 import type { MainNavItemStyle } from './props.js'
 
 type StyleParams = {
   collapsed: boolean
+  compact: boolean
+  animating: boolean
   current: boolean
   open: boolean
 }
@@ -45,7 +48,25 @@ const generateStyle = (
   componentTheme: ReturnType<NewComponentTypes['MainNavItem']>,
   params: StyleParams
 ): MainNavItemStyle => {
-  const { collapsed, current, open } = params
+  const { collapsed, compact, animating, current, open } = params
+
+  // same focus ring as SideNavBarItem, which has the same focus tokens
+  const focusStyles = current
+    ? calcBandFocusStyles(
+        componentTheme.selectedOuterFocusOutlineColor,
+        componentTheme.selectedInnerFocusOutlineColor
+      )
+    : calcBandFocusStyles(
+        componentTheme.outerFocusOutlineColor,
+        componentTheme.innerFocusOutlineColor
+      )
+  // the text fades out before the item swaps to the icon-only content
+  const fade = {
+    opacity: compact ? 0 : 1,
+    transition: toggleTransition('opacity')
+  }
+  // the shrinking item keeps its padding, so the icon moves to where the icon-only item centers it
+  const centered = compact && !collapsed
 
   return {
     item: {
@@ -55,13 +76,16 @@ const generateStyle = (
       // MainNavItem has no gap token
       gap: componentTheme.horizontalPadding,
       boxSizing: 'border-box',
-      width: collapsed ? componentTheme.minimizedItemSize : '100%',
+      width: compact
+        ? componentTheme.minimizedItemSize
+        : 'var(--globalNav-contentWidth)',
       height: collapsed ? componentTheme.minimizedItemSize : undefined,
       justifyContent: collapsed ? 'center' : undefined,
       margin: 0,
       padding: collapsed
         ? 0
         : `${componentTheme.verticalPadding} ${componentTheme.horizontalPadding}`,
+      overflow: animating ? 'hidden' : undefined,
       border: 'none',
       borderRadius: componentTheme.borderRadius,
       backgroundColor: current
@@ -91,16 +115,8 @@ const generateStyle = (
             backgroundColor: componentTheme.activeBackgroundColor
           }
         }),
-      // same focus ring as SideNavBarItem, which has the same focus tokens
-      ...(current
-        ? calcBandFocusStyles(
-            componentTheme.selectedOuterFocusOutlineColor,
-            componentTheme.selectedInnerFocusOutlineColor
-          )
-        : calcBandFocusStyles(
-            componentTheme.outerFocusOutlineColor,
-            componentTheme.innerFocusOutlineColor
-          ))
+      ...focusStyles,
+      transition: `${focusStyles.transition}, ${toggleTransition('width')}`
     },
     icon: {
       label: 'mainNavItem__icon',
@@ -108,7 +124,14 @@ const generateStyle = (
       display: 'flex',
       alignItems: 'center',
       flexShrink: 0,
-      height: componentTheme.iconWrapperHeight
+      height: componentTheme.iconWrapperHeight,
+      // the translate is half of the icon's own width, so any icon size ends up centered
+      insetInlineStart: centered
+        ? `calc((${componentTheme.minimizedItemSize} - 2 * ${componentTheme.horizontalPadding}) / 2)`
+        : 0,
+      transform: centered ? 'translateX(-50%)' : 'none',
+      ...(centered && { '[dir="rtl"] &': { transform: 'translateX(50%)' } }),
+      transition: toggleTransition('inset-inline-start', 'transform')
     },
     badge: {
       label: 'mainNavItem__badge',
@@ -121,12 +144,21 @@ const generateStyle = (
     },
     label: {
       label: 'mainNavItem__label',
-      flex: 1
+      flex: 1,
+      // a label that wraps while the width animates makes the item taller
+      whiteSpace: animating ? 'nowrap' : undefined,
+      ...fade
+    },
+    inlineBadge: {
+      label: 'mainNavItem__inlineBadge',
+      display: 'flex',
+      ...fade
     },
     chevron: {
       label: 'mainNavItem__chevron',
       display: 'flex',
-      flexShrink: 0
+      flexShrink: 0,
+      ...fade
     },
     tooltipTrigger: {
       label: 'mainNavItem__tooltipTrigger',

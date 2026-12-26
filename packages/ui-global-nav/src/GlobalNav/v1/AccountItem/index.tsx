@@ -49,6 +49,8 @@ const AccountItem = (props: AccountItemProps) => {
   const {
     account,
     collapsed,
+    compact,
+    animating,
     open,
     panelId,
     onActivate,
@@ -59,7 +61,7 @@ const AccountItem = (props: AccountItemProps) => {
 
   const styles = useStyleNew({
     generateStyle,
-    params: { collapsed, current, open },
+    params: { collapsed, compact, animating, current, open },
     componentId: 'MainNavAccountItem'
   })
 
