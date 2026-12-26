@@ -43,6 +43,10 @@ type AccountItemProps = {
    */
   open: boolean
   /**
+   * Whether the collapsed SubNav strip is currently visible beside the rail.
+   */
+  collapsedSubNavVisible?: boolean
+  /**
    * The id of the open account panel, set only while it is open.
    */
   panelId?: string

@@ -154,6 +154,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       items.find((item) => item.current && item.subNav)?.itemID ??
       (account?.current ? account.itemID : undefined)
     const collapsible = !!openPanel && openPanel.itemID === currentSectionID
+    const collapsedSubNavVisible = !openPanel && !!currentSectionID
 
     useEffect(() => {
       const intent = focusIntentRef.current
@@ -175,11 +176,16 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
       }
     })
 
+    const isPointerActivation = (event: SyntheticEvent) =>
+      'detail' in event.nativeEvent &&
+      typeof (event.nativeEvent as UIEvent).detail === 'number' &&
+      (event.nativeEvent as UIEvent).detail > 0
+
     const toggleSubNav = (event: SyntheticEvent, itemID: string) => {
       const next = openSubNav === itemID ? undefined : itemID
       focusIntentRef.current = next
         ? { target: 'first' }
-        : { target: 'trigger' }
+        : { target: isPointerActivation(event) ? 'none' : 'trigger' }
       onSubNavChange?.(event, next)
       if (next) onRequestSubNavContent?.(event, next)
     }
@@ -201,7 +207,9 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
     }
 
     const handleSubNavClose = (event: SyntheticEvent) => {
-      focusIntentRef.current = { target: 'trigger' }
+      focusIntentRef.current = {
+        target: isPointerActivation(event) ? 'none' : 'trigger'
+      }
       onSubNavChange?.(event, undefined)
     }
 
@@ -241,6 +249,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
                   item={item}
                   collapsed={collapsed}
                   open={openSubNav === item.itemID}
+                  collapsedSubNavVisible={collapsedSubNavVisible}
                   subNavId={
                     openPanel?.itemID === item.itemID ? subNavId : undefined
                   }
@@ -266,6 +275,7 @@ const GlobalNav = forwardRef<HTMLElement, GlobalNavProps>(
                   account={account}
                   collapsed={collapsed}
                   open={openSubNav === account.itemID}
+                  collapsedSubNavVisible={collapsedSubNavVisible}
                   panelId={
                     openPanel?.itemID === account.itemID ? subNavId : undefined
                   }

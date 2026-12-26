@@ -22,6 +22,7 @@
  * SOFTWARE.
  */
 
+import { useState } from 'react'
 import { useStyleNew } from '@instructure/emotion'
 import {
   AccessibleContent,
@@ -47,12 +48,14 @@ const MainNavItem = (props: MainNavItemProps) => {
     item,
     collapsed,
     open,
+    collapsedSubNavVisible = false,
     subNavId,
     onActivate,
     elementRef,
     contentRequestHandlers
   } = props
   const current = !!item.current
+  const [tooltipOpen, setTooltipOpen] = useState(false)
 
   const styles = useStyleNew({
     generateStyle,
@@ -101,7 +104,10 @@ const MainNavItem = (props: MainNavItemProps) => {
 
   const { isLink, props: mergedProps } = getItemElementProps(
     item,
-    (event) => onActivate(event, item),
+    (event) => {
+      setTooltipOpen(false)
+      onActivate(event, item)
+    },
     item.subNav
       ? { 'aria-expanded': open, 'aria-controls': subNavId }
       : undefined
@@ -130,7 +136,14 @@ const MainNavItem = (props: MainNavItemProps) => {
   return (
     <li>
       {collapsed ? (
-        <Tooltip renderTip={label} placement="end">
+        <Tooltip
+          renderTip={label}
+          placement="end"
+          isShowingContent={tooltipOpen && !open}
+          onShowContent={() => setTooltipOpen(true)}
+          onHideContent={() => setTooltipOpen(false)}
+          offsetX={collapsedSubNavVisible ? 40 : 0}
+        >
           {/* Tooltip overwrites the aria-expanded of its trigger, so the span is the trigger */}
           <span css={styles?.tooltipTrigger}>{element}</span>
         </Tooltip>
