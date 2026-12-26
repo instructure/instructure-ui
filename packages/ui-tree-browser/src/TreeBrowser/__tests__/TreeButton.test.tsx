@@ -72,6 +72,15 @@ describe('<TreeButton />', () => {
       expect(descriptor).toBeInTheDocument()
       expect(descriptor).toMatchTextContent('Some Descriptor')
     })
+
+    it('should separate the name and the descriptor with a space', async () => {
+      const { container } = await render(
+        <TreeButton id="1" name="Some Name" descriptor="Some Descriptor" />
+      )
+      const button = container.querySelector('button[class$="-treeButton"]')
+
+      expect(button!.textContent).toBe('Some Name Some Descriptor')
+    })
   })
 
   describe('icons', () => {
