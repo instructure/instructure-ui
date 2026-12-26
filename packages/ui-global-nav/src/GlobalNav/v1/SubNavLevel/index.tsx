@@ -179,7 +179,7 @@ const SubNavLevel = (props: SubNavLevelProps) => {
       onBlur={handleBlur}
     >
       <div css={styles?.header}>
-        {back && (
+        {back ? (
           <span css={styles?.back}>
             <CondensedButton
               color="secondary"
@@ -196,6 +196,10 @@ const SubNavLevel = (props: SubNavLevelProps) => {
               {back.title}
             </CondensedButton>
           </span>
+        ) : (
+          <h2 id={titleId} css={styles?.title}>
+            {subNav.title}
+          </h2>
         )}
         {collapsible ? (
           <IconButton
@@ -218,9 +222,11 @@ const SubNavLevel = (props: SubNavLevelProps) => {
           />
         )}
       </div>
-      <h2 id={titleId} css={styles?.title}>
-        {subNav.title}
-      </h2>
+      {back && (
+        <h2 id={titleId} css={styles?.title}>
+          {subNav.title}
+        </h2>
+      )}
       <div css={styles?.divider} />
       {subNav.search && (
         <SubNavSearch search={subNav.search} inputRef={handleSearchRef} />
