@@ -23,10 +23,12 @@
  */
 
 import { useStyleNew } from '@instructure/emotion'
+import { ScreenReaderContent } from '@instructure/ui-a11y-content'
 import {
   ChevronRightInstUIIcon,
   renderIconWithProps
 } from '@instructure/ui-icons'
+import { Tooltip } from '@instructure/ui-tooltip/latest'
 
 import { getItemElementProps } from '../utils/getItemElementProps.js'
 import type { SubNavItemProps } from './props.js'
@@ -52,6 +54,12 @@ const SubNavItem = (props: SubNavItemProps) => {
     item.subNav ? (event) => onDrillIn?.(event, item) : undefined
   )
 
+  const endIcon = item.endIcon && (
+    <span css={styles?.endIcon} aria-hidden="true">
+      {renderIconWithProps(item.endIcon, 'sm', undefined)}
+    </span>
+  )
+
   const content = (
     <>
       {item.icon && (
@@ -61,6 +69,17 @@ const SubNavItem = (props: SubNavItemProps) => {
         </span>
       )}
       <span css={styles?.label}>{item.label}</span>
+      {endIcon &&
+        (item.endIconLabel ? (
+          <>
+            <ScreenReaderContent>{item.endIconLabel}</ScreenReaderContent>
+            <Tooltip renderTip={item.endIconLabel} placement="end">
+              {endIcon}
+            </Tooltip>
+          </>
+        ) : (
+          endIcon
+        ))}
       {item.subNav && (
         <span css={styles?.chevron}>
           <ChevronRightInstUIIcon size="md" />

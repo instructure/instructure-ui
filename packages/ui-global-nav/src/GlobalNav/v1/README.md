@@ -578,3 +578,4 @@ render(<Example />)
 - The search field stays in view above the list and the loading and error screens, so the user can keep typing.
 - `resultsLabel` is read 400 ms after the text or the label last changes, not when the panel opens.
 - `account.elementProps` sets HTML attributes on the account item's button, for example an `id` that existing selectors and analytics look for.
+- `endIcon` and `endIconLabel` on a SubNav item show an optional trailing indicator icon with screen reader text and a hover tooltip, for example to mark an item hidden from students.

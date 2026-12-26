@@ -24,7 +24,7 @@
 
 import { createRef } from 'react'
 import { render } from 'vitest-browser-react'
-import { page } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { runAxeCheck } from '@instructure/ui-axe-check'
 
@@ -132,5 +132,48 @@ describe('<GlobalNav />', () => {
       expect.anything(),
       'courses'
     )
+  })
+
+  it('should render an accessible trailing endIcon and tooltip on SubNav items', async () => {
+    const { container } = await render(
+      <GlobalNav
+        {...requiredProps}
+        openSubNav="courses"
+        items={[
+          {
+            itemID: 'courses',
+            icon: null,
+            label: 'Courses',
+            subNav: {
+              title: 'Biology 101',
+              items: [
+                {
+                  itemID: 'modules',
+                  label: 'Modules',
+                  href: '#modules',
+                  endIcon: <span data-testid="eye-off">!</span>,
+                  endIconLabel: 'Not visible to students'
+                }
+              ]
+            }
+          }
+        ]}
+      />
+    )
+
+    const link = page.getByRole('link', {
+      name: 'Modules Not visible to students'
+    })
+    await expect.element(link).toBeInTheDocument()
+
+    const endIcon = page.getByTestId('eye-off')
+    await expect.element(endIcon).toBeInTheDocument()
+
+    await userEvent.hover(endIcon)
+    const tip = page.getByRole('tooltip', { name: 'Not visible to students' })
+    await expect.element(tip).toBeVisible()
+
+    const axeCheck = await runAxeCheck(container)
+    expect(axeCheck).toBe(true)
   })
 })
