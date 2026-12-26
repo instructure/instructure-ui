@@ -32,6 +32,9 @@ type StyleParams = {
   open: boolean
 }
 
+const isTransparentColor = (color: string | undefined) =>
+  !color || color === 'transparent' || color === 'rgba(0, 0, 0, 0)'
+
 /**
  * ---
  * private: true
@@ -46,6 +49,12 @@ const generateStyle = (
   params: StyleParams
 ): AccountItemStyle => {
   const { collapsed, current, open } = params
+  // legacyCanvas / legacyCanvasHighContrast map selectedBackgroundColor to tertiary.active (transparent)
+  const openBackgroundColor = isTransparentColor(
+    componentTheme.selectedBackgroundColor
+  )
+    ? componentTheme.hoverBackgroundColor
+    : componentTheme.selectedBackgroundColor
 
   return {
     item: {
@@ -78,8 +87,15 @@ const generateStyle = (
       backgroundColor: current
         ? componentTheme.currentBackgroundColor
         : open
-        ? componentTheme.selectedBackgroundColor
+        ? openBackgroundColor
         : componentTheme.backgroundColor,
+      ...(!current &&
+        open && {
+          boxShadow: `inset 0.1875rem 0 0 0 ${componentTheme.textColor}`,
+          '[dir="rtl"] &': {
+            boxShadow: `inset -0.1875rem 0 0 0 ${componentTheme.textColor}`
+          }
+        }),
       color: current
         ? componentTheme.currentTextColor
         : componentTheme.textColor,

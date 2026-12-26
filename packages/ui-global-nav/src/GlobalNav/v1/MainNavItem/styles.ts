@@ -32,6 +32,9 @@ type StyleParams = {
   open: boolean
 }
 
+const isTransparentColor = (color: string | undefined) =>
+  !color || color === 'transparent' || color === 'rgba(0, 0, 0, 0)'
+
 /**
  * ---
  * private: true
@@ -46,6 +49,12 @@ const generateStyle = (
   params: StyleParams
 ): MainNavItemStyle => {
   const { collapsed, current, open } = params
+  // legacyCanvas / legacyCanvasHighContrast map activeBackgroundColor to tertiary.active (transparent)
+  const openBackgroundColor = isTransparentColor(
+    componentTheme.activeBackgroundColor
+  )
+    ? componentTheme.hoverBackgroundColor
+    : componentTheme.activeBackgroundColor
 
   return {
     item: {
@@ -67,8 +76,15 @@ const generateStyle = (
       backgroundColor: current
         ? componentTheme.currentBackgroundColor
         : open
-        ? componentTheme.activeBackgroundColor
+        ? openBackgroundColor
         : componentTheme.backgroundColor,
+      ...(!current &&
+        open && {
+          boxShadow: `inset 0.1875rem 0 0 0 ${componentTheme.fontColor}`,
+          '[dir="rtl"] &': {
+            boxShadow: `inset -0.1875rem 0 0 0 ${componentTheme.fontColor}`
+          }
+        }),
       color: current
         ? componentTheme.currentTextColor
         : componentTheme.fontColor,
@@ -126,7 +142,8 @@ const generateStyle = (
     chevron: {
       label: 'mainNavItem__chevron',
       display: 'flex',
-      flexShrink: 0
+      flexShrink: 0,
+      transform: open ? 'rotate(180deg)' : undefined
     },
     tooltipTrigger: {
       label: 'mainNavItem__tooltipTrigger',
