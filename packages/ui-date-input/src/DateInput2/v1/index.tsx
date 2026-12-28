@@ -84,6 +84,9 @@ function parseLocaleDate(
   // create utc date from year, month (zero indexed) and day
   const date = new Date(Date.UTC(year, month - 1, day))
 
+  // `Date.UTC` rolls over days that do not exist, February 31 becomes March 3
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null
+
   // Format date string in the provided timezone. The locale here is irrelevant, we only care about how to time is adjusted for the timezone.
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,

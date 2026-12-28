@@ -1269,6 +1269,36 @@ describe('<DateInput />', () => {
     })
   })
 
+  it.each(['31/02/2027', '29/02/2027', '31/04/2027', '01/13/2027'])(
+    'should not accept %s, a date that does not exist',
+    async (newValue) => {
+      const onChange = vi.fn()
+      const dateValidationSpy = vi.fn()
+
+      await render(
+        <ConfigurableDateInputExample
+          onChange={onChange}
+          onRequestValidateDate={dateValidationSpy}
+        />
+      )
+
+      const dateInput = dateInputElement()
+
+      await userEvent.fill(dateInput, newValue)
+      dateInput.blur()
+
+      await waitFor2ms(() => {
+        expect(dateValidationSpy).toHaveBeenCalledWith(
+          expect.anything(),
+          newValue,
+          ''
+        )
+      })
+      expect(onChange).toHaveBeenLastCalledWith(expect.anything(), newValue, '')
+      expect(dateInput).toHaveValue(newValue)
+    }
+  )
+
   it('should onRequestValidateDate prop pass necessary props to the callback when input value is a valid date', async () => {
     const dateValidationSpy = vi.fn()
     const newValue = '26/03/2021'

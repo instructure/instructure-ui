@@ -1053,6 +1053,38 @@ describe('<DateTimeInput />', () => {
     })
   })
 
+  it('should show an error when the typed date does not exist', async () => {
+    const onChange = vi.fn()
+    await render(
+      <DateTimeInput
+        description="date_time"
+        dateRenderLabel="date-input"
+        timeRenderLabel="time-input"
+        screenReaderLabels={{
+          calendarIcon: 'Open calendar',
+          prevMonthButton: 'Previous month',
+          nextMonthButton: 'Next month',
+          datePickerDialog: 'Date picker dialog',
+          selectedLabel: 'Selected date'
+        }}
+        invalidDateTimeMessage="whoops"
+        locale="en-US"
+        timezone="US/Eastern"
+        onChange={onChange}
+      />
+    )
+    const dateInput = page.getByLabelText('date-input').element()
+
+    await userEvent.type(dateInput, '2/31/2027')
+    fireEvent.focusOut(dateInput)
+
+    await vi.waitFor(() => {
+      expect(page.getByText('whoops').query()).toBeInTheDocument()
+    })
+    expect(dateInput).toHaveValue('2/31/2027')
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
   describe('dateFormat parsing regression from v1: formats v1 accepted but v2 rejects', () => {
     // DateTimeInput v1 used DateInput v1 which tried many moment formats:
     // [ISO, 'llll', 'LLLL', 'lll', 'LLL', 'll', 'LL', 'l', 'L'].

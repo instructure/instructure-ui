@@ -396,6 +396,40 @@ describe('<DateInput2 />', () => {
     })
   })
 
+  it('should not accept a date that does not exist', async () => {
+    const onChange = vi.fn()
+    const Example = () => {
+      const [inputValue, setInputValue] = useState('')
+
+      return (
+        <DateInput2
+          renderLabel={LABEL_TEXT}
+          screenReaderLabels={{
+            calendarIcon: 'Calendar',
+            nextMonthButton: 'Next month',
+            prevMonthButton: 'Previous month'
+          }}
+          value={inputValue}
+          locale="en-US"
+          timezone="UTC"
+          onChange={(_e, inputValue, dateString) => {
+            setInputValue(inputValue)
+            onChange(dateString)
+          }}
+        />
+      )
+    }
+
+    await render(<Example />)
+    const dateInput = page.getByLabelText(LABEL_TEXT).element()
+
+    await userEvent.fill(dateInput, '2/31/2027')
+    fireEvent.focusOut(dateInput)
+
+    expect(dateInput).toHaveValue('2/31/2027')
+    expect(onChange).toHaveBeenLastCalledWith('')
+  })
+
   it('should show form field messages', async () => {
     const messages: any = [
       { text: 'TypeLess' },
