@@ -79,6 +79,23 @@ describe('<Table />', async () => {
     expect(axeCheck).toBe(true)
   })
 
+  it.each([
+    ['a right-to-left page', 'rtl', 'rtl'],
+    ['a right-to-left section of a left-to-right page', 'ltr', 'rtl'],
+    ['a left-to-right section of a right-to-left page', 'rtl', 'ltr']
+  ])('should not scroll sideways in %s', async (_name, pageDir, tableDir) => {
+    const root = document.documentElement
+    root.dir = pageDir
+    try {
+      const { container } = await renderTable()
+      container.dir = tableDir
+
+      expect(root.scrollWidth).toBe(root.clientWidth)
+    } finally {
+      root.removeAttribute('dir')
+    }
+  })
+
   it('applies a fixed column layout', async () => {
     await renderTable({
       layout: 'fixed',
