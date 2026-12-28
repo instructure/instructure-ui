@@ -430,6 +430,53 @@ describe('<DateInput2 />', () => {
     expect(onChange).toHaveBeenLastCalledWith('')
   })
 
+  it.each([
+    // clocks go forward in the early hours of the typed day
+    ['Australia/Sydney', '10/3/2027', '2027-10-02T14:00:00.000Z'],
+    // clocks go back in the early hours of the typed day
+    ['Australia/Sydney', '4/4/2027', '2027-04-03T13:00:00.000Z'],
+    // clocks skip midnight, so the day starts at 1 AM
+    ['Asia/Beirut', '3/28/2027', '2027-03-27T22:00:00.000Z'],
+    ['America/Santiago', '9/5/2027', '2027-09-05T04:00:00.000Z'],
+    // clocks change after midnight, behind UTC
+    ['America/New_York', '3/14/2027', '2027-03-14T05:00:00.000Z']
+  ])(
+    'should start the typed day at the right time when the clocks change in %s on %s',
+    async (timezone, newValue, expectedDateIsoString) => {
+      const onChange = vi.fn()
+      const Example = () => {
+        const [inputValue, setInputValue] = useState('')
+
+        return (
+          <DateInput2
+            renderLabel={LABEL_TEXT}
+            screenReaderLabels={{
+              calendarIcon: 'Calendar',
+              nextMonthButton: 'Next month',
+              prevMonthButton: 'Previous month'
+            }}
+            value={inputValue}
+            locale="en-US"
+            timezone={timezone}
+            onChange={(_e, inputValue, dateString) => {
+              setInputValue(inputValue)
+              onChange(dateString)
+            }}
+          />
+        )
+      }
+
+      await render(<Example />)
+      const dateInput = page.getByLabelText(LABEL_TEXT).element()
+
+      await userEvent.fill(dateInput, newValue)
+      fireEvent.focusOut(dateInput)
+
+      expect(dateInput).toHaveValue(newValue)
+      expect(onChange).toHaveBeenLastCalledWith(expectedDateIsoString)
+    }
+  )
+
   it('should show form field messages', async () => {
     const messages: any = [
       { text: 'TypeLess' },
