@@ -59,11 +59,12 @@ const generateStyle = (
     },
     liveRegion: {
       label: 'table__liveRegion',
+      // clipped in place, because an off-screen offset adds scrollable overflow in RTL
       position: 'absolute',
-      left: '-10000px',
       width: '1px',
       height: '1px',
-      overflow: 'hidden'
+      overflow: 'hidden',
+      clip: 'rect(0 0 0 0)'
     }
   }
 }
