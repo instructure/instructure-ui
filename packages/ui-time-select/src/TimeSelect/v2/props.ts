@@ -211,7 +211,7 @@ type TimeSelectOwnProps = {
   timezone?: string
   /**
    * Whether to allow the user to enter non-step divisible values in the input field.
-   * Note that even if this is set to `false` one can enter non-step divisible values programatically.
+   * Note that even if this is set to `false` one can enter non-step divisible values programmatically.
    * The user will need to enter the value exactly (except for lower/uppercase) as specified by the `format` prop  for
    * it to be accepted.
    *

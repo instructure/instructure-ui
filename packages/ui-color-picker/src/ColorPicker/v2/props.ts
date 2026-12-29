@@ -40,7 +40,7 @@ type ColorPickerOwnProps = {
    *
    * isStrict: if it's true, it will display an error if false, a warning
    *
-   * contrastStrength: can be one of ('min','mid','max'), which translates to 3:1, 4.5:1, 7:1 contrast, defalts to 'mid'
+   * contrastStrength: can be one of ('min','mid','max'), which translates to 3:1, 4.5:1, 7:1 contrast, defaults to 'mid'
    *
    * contrastAgainst: is the color which the component checks the contrast against. Accepts hex, defaults to #ffffff
    *

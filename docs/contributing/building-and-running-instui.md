@@ -105,13 +105,13 @@ The core logic resides in `packages/__docs__/buildScripts/ai-accessible-document
    Identifies the necessary components and guides based on having props (components) or having a `relevantForAI: true` YAML flag (guides).
 
 3. **Markdown generation**  
-   A markdown file is generated using the data found under the 'description' key. As for components, an addtional table of props and a 'Usage' section is generated for showing how to import the component.
+   A markdown file is generated using the data found under the 'description' key. As for components, an additional table of props and a 'Usage' section is generated for showing how to import the component.
    As for the table of props, the props of a child component (e.g. Tabs.Panel) of a parent component (e.g. Tabs) is also included in the table.
 
 4. **Index file creation and packaging**  
    After all individual markdown files are written, index.md file is generated, which acts as a master list of contents for the entire documentation set.
    Finally, the script uses the system's zip command to package all .md files in the output directory into the final documentation.zip file, which can be downloaded here: https://instructure.design/markdowns/documentation.zip  
-   The AI-friendly markdown files are now avaliable either downloading the documentation.zip file or through a link that follows this pattern: https://instructure.design/markdowns/Alert.md
+   The AI-friendly markdown files are now available either by downloading the documentation.zip file or through a link that follows this pattern: https://instructure.design/markdowns/Alert.md
 
 ## Generating llms.txt for LLMs
 

@@ -62,7 +62,7 @@ type BreadcrumbLinkOwnProps = {
   iconPlacement?: 'start' | 'end'
   /**
    * Whether the page this breadcrumb points to is the current one. If true, it sets aria-current="page".
-   * If this prop is not set to true on any breadcrumb element, the one recieving the aria-current="page" will always be the last element, unless the last element's isCurrentPage prop is explicity set to false.
+   * If this prop is not set to true on any breadcrumb element, the one receiving the aria-current="page" will always be the last element, unless the last element's isCurrentPage prop is explicitly set to false.
    */
   isCurrentPage?: boolean
 }

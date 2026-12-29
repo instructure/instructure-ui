@@ -208,9 +208,9 @@ type ViewOwnProps = {
    *
    * Sets the radius of the focus border ring.
    *
-   * For offset type, the given value is increased by the difference between the focus ring' offset and the focus ring's width.
+   * For offset type, the given value is increased by the difference between the focus ring's offset and the focus ring's width.
    *
-   * For inset type, the given value is decreased by the sum of the focus ring' offset and the focus ring's width.
+   * For inset type, the given value is decreased by the sum of the focus ring's offset and the focus ring's width.
    */
   focusRingBorderRadius?: string
   /**

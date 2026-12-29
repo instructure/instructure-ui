@@ -236,7 +236,7 @@ type: example
   render(<Example />)
 ```
 
-#### Programatically reset `DateTimeInput`
+#### Programmatically reset `DateTimeInput`
 
 Due to `onChange` not being called on every typing event, and `value` isn't representing the inner value-state of the component, it's not possible to reset the `DateTimeInput` by setting the `value` to `undefined`. Instead, you can use the `reset` function that is passed to the `DateTimeInput` as a prop.
 

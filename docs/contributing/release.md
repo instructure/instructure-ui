@@ -160,7 +160,7 @@ git push origin release
 
 ## Release Process for Major updates
 
-Major version updates are very similar to minor updates but there are a couple additinal things to take care of.
+Major version updates are very similar to minor updates but there are a couple additional things to take care of.
 
 ##### 1. Write an upgrade guide
 
