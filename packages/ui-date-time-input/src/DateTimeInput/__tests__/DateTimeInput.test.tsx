@@ -1094,6 +1094,21 @@ describe('<DateTimeInput />', () => {
       })
     })
 
+    it('should accept a day before the month name ("4 Sep 1986")', async () => {
+      const onChange = vi.fn()
+      await renderComponent(onChange)
+      const dateInput = page.getByLabelText('date-input').element()
+
+      await userEvent.type(dateInput, '4 Sep 1986')
+      fireEvent.focusOut(dateInput)
+
+      await vi.waitFor(() => {
+        expect(dateInput).toHaveValue('9/4/1986')
+        expect(onChange).toHaveBeenCalled()
+        expect(onChange.mock.calls[0][1]).toContain('1986-09-04')
+      })
+    })
+
     it('should accept numeric date with leading zeros (L format: "09/04/1986")', async () => {
       const onChange = vi.fn()
       await renderComponent(onChange)
