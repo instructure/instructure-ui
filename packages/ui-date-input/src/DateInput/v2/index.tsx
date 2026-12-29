@@ -84,38 +84,46 @@ function parseLocaleDate(
   // create utc date from year, month (zero indexed) and day
   const date = new Date(Date.UTC(year, month - 1, day))
 
-  // Format date string in the provided timezone. The locale here is irrelevant, we only care about how to time is adjusted for the timezone.
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  }).formatToParts(date)
+  // `Date.UTC` rolls over days that do not exist, February 31 becomes March 3
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null
 
-  // Extract the date and time parts from the formatted string
-  const dateStringInTimezone: {
-    [key: string]: number
-  } = parts.reduce((acc, part) => {
-    return part.type === 'literal'
-      ? acc
-      : {
-          ...acc,
-          [part.type]: part.value
-        }
-  }, {})
+  // Difference between the wall clock in the given timezone and UTC at an instant.
+  // The locale here is irrelevant, we only care about how the time is adjusted for the timezone.
+  const getOffset = (instant: number) => {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+      hourCycle: 'h23'
+    }).formatToParts(instant)
+    const get = (type: Intl.DateTimeFormatPartTypes) =>
+      Number(parts.find((part) => part.type === type)!.value)
+    return (
+      Date.UTC(
+        get('year'),
+        get('month') - 1,
+        get('day'),
+        get('hour'),
+        get('minute'),
+        get('second')
+      ) - instant
+    )
+  }
 
-  // Create a date string in the format 'YYYY-MM-DDTHH:mm:ss'
-  const dateInTimezone = `${dateStringInTimezone.year}-${dateStringInTimezone.month}-${dateStringInTimezone.day}T${dateStringInTimezone.hour}:${dateStringInTimezone.minute}:${dateStringInTimezone.second}`
+  // On the day the clocks change, the offset at UTC midnight can differ from the one at local midnight
+  const utcMidnight = date.getTime()
+  const firstGuess = utcMidnight - getOffset(utcMidnight)
+  const secondGuess = utcMidnight - getOffset(firstGuess)
+  const isLocalMidnight = secondGuess + getOffset(secondGuess) === utcMidnight
 
-  // Calculate time difference for timezone offset
-  const timeDiff = new Date(dateInTimezone + 'Z').getTime() - date.getTime()
-  const utcTime = new Date(date.getTime() - timeDiff)
-  // Return the UTC Date corresponding to the time in the specified timezone
-  return utcTime
+  // If the clocks skip midnight, the later guess is the one that falls on the typed day
+  return new Date(
+    isLocalMidnight ? secondGuess : Math.max(firstGuess, secondGuess)
+  )
 }
 
 /**

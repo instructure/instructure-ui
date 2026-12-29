@@ -1269,6 +1269,74 @@ describe('<DateInput />', () => {
     })
   })
 
+  it.each(['31/02/2027', '29/02/2027', '31/04/2027', '01/13/2027'])(
+    'should not accept %s, a date that does not exist',
+    async (newValue) => {
+      const onChange = vi.fn()
+      const dateValidationSpy = vi.fn()
+
+      await render(
+        <ConfigurableDateInputExample
+          onChange={onChange}
+          onRequestValidateDate={dateValidationSpy}
+        />
+      )
+
+      const dateInput = dateInputElement()
+
+      await userEvent.fill(dateInput, newValue)
+      dateInput.blur()
+
+      await waitFor2ms(() => {
+        expect(dateValidationSpy).toHaveBeenCalledWith(
+          expect.anything(),
+          newValue,
+          ''
+        )
+      })
+      expect(onChange).toHaveBeenLastCalledWith(expect.anything(), newValue, '')
+      expect(dateInput).toHaveValue(newValue)
+    }
+  )
+
+  it.each([
+    // clocks go forward in the early hours of the typed day
+    ['Australia/Sydney', '03/10/2027', '2027-10-02T14:00:00.000Z'],
+    // clocks go back in the early hours of the typed day
+    ['Australia/Sydney', '04/04/2027', '2027-04-03T13:00:00.000Z'],
+    // clocks skip midnight, so the day starts at 1 AM
+    ['Asia/Beirut', '28/03/2027', '2027-03-27T22:00:00.000Z'],
+    ['America/Santiago', '05/09/2027', '2027-09-05T04:00:00.000Z'],
+    // clocks change after midnight, behind UTC
+    ['America/New_York', '14/03/2027', '2027-03-14T05:00:00.000Z']
+  ])(
+    'should start the typed day at the right time when the clocks change in %s on %s',
+    async (timezone, newValue, expectedDateIsoString) => {
+      const dateValidationSpy = vi.fn()
+
+      await render(
+        <ConfigurableDateInputExample
+          timezone={timezone}
+          onRequestValidateDate={dateValidationSpy}
+        />
+      )
+
+      const dateInput = dateInputElement()
+
+      await userEvent.fill(dateInput, newValue)
+      dateInput.blur()
+
+      await waitFor2ms(() => {
+        expect(dateValidationSpy).toHaveBeenCalledWith(
+          expect.anything(),
+          newValue,
+          expectedDateIsoString
+        )
+      })
+      expect(dateInput).toHaveValue(newValue)
+    }
+  )
+
   it('should onRequestValidateDate prop pass necessary props to the callback when input value is a valid date', async () => {
     const dateValidationSpy = vi.fn()
     const newValue = '26/03/2021'
