@@ -58,18 +58,8 @@ function now(locale: string, timezone: string) {
 function parse(
   dateString: string,
   locale: string,
-  timezone: string, // list all available localized formats, from most specific to least
-  format = [
-    moment.ISO_8601,
-    'llll',
-    'LLLL',
-    'lll',
-    'LLL',
-    'll',
-    'LL',
-    'l',
-    'L'
-  ],
+  timezone: string,
+  format = _getDefaultFormats(dateString, locale),
   strict = false
 ) {
   _checkParams(locale, timezone)
@@ -140,6 +130,20 @@ function toLocaleString(
   const d = parse(dateString, locale, timezone)
   const iso8601format = 'YYYY-MM-DDTHH:mm:ss.SSSZ'
   return format ? d.format(format) : d.format(iso8601format)
+}
+
+function _getDefaultFormats(dateString: string, locale: string) {
+  const startsWithDay = /^\s*\d{1,2}(?!\d)\D*\p{L}/u.test(dateString)
+  const isMonthFirst = moment
+    .localeData(locale)
+    .longDateFormat('ll')
+    .startsWith('MMM')
+  // A month-first format reads the day of "1 Feb 2031" from the first two digits of the year
+  if (startsWithDay && isMonthFirst) {
+    return ['D MMM YYYY', 'D MMM YYYY LT']
+  }
+  // list all available localized formats, from most specific to least
+  return [moment.ISO_8601, 'llll', 'LLLL', 'lll', 'LLL', 'll', 'LL', 'l', 'L']
 }
 
 function _checkParams(locale: string, timezone: string) {

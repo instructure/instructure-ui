@@ -147,6 +147,36 @@ describe('DateTime', () => {
     expect(result).toEqual('2018-04-15T03:00:00.000Z')
   })
 
+  it.each([
+    ['1 Feb 2031', '2031-02-01T00:00'],
+    ['15 April 2031', '2031-04-15T00:00'],
+    ['15-Apr-2031', '2031-04-15T00:00'],
+    ['15 Apr, 2031', '2031-04-15T00:00'],
+    ['15 Apr', `${new Date().getFullYear()}-04-15T00:00`],
+    ['15 Apr 2031 5:30 PM', '2031-04-15T17:30']
+  ])(
+    'parses "%s", a day before the month, in a month-first locale',
+    async (dateString, expected) => {
+      const result = parse(dateString, 'en-US', timezone)
+      expect(result.format('YYYY-MM-DDTHH:mm')).toBe(expected)
+    }
+  )
+
+  it.each(['31 Feb 2027', '31 April 2031', 'Feb 31, 2027'])(
+    'does not parse "%s", a date that does not exist',
+    async (dateString) => {
+      expect(parse(dateString, 'en-US', timezone).isValid()).toBe(false)
+    }
+  )
+
+  it('does not change how a month-first date is parsed', async () => {
+    const dates = ['Apr 15, 2031', 'April 15 2031', 'Apr 15th, 2031']
+    dates.forEach((dateString) => {
+      const result = parse(dateString, 'en-US', timezone)
+      expect(result.format('YYYY-MM-DD')).toBe('2031-04-15')
+    })
+  })
+
   it('returns localized string', async () => {
     let result = toLocaleString('2018-04-15T13:00Z', 'en', 'UTC', 'LLL')
     expect(result).toEqual('April 15, 2018 1:00 PM')
