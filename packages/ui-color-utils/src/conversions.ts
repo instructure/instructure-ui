@@ -45,7 +45,7 @@ const colorToHex8 = (color: ColorInputWithoutInstance): string => {
 
 /**
  * Transforms any `TinyColor` to RGBA object ( {r:number, g:number, b:number, a:number} )
- * also exported as `hexToRgb` for backward compatiblity reasons
+ * also exported as `hexToRgb` for backward compatibility reasons
  * @param color representation from `TinyColor`
  * @returns A `TinyColor` RGBA type
  */

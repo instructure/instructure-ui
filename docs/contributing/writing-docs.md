@@ -248,7 +248,7 @@ The `title` will be used as the name of the menuitem in the docs page.
 
 The `order` will determine the order under the `category` it's placed
 
-The `category` is the category under which the doc will be palced in the menu tree. If you want to add another `category`, you have to register it in two places:
+The `category` is the category under which the doc will be placed in the menu tree. If you want to add another `category`, you have to register it in two places:
 
 `packages/__docs__/src/Search/index.tsx` for the search function to work and
 

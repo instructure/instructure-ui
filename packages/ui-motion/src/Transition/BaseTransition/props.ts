@@ -105,7 +105,7 @@ type TransitionCommonProps = {
 type OwnProps = {
   /**
    * A Timeout for the animation, in milliseconds, to ensure that a node doesn't
-   * transition indefinately if the browser transitionEnd events are
+   * transition indefinitely if the browser transitionEnd events are
    * canceled or interrupted.
    *
    * By default this is set to a high number (5 seconds) as a failsafe. You should consider
@@ -115,7 +115,7 @@ type OwnProps = {
 
   /**
    * A Timeout for the animation, in milliseconds, to ensure that a node doesn't
-   * transition indefinately if the browser transitionEnd events are
+   * transition indefinitely if the browser transitionEnd events are
    * canceled or interrupted.
    *
    * By default this is set to a high number (5 seconds) as a failsafe. You should consider
