@@ -755,6 +755,52 @@ describe('<DateTimeInput />', () => {
     })
   })
 
+  it('should keep a date invalid when the custom parser refuses it', async () => {
+    const onChange = vi.fn()
+    await render(
+      <DateTimeInput
+        description="date_time"
+        dateRenderLabel="date-input"
+        timeRenderLabel="time-input"
+        screenReaderLabels={{
+          calendarIcon: 'Open calendar',
+          prevMonthButton: 'Previous month',
+          nextMonthButton: 'Next month',
+          datePickerDialog: 'Date picker dialog',
+          selectedLabel: 'Selected date'
+        }}
+        invalidDateTimeMessage="whoops"
+        locale="en-US"
+        timezone="US/Eastern"
+        onChange={onChange}
+        dateFormat={{
+          parser: () => null,
+          formatter: (date) => date.toISOString()
+        }}
+      />
+    )
+    const dateInput = page.getByLabelText('date-input').element()
+    const timeInput = page.getByLabelText('time-input').element()
+
+    await userEvent.type(dateInput, 'Feb 1, 2031')
+    fireEvent.focusOut(dateInput)
+
+    await vi.waitFor(() => {
+      expect(page.getByText('whoops').query()).toBeInTheDocument()
+    })
+
+    // choosing a time re-evaluates the typed date
+    await userEvent.click(timeInput)
+    await userEvent.click(page.getByRole('option').first())
+
+    await vi.waitFor(() => {
+      expect(timeInput).toHaveValue('12:00 AM')
+    })
+    expect(page.getByText('whoops').query()).toBeInTheDocument()
+    expect(dateInput).toHaveValue('Feb 1, 2031')
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
   it('should format bottom message according to messageFormat', async () => {
     const onChange = vi.fn()
     const dateTime = DateTime.parse('2017-05-01T17:30Z', 'en-US', 'GMT')

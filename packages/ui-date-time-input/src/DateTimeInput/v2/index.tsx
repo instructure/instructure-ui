@@ -188,6 +188,23 @@ class DateTimeInput extends Component<DateTimeInputProps, DateTimeInputState> {
     }
   }
 
+  recalculateStateFromTypedDate(
+    doNotChangeDate: boolean,
+    doNotChangeTime: boolean
+  ): DateTimeInputState {
+    const { dateInputText } = this.state
+    const { dateFormat } = this.props
+    // `DateInput` has already run a custom parser, text it refuses must stay invalid
+    if (dateInputText && typeof dateFormat !== 'string' && dateFormat?.parser) {
+      return { iso: undefined, dateInputText }
+    }
+    return this.recalculateState(
+      dateInputText,
+      doNotChangeDate,
+      doNotChangeTime
+    )
+  }
+
   reset = () => this.setState(this.recalculateState())
 
   locale(): string {
@@ -279,7 +296,7 @@ class DateTimeInput extends Component<DateTimeInputProps, DateTimeInputState> {
       )
     } else if (!utcDateString) {
       // invalid date — pass raw text so error message is shown
-      newState = this.recalculateState(this.state.dateInputText, false, true)
+      newState = this.recalculateStateFromTypedDate(false, true)
     } else {
       newState = this.recalculateState(utcDateString, false, true)
     }
@@ -293,8 +310,9 @@ class DateTimeInput extends Component<DateTimeInputProps, DateTimeInputState> {
     // this.state.iso is undefined if date is invalid or not set.
     // in this case recalculate with the dateInput's text which will result in
     // an empty valid date (if isRequired is false) or an invalid date.
-    const newValue = this.state.iso ? option.value : this.state.dateInputText
-    const newState = this.recalculateState(newValue, true, false)
+    const newState = this.state.iso
+      ? this.recalculateState(option.value, true, false)
+      : this.recalculateStateFromTypedDate(true, false)
     this.changeStateIfNeeded(newState, event)
     this.setState({ timeSelectValue: option.value })
   }
