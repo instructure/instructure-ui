@@ -49,7 +49,8 @@
     "commit": "cz",
     "husky:pre-commit": "lint-staged && node scripts/checkTSReferences.mjs",
     "postinstall": "husky",
-    "ts:check": "pnpm -r --stream ts:check"
+    "ts:check": "pnpm -r --stream ts:check",
+    "audit:mcp": "npx --yes agent-config-guard@0.1.2 scan .mcp.json"
   },
   "license": "MIT",
   "devDependencies": {
